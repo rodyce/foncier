@@ -130,6 +130,10 @@ The causes given for the last two rows are inferred from the errors, not
 confirmed by running the tests against a server. Integration tests (classes named
 `*IT`, run by `mvn verify`) have not been tried.
 
+Some tests write files under `~/sola`. Code under test reports some errors in
+Swing dialogs, so a test can open a window and still pass. To suppress windows,
+add `-DargLine=-Djava.awt.headless=true`.
+
 ## Running the system
 
 Building does not require this section.
