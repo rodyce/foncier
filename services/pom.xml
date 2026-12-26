@@ -14,6 +14,7 @@
     <properties>
         <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
     </properties>
+
     <modules>
         <!-- Common Projects -->
         <module>../common/rules</module>
