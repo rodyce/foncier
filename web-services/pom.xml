@@ -2,45 +2,16 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>org.sola.services</groupId>
-        <artifactId>sola-boundary</artifactId>
+        <groupId>org.sola</groupId>
+        <artifactId>sola-main</artifactId>
         <version>1503a</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
     <groupId>org.sola.services.boundary</groupId>
     <artifactId>sola-web-services</artifactId>
     <packaging>war</packaging>
     <version>1503a</version>
     <name>Boundary Web Services</name>
-    <repositories>
-        <repository>
-            <id>java.net2</id>
-            <name>Repository hosting the jee6 artifacts</name>
-            <url>http://download.java.net/maven/2</url>
-        </repository>
-        <repository>
-            <url>http://download.java.net/maven/2/</url>
-            <id>metro</id>
-            <layout>default</layout>
-            <name>Repository for library Library[metro]</name>
-        </repository>
-        <repository>
-            <id>jboss-public-repository-group</id>
-            <name>JBoss Public Maven Repository Group</name>
-            <url>https://repository.jboss.org/nexus/content/groups/public</url>
-        </repository>
-    </repositories>
-    <pluginRepositories>
-        <pluginRepository>
-            <id>maven.java.net</id>
-            <name>Java.net Maven2 Repository</name>
-            <url>http://download.java.net/maven/2</url>
-        </pluginRepository>
-        <pluginRepository>
-            <id>jboss-public-repository-group</id>
-            <name>JBoss Public Maven Repository Group</name>
-            <url>https://repository.jboss.org/nexus/content/groups/public</url>
-        </pluginRepository>
-    </pluginRepositories>
     <dependencies>
         <dependency>
             <!-- Glassfish 3.1.2 includes Metro 2.2 so set dependency as provided-->
@@ -141,7 +112,7 @@
                 <artifactId>jaxws-maven-plugin</artifactId>
                 <version>2.3.5</version>
                 <configuration>
-                    <resourceDestDir>${basedir}/../wsdl</resourceDestDir>
+                    <resourceDestDir>${project.build.directory}/wsdl</resourceDestDir>
                     <genWsdl>true</genWsdl>
                     <keep>true</keep>
                     <verbose>true</verbose>

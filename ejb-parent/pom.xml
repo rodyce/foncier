@@ -2,9 +2,10 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <artifactId>sola-services</artifactId>
         <groupId>org.sola</groupId>
+        <artifactId>sola-main</artifactId>
         <version>1503a</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
     <groupId>org.sola.services</groupId>
     <artifactId>sola-ejbs</artifactId>
@@ -16,22 +17,6 @@
         <netbeans.hint.deploy.server>gfv3ee6</netbeans.hint.deploy.server>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-    <modules>
-        <!-- EJB Projects -->
-        <module>address</module>
-        <module>application</module>
-        <module>administrative</module>
-        <module>cadastre</module>
-        <module>party</module>
-        <module>system</module>
-        <module>source</module>
-        <module>search</module>
-        <module>digitalarchive</module>
-        <module>scheduler</module>
-        <module>transaction</module>
-        <module>admin</module>
-        <module>refdata</module>
-    </modules>
     <dependencies>
         <dependency>
             <groupId>org.sola.services</groupId>
@@ -57,18 +42,6 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-    <repositories>
-        <repository>
-            <id>java.net2</id>
-            <name>Java.Net Maven2 Repository, hosts the javaee-api dependency</name>
-            <url>http://download.java.net/maven/2</url>
-        </repository>
-        <repository>
-            <id>jboss-public-repository-group</id>
-            <name>JBoss Public Maven Repository Group</name>
-            <url>https://repository.jboss.org/nexus/content/groups/public</url>
-        </repository>
-    </repositories>
     <build>
         <plugins>
             <plugin>

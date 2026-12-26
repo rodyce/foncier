@@ -3,10 +3,10 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <artifactId>sola-main</artifactId>
         <groupId>org.sola</groupId>
+        <artifactId>sola-main</artifactId>
         <version>1503a</version>
-        <relativePath>../../pom.xml</relativePath>
+        <relativePath>../pom.xml</relativePath>
     </parent>
     <groupId>org.sola.common</groupId>
     <artifactId>sola-rules</artifactId>
@@ -64,12 +64,6 @@
             <version>2.4.1</version>
         </dependency>
     </dependencies>
-    <repositories>
-        <repository>
-            <id>repository.jboss.org</id>
-            <url>https://repository.jboss.org/nexus/content/groups/developer</url>
-        </repository>
-    </repositories>
     <profiles>
         <profile>
             <id>Development</id>

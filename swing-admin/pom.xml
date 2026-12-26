@@ -3,9 +3,10 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <artifactId>sola-clients-swing</artifactId>
-        <groupId>org.sola.clients</groupId>
+        <groupId>org.sola</groupId>
+        <artifactId>sola-main</artifactId>
         <version>1503a</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
     
     <groupId>org.sola.clients.swing</groupId>

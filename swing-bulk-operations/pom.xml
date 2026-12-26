@@ -3,9 +3,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <artifactId>sola-clients-swing</artifactId>
-        <groupId>org.sola.clients</groupId>
+        <groupId>org.sola</groupId>
+        <artifactId>sola-main</artifactId>
         <version>1503a</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <groupId>org.sola.clients.swing</groupId>
@@ -22,26 +23,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-    <repositories>
-        <repository>
-            <id>sourceforge</id>
-            <name>Sourceforge Repository</name>
-            <url>http://logicaldoc.sourceforge.net/maven/</url>
-        </repository>
-      
-    </repositories>
 
-    <pluginRepositories>
-        <pluginRepository>
-            <id>onejar-maven-plugin.googlecode.com</id>
-            <url>http://onejar-maven-plugin.googlecode.com/svn/mavenrepo</url>
-        </pluginRepository>
-        <pluginRepository>
-            <name>java.net</name>
-            <id>java.net</id>
-            <url>http://download.java.net/maven/2/</url>
-        </pluginRepository>
-    </pluginRepositories>
 
     <dependencies>
         <dependency>

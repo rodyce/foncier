@@ -9,48 +9,77 @@
     <name>Main POM</name>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- Test coverage details are obtained from Clover so use 
-             Sonar for static code analysis only. Also configure location of 
-             Sonar db and host site. -->
-        <!--sonar.dynamicAnalysis>false</sonar.dynamicAnalysis-->
-        <!--sonar.branch>v1.1</sonar.branch-->
+        <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
     </properties>
 
     <modules>
-        <module>services</module>
-        <module>clients</module>
+        <!-- Common libraries -->
+        <module>rules</module>
+        <module>messaging</module>
+        <module>common</module>
+        <module>help</module>
+        <!-- Services -->
+        <module>cache</module>
+        <module>services-common</module>
+        <module>test-common</module>
+        <module>ejb-parent</module>
+        <module>ejb-address</module>
+        <module>ejb-system</module>
+        <module>ejb-search</module>
+        <module>ejb-digitalarchive</module>
+        <module>ejb-cadastre</module>
+        <module>ejb-transaction</module>
+        <module>ejb-source</module>
+        <module>ejb-party</module>
+        <module>ejb-administrative</module>
+        <module>ejb-application</module>
+        <module>ejb-scheduler</module>
+        <module>ejb-admin</module>
+        <module>ejb-refdata</module>
+        <!-- Web service boundary and EAR -->
+        <module>transfer-objects</module>
+        <module>web-services</module>
+        <module>services-ear</module>
+        <module>web-service-clients</module>
+        <module>unit-tests</module>
+        <!-- Desktop clients -->
+        <module>swing-common</module>
+        <module>swing-geotools-ui</module>
+        <module>clients-beans</module>
+        <module>clients-reports</module>
+        <module>swing-ui</module>
+        <module>swing-gis</module>
+        <module>swing-desktop</module>
+        <module>swing-admin</module>
+        <module>swing-bulk-operations</module>
+        <module>desktop-web-start</module>
+        <!-- Test support -->
+        <module>desktop-fixture</module>
     </modules>
-    <!-- Configure common repositories available to all projects -->
+    <!-- All repositories are declared here; modules must not add their own.
+         Order matters: Maven Central is listed first so that it is preferred. -->
     <repositories>
         <repository>
-            <id>jboss-public-repository-group</id>
-            <name>JBoss Public Maven Repository Group</name>
-            <url>https://repository.jboss.org/nexus/content/groups/public</url>
-        </repository>
-    </repositories>
-    <pluginRepositories>
-        <pluginRepository>
-            <name>java.net</name>
-            <id>java.net</id>
-            <url>http://download.java.net/maven/2/</url>
-        </pluginRepository>
-        <pluginRepository>
-            <id>jboss-public-repository-group</id>
-            <name>JBoss Public Maven Repository Group</name>
-            <url>https://repository.jboss.org/nexus/content/groups/public</url>
-        </pluginRepository>
-        <pluginRepository>
-            <id>mc-release</id>
-            <name>Local Maven repository of releases</name>
-            <url>http://mc-repo.googlecode.com/svn/maven2/releases</url>
+            <id>central</id>
+            <url>https://repo.maven.apache.org/maven2/</url>
             <snapshots>
                 <enabled>false</enabled>
             </snapshots>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-        </pluginRepository>
-    </pluginRepositories>
+        </repository>
+        <repository>
+            <id>osgeo</id>
+            <url>https://repo.osgeo.org/repository/release/</url>
+        </repository>
+        <repository>
+            <id>jboss-releases</id>
+            <url>https://repository.jboss.org/nexus/content/groups/public/</url>
+        </repository>
+        <!-- Only known source of org.kabeja:kabeja:0.4 (used by swing-bulk-operations) -->
+        <repository>
+            <id>logicaldoc</id>
+            <url>https://logicaldoc.sourceforge.net/maven/</url>
+        </repository>
+    </repositories>
     <organization>
         <name>Food and Agriculture Organization of the United Nations (FAO)</name>
         <url>http://www.fao.org</url>
@@ -66,7 +95,39 @@
         </dependency>
     </dependencies>
     <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <!-- Pinned: newer Surefire versions reject JUnit 4.8.2 -->
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>2.22.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <plugins>
+            <plugin>
+                <!-- The build relies on tools.jar and the endorsed mechanism, so it needs JDK 8 -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>require-jdk8</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[1.8,9)</version>
+                                    <message>Build with JDK 8: set JAVA_HOME to a JDK 8 installation.</message>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <!-- Default compiler plugin targeting Java 6 -->
                 <groupId>org.apache.maven.plugins</groupId>
@@ -117,7 +178,7 @@
                 <artifactId>maven-license-plugin</artifactId>
                 <version>1.9.0</version>
                 <configuration>
-                    <header>./licenses/BSD3-lic.txt</header>
+                    <header>${maven.multiModuleProjectDirectory}/licenses/BSD3-lic.txt</header>
                     <includes>
                         <include>**/*.java</include>                       
                     </includes>

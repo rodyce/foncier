@@ -5,6 +5,7 @@
         <groupId>org.sola.services</groupId>
         <artifactId>sola-ejbs</artifactId>
         <version>1503a</version>
+        <relativePath>../ejb-parent/pom.xml</relativePath>
     </parent>
     <groupId>org.sola.services.ejbs</groupId>
     <artifactId>sola-cadastre</artifactId>

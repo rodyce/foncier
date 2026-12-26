@@ -34,7 +34,7 @@ import java.lang.reflect.Method;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
-import org.sola.clients.desktop.DesktopApplication;
+import org.sola.clients.swing.desktop.DesktopApplication;
 import org.sola.common.DateUtility;
 import org.sola.common.messaging.LocalizedMessage;
 import org.sola.common.messaging.MessageResponder;
