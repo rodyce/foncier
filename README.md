@@ -30,13 +30,59 @@ sudo apt install openjdk-8-jdk maven git
 
 On other systems, use a JDK 8 build such as Eclipse Temurin.
 
-### 2. Select JDK 8
+### 2. Select JDK 8 (before building)
 
-Set `JAVA_HOME` in the shell you build from:
+**`JAVA_HOME` must point to JDK 8 before you run any Maven command** in the steps
+below. Use either the project shell or set it yourself.
+
+#### Option A: the project shell (recommended)
+
+It finds a JDK 8, sets `JAVA_HOME` and `PATH`, and opens a new shell in the
+repository root with a `(foncier)` prompt. Your own settings are not changed;
+type `exit` to leave.
 
 ```sh
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk   # adjust to your installation
-mvn -version                                    # must report "Java version: 1.8"
+./dev-shell.sh                  # bash or zsh (Linux, macOS)
+```
+
+```powershell
+.\dev-shell.ps1                 # PowerShell (Windows)
+```
+
+If PowerShell refuses to run the script, use
+`powershell -ExecutionPolicy Bypass -File .\dev-shell.ps1`.
+
+To run a single command without opening a shell:
+
+```sh
+./dev-shell.sh mvn clean package -DskipTests
+```
+
+```powershell
+.\dev-shell.ps1 mvn clean package '-DskipTests'
+```
+
+If no JDK 8 is found, or you want a particular one, set `FONCIER_JDK8` to its
+directory. `FONCIER_SHELL=bash` or `zsh` overrides your default shell.
+
+#### Option B: set `JAVA_HOME` yourself
+
+```sh
+# bash or zsh; adjust the path to your installation
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk
+export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+```powershell
+# PowerShell; adjust the path to your installation
+$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-8.0.442.6-hotspot'
+$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
+```
+
+#### Check
+
+```sh
+mvn -version                    # must report "Java version: 1.8"
 ```
 
 ### 3. Check your Maven settings
@@ -60,13 +106,15 @@ entries:
 
 ### 4. Build
 
-From the repository root:
+With JDK 8 selected (step 2), from the repository root:
 
 ```sh
 git clone <repository-url> FONCIER   # or use your existing copy
 cd FONCIER
 mvn clean package -DskipTests
 ```
+
+In PowerShell, quote arguments that start with `-D`, as in `'-DskipTests'`.
 
 The first build downloads all dependencies and takes a while. Most of the time is
 usually spent in `desktop-web-start`, which signs every client JAR and requests a
