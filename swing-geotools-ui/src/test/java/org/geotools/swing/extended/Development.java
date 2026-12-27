@@ -97,7 +97,7 @@ public class Development {
         File directory = new File(".");
         String shapeFile =
                 //                String.format("%s\\src\\test\\java\\org\\sola\\clients\\geotools\\ui\\sample\\data\\Samoa_Parcels.shp", 
-                String.format("%s\\src\\test\\java\\org\\geotools\\swing\\extended\\sample\\data\\parcels.shp",
+                String.format("%s/src/test/java/org/geotools/swing/extended/sample/data/parcels.shp",
                 directory.getAbsolutePath());
         ExtendedFeatureLayer shapeLayer =  mapCtrl.getMap().addLayerShapefile(
                 "Shape layer", "Title of shape layer", shapeFile, "polygon.xml");

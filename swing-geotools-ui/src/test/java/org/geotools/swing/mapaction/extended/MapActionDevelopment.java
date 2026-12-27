@@ -94,7 +94,7 @@ public class MapActionDevelopment {
         map.setFullExtent(east, west, north, south);
         File directory = new File(".");
         String shapeFile =
-                String.format("%s\\src\\test\\java\\org\\geotools\\swing\\extended\\sample\\data\\parcels.shp",
+                String.format("%s/src/test/java/org/geotools/swing/extended/sample/data/parcels.shp",
                 directory.getAbsolutePath());
         map.addLayerShapefile(
                 "Shape layer", "Title of shape layer", shapeFile, "polygon.xml");
