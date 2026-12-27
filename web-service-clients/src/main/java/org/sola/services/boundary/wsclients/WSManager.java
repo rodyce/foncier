@@ -131,22 +131,28 @@ public class WSManager {
     public boolean initWebServices(String userName, char[] userPassword, HashMap<String, String> config)
             throws WebServiceClientException {
                 
+        // Always check the given credentials with a new client. Reusing an earlier
+        // one would check them against the credentials of the previous login.
+        AbstractWSClient previousTestWS = testWS;
+        SearchClient searchClient = null;
         boolean result = false;
-        if (getSearchService() == null) {
-            setSearchWS(getWSClient(SearchClientImpl.class,
-                    config.get(WSConfig.SOLA_WS_SEARCH_SERVICE_URL.toString()),
-                    userName, userPassword));
-        }
 
         // Ticket #206 - Check the connection immediately in case the login credentials are invalid
         try {
+            searchClient = getWSClient(SearchClientImpl.class,
+                    config.get(WSConfig.SOLA_WS_SEARCH_SERVICE_URL.toString()),
+                    userName, userPassword);
             result = checkConnection();
         } finally {
             if (!result) {
-                // Reset the search service so that the invalid login credentials are not cached. 
-                setSearchWS(null);
+                // Leave any existing session as it was
+                testWS = previousTestWS;
             }
         }
+        if (!result) {
+            return false;
+        }
+        setSearchWS(searchClient);
 
         // The spatial service is not secured to improve the performance of spatial navigation. 
         if (getSpatialService() == null) {
@@ -163,48 +169,34 @@ public class WSManager {
                     null, null));
         }
         
-        if (getCaseManagementService() == null) {
-            setCaseManagementWS(getWSClient(CaseManagementClientImpl.class,
-                    config.get(WSConfig.SOLA_WS_CASE_MANAGEMENT_SERVICE_URL.toString()),
-                    userName, userPassword));
-        }
+        setCaseManagementWS(getWSClient(CaseManagementClientImpl.class,
+                config.get(WSConfig.SOLA_WS_CASE_MANAGEMENT_SERVICE_URL.toString()),
+                userName, userPassword));
         
-        if (getAdminService() == null) {
-            setAdminWS(getWSClient(AdminClientImpl.class,
-                    config.get(WSConfig.SOLA_WS_ADMIN_SERVICE_URL.toString()),
-                    userName, userPassword));
-        }
+        setAdminWS(getWSClient(AdminClientImpl.class,
+                config.get(WSConfig.SOLA_WS_ADMIN_SERVICE_URL.toString()),
+                userName, userPassword));
         
-        if (getReferenceDataService() == null) {
-            setReferenceWS(getWSClient(ReferenceDataClientImpl.class,
-                    config.get(WSConfig.SOLA_WS_REFERENCE_DATA_SERVICE_URL.toString()),
-                    userName, userPassword));
-        }
+        setReferenceWS(getWSClient(ReferenceDataClientImpl.class,
+                config.get(WSConfig.SOLA_WS_REFERENCE_DATA_SERVICE_URL.toString()),
+                userName, userPassword));
         
-        if (getDigitalArchive() == null) {
-            setDigitalArchiveWS(getWSClient(DigitalArchiveClientImpl.class,
-                    config.get(WSConfig.SOLA_WS_DIGITAL_ARCHIVE_URL.toString()),
-                    userName, userPassword));
-            getDigitalArchive().setFileStreamingService(getFileStreamingService());
-        }
+        setDigitalArchiveWS(getWSClient(DigitalArchiveClientImpl.class,
+                config.get(WSConfig.SOLA_WS_DIGITAL_ARCHIVE_URL.toString()),
+                userName, userPassword));
+        getDigitalArchive().setFileStreamingService(getFileStreamingService());
         
-        if (getAdministrative() == null) {
-            setAdministrativeWS(getWSClient(AdministrativeClientImpl.class,
-                    config.get(WSConfig.SOLA_WS_ADMINISTRATIVE_SERVICE_URL.toString()),
-                    userName, userPassword));
-        }
+        setAdministrativeWS(getWSClient(AdministrativeClientImpl.class,
+                config.get(WSConfig.SOLA_WS_ADMINISTRATIVE_SERVICE_URL.toString()),
+                userName, userPassword));
         
-        if (getCadastreService() == null) {
-            setCadastreWS(getWSClient(CadastreClientImpl.class,
-                    config.get(WSConfig.SOLA_WS_CADASTRE_SERVICE_URL.toString()),
-                    userName, userPassword));
-        }
+        setCadastreWS(getWSClient(CadastreClientImpl.class,
+                config.get(WSConfig.SOLA_WS_CADASTRE_SERVICE_URL.toString()),
+                userName, userPassword));
         
-        if (getBulkOperationsService() == null) {
-            setBulkOperationsWS(getWSClient(BulkOperationsClientImpl.class,
-                    config.get(WSConfig.SOLA_WS_BULK_OPERATIONS_SERVICE_URL.toString()),
-                    userName, userPassword));
-        }
+        setBulkOperationsWS(getWSClient(BulkOperationsClientImpl.class,
+                config.get(WSConfig.SOLA_WS_BULK_OPERATIONS_SERVICE_URL.toString()),
+                userName, userPassword));
 
         return result; 
     }
