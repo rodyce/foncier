@@ -29,8 +29,8 @@ package org.sola.clients.beans.application;
 
 import java.math.BigDecimal;
 import java.util.*;
-import javax.validation.Valid;
-import javax.validation.constraints.Size;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Size;
 import org.jdesktop.observablecollections.ObservableCollections;
 import org.jdesktop.observablecollections.ObservableList;
 import org.sola.clients.beans.application.validation.ApplicationCheck;

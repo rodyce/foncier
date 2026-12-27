@@ -31,8 +31,8 @@
  */
 package org.sola.services.ejb.transaction.businesslogic;
 
-import javax.transaction.Status;
-import javax.transaction.UserTransaction;
+import jakarta.transaction.Status;
+import jakarta.transaction.UserTransaction;
 import org.junit.After;
 import static org.junit.Assert.fail;
 import org.junit.Before;

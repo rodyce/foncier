@@ -29,8 +29,8 @@ package org.sola.services.ejb.cadastre.repository.entities;
 
 import java.util.Calendar;
 import java.util.Date;
-import javax.persistence.Column;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Table;
 import org.sola.services.common.repository.AccessFunctions;
 import org.sola.services.common.repository.entities.AbstractStatusChangerEntity;
 

@@ -27,8 +27,8 @@
  */
 package org.sola.clients.beans.party.validation;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 import org.sola.clients.beans.party.PartyBean;
 
 /**

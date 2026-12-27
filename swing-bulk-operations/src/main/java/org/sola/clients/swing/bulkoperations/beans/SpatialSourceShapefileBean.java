@@ -35,7 +35,7 @@ import org.locationtech.jts.geom.Geometry;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import org.geotools.api.data.FileDataStore;
 import org.geotools.api.data.FileDataStoreFinder;
 import org.geotools.data.simple.SimpleFeatureIterator;

@@ -13,9 +13,6 @@
     <version>1503a</version>
     <packaging>ejb</packaging>
     <name>EJB Search</name>
-    <properties>
-        <geotools.version>8.0-M0</geotools.version>    
-    </properties>
     <dependencies>
         <dependency>
             <groupId>org.geotools</groupId>
@@ -32,7 +29,7 @@
         <dependency>
             <groupId>org.mybatis</groupId>
             <artifactId>mybatis</artifactId>
-            <version>3.0.6</version>
+            <version>3.5.20</version>
         </dependency>
     </dependencies>
 </project>

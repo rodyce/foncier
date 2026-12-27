@@ -28,7 +28,7 @@
 package org.sola.clients.beans.systematicregistration;
 
 import java.util.Date;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import org.sola.clients.beans.AbstractBindingBean;
 import org.sola.clients.beans.validation.Localized;
 import org.sola.common.messaging.ClientMessage;

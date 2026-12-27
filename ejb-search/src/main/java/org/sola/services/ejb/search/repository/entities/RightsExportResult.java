@@ -33,7 +33,7 @@ package org.sola.services.ejb.search.repository.entities;
 
 import java.math.BigDecimal;
 import java.util.Date;
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 import org.sola.services.common.repository.entities.AbstractReadOnlyEntity;
 
 public class RightsExportResult extends AbstractReadOnlyEntity {

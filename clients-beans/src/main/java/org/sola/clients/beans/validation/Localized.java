@@ -27,7 +27,7 @@
  */
 package org.sola.clients.beans.validation;
 
-import javax.validation.Payload;
+import jakarta.validation.Payload;
 import org.sola.common.messaging.MessageUtility;
 
 /**

@@ -28,7 +28,7 @@
 package org.sola.services.digitalarchive.repository.entities;
 
 import java.util.Date;
-import javax.persistence.Id;
+import jakarta.persistence.Id;
 import org.sola.services.common.repository.entities.AbstractReadOnlyEntity;
 
 /**

@@ -41,10 +41,9 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <!-- Left the JDK after Java 8; Metro needs it for attachments -->
-            <groupId>com.sun.activation</groupId>
-            <artifactId>javax.activation</artifactId>
-            <version>1.2.0</version>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-activation</artifactId>
+            <version>2.0.3</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
@@ -94,7 +93,7 @@
                 section below. -->
                 <groupId>com.sun.xml.ws</groupId>
                 <artifactId>jaxws-maven-plugin</artifactId>
-                <version>2.3.5</version>
+                <version>4.0.5</version>
                 <configuration>   
                     <wsdlDirectory>${basedir}/../web-services/target/wsdl</wsdlDirectory>
                     <sourceDestDir>${project.build.directory}/generated-sources/jaxws-wsimport</sourceDestDir>

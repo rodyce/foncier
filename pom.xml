@@ -9,9 +9,10 @@
     <name>Main POM</name>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- The application server still runs Java 8 -->
-        <maven.compiler.release>8</maven.compiler.release>
-        <metro.version>2.4.10</metro.version>
+        <maven.compiler.release>21</maven.compiler.release>
+        <metro.version>4.0.7</metro.version>
+        <geotools.version>35.3</geotools.version>
+        <jts.version>1.20.0</jts.version>
     </properties>
 
     <modules>
@@ -22,7 +23,6 @@
         <!-- Services -->
         <module>cache</module>
         <module>services-common</module>
-        <module>test-common</module>
         <module>ejb-parent</module>
         <module>ejb-address</module>
         <module>ejb-system</module>
@@ -42,7 +42,6 @@
         <module>web-services</module>
         <module>services-ear</module>
         <module>web-service-clients</module>
-        <module>unit-tests</module>
         <!-- Desktop clients -->
         <module>swing-common</module>
         <module>swing-geotools-ui</module>

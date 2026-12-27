@@ -32,6 +32,6 @@
 @XmlSchema(namespace=ServiceConstants.CASE_MAN_TO_NAMESPACE)
 package org.sola.services.boundary.transferobjects.casemanagement;
 
-import javax.xml.bind.annotation.XmlSchema;
+import jakarta.xml.bind.annotation.XmlSchema;
 import org.sola.services.common.ServiceConstants;
 

@@ -28,5 +28,5 @@
 @XmlSchema(namespace= ServiceConstants.ADMINISTRATIVE_TO_NAMESPACE)
 package org.sola.services.boundary.transferobjects.administrative;
 
-import javax.xml.bind.annotation.XmlSchema;
+import jakarta.xml.bind.annotation.XmlSchema;
 import org.sola.services.common.ServiceConstants;

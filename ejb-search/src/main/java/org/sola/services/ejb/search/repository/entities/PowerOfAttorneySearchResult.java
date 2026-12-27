@@ -27,7 +27,7 @@
  */
 package org.sola.services.ejb.search.repository.entities;
 
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 import org.sola.services.common.repository.CommonSqlProvider;
 
 public class PowerOfAttorneySearchResult extends SourceSearchResult {

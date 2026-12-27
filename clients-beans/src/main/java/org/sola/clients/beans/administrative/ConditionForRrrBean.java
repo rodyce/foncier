@@ -27,8 +27,8 @@
  */
 package org.sola.clients.beans.administrative;
 
-import javax.validation.constraints.NotNull;
-import org.hibernate.validator.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
 import org.sola.clients.beans.AbstractIdBean;
 import org.sola.clients.beans.administrative.validation.LeaseConditionValidationGroup;
 import org.sola.clients.beans.administrative.validation.LeaseCustomConditionValidationGroup;

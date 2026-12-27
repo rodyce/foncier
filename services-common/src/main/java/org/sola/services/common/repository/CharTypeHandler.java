@@ -69,6 +69,12 @@ public class CharTypeHandler implements TypeHandler {
     }
 
     @Override
+    public Object getResult(ResultSet rs, int columnIndex) throws SQLException {
+        String s = rs.getString(columnIndex);
+        return rs.wasNull() ? null : Character.valueOf(s.charAt(0));
+    }
+
+    @Override
     public Object getResult(CallableStatement cs, int columnIndex) throws SQLException {
         String s = cs.getString(columnIndex);
         if (cs.wasNull()) {

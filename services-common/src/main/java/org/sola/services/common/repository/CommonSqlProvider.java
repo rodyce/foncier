@@ -95,10 +95,10 @@ public class CommonSqlProvider {
 
     /**
      * Creates the UPDATE command based on the column information of the entity. Fields 
-     * that are marked with {@code updatable = false} in the {@linkplain javax.persistence.Column} 
+     * that are marked with {@code updatable = false} in the {@linkplain jakarta.persistence.Column} 
      * annotation are excluded from the UPDATE statement. 
      * <p>The where clause in the UPDATE statement in constrained using all id columns (i.e. 
-     * columns marked with the {@linkplain javax.persistence.Id} annotation). 
+     * columns marked with the {@linkplain jakarta.persistence.Id} annotation). 
      * @param <T> The generic type for the entity. Must extend {@linkplain AbstractEntity}
      * @param entity The entity to build the update statement for. 
      * @return The UPDATE statement to execute for the entity. 
@@ -126,7 +126,7 @@ public class CommonSqlProvider {
 
     /**
      * Creates the INSERT command based on the column information of the entity. Fields with null values
-     * and fields marked with {@code insertable = false} in the {@linkplain javax.persistence.Column} 
+     * and fields marked with {@code insertable = false} in the {@linkplain jakarta.persistence.Column} 
      * annotation are excluded from the INSERT statement.  
      * <p>Excluding fields with null values ensures any default values set by the database will be
      * correctly assigned. Where a field is omitted from the insert either because it is null or 
@@ -162,7 +162,7 @@ public class CommonSqlProvider {
     /**
      * Uses the column information of the entity to create a DELETE command. The DELETE statement
      * is constrained by all id columns (i.e. those columns marked with the 
-     * {@linkplain javax.persistence.Id} annotation.)
+     * {@linkplain jakarta.persistence.Id} annotation.)
      * @param <T> The generic type for the entity. Must extend {@linkplain AbstractEntity}
      * @param entity The entity to build the DELETE statement for. 
      * @return The DELETE statement to execute for the entity. 

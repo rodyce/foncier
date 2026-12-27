@@ -32,8 +32,8 @@
 package org.sola.services.ejb.transaction.repository.entities;
 
 import java.util.Date;
-import javax.persistence.Column;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Table;
 
 /**
  *

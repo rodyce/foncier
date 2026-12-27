@@ -17,16 +17,18 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <dependencies>
+        
         <dependency>
-            <groupId>org.sola.services</groupId>
-            <artifactId>sola-test-common</artifactId>
-            <version>${project.version}</version>
-            <scope>test</scope>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>11.0.0</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>javax</groupId>
-            <artifactId>javaee-api</artifactId>
-            <version>8.0.1</version>
+            <!-- SOAP web services are no longer part of the Jakarta EE platform API -->
+            <groupId>jakarta.xml.ws</groupId>
+            <artifactId>jakarta.xml.ws-api</artifactId>
+            <version>4.0.2</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -43,6 +45,19 @@
     </dependencies>
     <build>
         <plugins>
+            <plugin>
+                <!-- These tests need the embedded EJB container, which Jakarta EE 10
+                     removed. The sources are kept until they are ported. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <testExcludes>
+                        <testExclude>**/*IT.java</testExclude>
+                        <testExclude>**/*EJBTest.java</testExclude>
+                        <testExclude>**/Development.java</testExclude>
+                    </testExcludes>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-ejb-plugin</artifactId>

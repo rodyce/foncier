@@ -124,3 +124,11 @@ Rules for new modules:
 
 Each repository's history was merged into this one. Use
 `git log --follow -- <file>` to see a file's history from before the move.
+
+## Changes on the way to Java 21 and Payara 7
+
+- `javax.*` Jakarta EE packages became `jakarta.*`.
+- `desktop-web-start` has its own small servlet in place of
+  `webstart-jnlp-servlet`, which only runs on `javax.servlet`.
+- `ejb-cadastre`'s unused `persistence.xml` was removed.
+- `test-common` and `unit-tests` are no longer built (embedded EJB container).

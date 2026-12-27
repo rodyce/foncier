@@ -31,7 +31,7 @@ package org.sola.clients.beans.party;
 
 import java.util.Date;
 import java.util.UUID;
-import org.hibernate.validator.constraints.Email;
+import jakarta.validation.constraints.Email;
 import org.hibernate.validator.constraints.Length;
 import org.jdesktop.observablecollections.ObservableList;
 import org.sola.clients.beans.address.AddressBean;

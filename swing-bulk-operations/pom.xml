@@ -21,8 +21,6 @@
     </build>
 
     <properties>
-        <!-- Desktop only: GeoTools needs Java 17; the server modules stay at 8 -->
-        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
@@ -72,9 +70,14 @@
             </exclusions>
         </dependency-->
         <dependency>
-            <groupId>org.hibernate</groupId>
+            <groupId>org.hibernate.validator</groupId>
             <artifactId>hibernate-validator</artifactId>
-            <version>4.2.0.Final</version>
+            <version>9.1.6.Final</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.expressly</groupId>
+            <artifactId>expressly</artifactId>
+            <version>6.0.0</version>
         </dependency>
         <dependency>
             <groupId>ognl</groupId>

@@ -32,8 +32,8 @@
 package org.sola.services.common.repository.entities;
 
 /**
- * Used to capture the details from the {@linkplain javax.persistence.Column},
- * {@linkplain javax.persistence.Id},
+ * Used to capture the details from the {@linkplain jakarta.persistence.Column},
+ * {@linkplain jakarta.persistence.Id},
  * {@linkplain org.sola.services.common.repository.AccessFunctions} and
  * {@linkplain org.sola.services.common.repository.Localized} annotations to
  * assist processing of entity fields into table columns.

@@ -32,7 +32,7 @@
 package org.sola.services.boundary.wsclients;
 
 import java.util.List;
-import javax.jws.WebParam;
+import jakarta.jws.WebParam;
 import org.sola.webservices.transferobjects.ValidationResult;
 import org.sola.webservices.transferobjects.transaction.TransactionBulkOperationSpatialTO;
 import org.sola.webservices.transferobjects.transaction.TransactionBulkOperationSourceTO;

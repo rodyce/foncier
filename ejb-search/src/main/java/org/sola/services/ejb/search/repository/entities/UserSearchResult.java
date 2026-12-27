@@ -27,10 +27,10 @@
  */
 package org.sola.services.ejb.search.repository.entities;
 
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 
-import javax.persistence.Id;
-import javax.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import org.sola.services.common.repository.entities.AbstractReadOnlyEntity;
 
 @Table(name = "appuser", schema = "system")

@@ -13,10 +13,6 @@
     <packaging>jar</packaging>
     <version>1503a</version>
     <name>Test Desktop Fixture</name>
-    <properties>
-        <!-- Desktop only: GeoTools needs Java 17; the server modules stay at 8 -->
-        <maven.compiler.release>17</maven.compiler.release>
-    </properties>
     <dependencies>
         <dependency>
             <groupId>org.uispec4j</groupId>

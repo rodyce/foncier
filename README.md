@@ -13,9 +13,8 @@ Contents:
 [Running the clients](#running-the-clients) ·
 [Troubleshooting](#troubleshooting)
 
-> **Modernization in progress on this branch.** The desktop clients run on
-> Java 21. The application server still runs Java 8 until it moves to Payara 7.
-> For the last all-Java-8 state use the `release/1503a-java8` branch.
+> **This branch runs on Java 21 and Payara 7.** For the last Java 8 and Payara 5
+> state use the `release/1503a-java8` branch.
 
 ## Quick start
 
@@ -36,7 +35,7 @@ The server needs a few minutes on its first start.
 
 | Requirement | Notes |
 |---|---|
-| **JDK 21 or later** | Tested with 21; 27 also builds and logs in. The server code is compiled for Java 8, which the application server still runs. |
+| **JDK 21 or later** | Tested with 21, which the server also runs. Everything is compiled for Java 21. |
 | **Maven 3** | Tested with Maven 3.10.2 |
 | **Git** | To clone the repository |
 | **Internet access** | For dependencies and container images |
@@ -141,24 +140,17 @@ mvn clean package -DskipTests -pl :sola-desktop -am
 ### 6. Tests
 
 ```sh
-mvn test -Dmaven.test.failure.ignore=true -pl '!:sola-desktop-web-start'
+SOLA_OPTS=SkipIntTests mvn test -pl '!:sola-desktop-web-start'
 ```
 
-Without `-Dmaven.test.failure.ignore=true` the build stops at the failure in
-`messaging` and skips the modules that depend on it.
+`SOLA_OPTS=SkipIntTests` switches off a map test that needs a server on
+`localhost:8080` (the smoke test covers the same call). Last run: 42 tests, no
+failures, 7 ignored in the source.
 
-Last run (December 2026, no database or application server running): 59 tests,
-1 failure, 3 errors, 10 skipped.
-
-| Test | Result |
-|---|---|
-| `messaging`: `MessageUtilityTest.checkServiceMessagesExist` | Fails: the list of missing messages is not empty |
-| `unit-tests`: `SourceEJBTest.testAddNew`, `testGetSourceById` | EJB access and transaction errors; these need a database |
-| `swing-gis`: `AppTest.testGetMapDefinition` | Web service client error; needs a running server |
-
-The causes given for the last two rows are inferred from the errors, not
-confirmed by running the tests against a server. Integration tests (classes named
-`*IT`, run by `mvn verify`) have not been tried.
+The server-side EJB tests are **not compiled or run**. They need the embedded
+EJB container, which Jakarta EE 10 removed, and a database. Their sources are
+still in `ejb-*/src/test`, `unit-tests/` and `test-common/`, waiting to be
+ported.
 
 Some tests write files under `~/sola`. Code under test reports some errors in
 Swing dialogs, so a test can open a window and still pass. To suppress windows,
@@ -178,16 +170,16 @@ data, the map definition, business rule validation and the admin services:
 | Part | Where it runs | Built from |
 |---|---|---|
 | Database (PostgreSQL 11, PostGIS) | `database` container | `database/` |
-| Application server (Payara 5, JDK 8) | `server` container | `services-ear/`, `desktop-web-start/` |
+| Application server (Payara 7, JDK 21) | `server` container | `services-ear/`, `desktop-web-start/` |
 | Registry Desktop, Admin, Bulk Operations | your machine | `swing-desktop/`, `swing-admin/`, `swing-bulk-operations/` |
 
 **This is a development setup.** The database has no password, the server uses
 development keystores and default passwords, and the ports are open to this
 machine only. Do not use it in production.
 
-The server uses the public image `mcdowella/sola-registry-server`, which
-provides Payara already configured with the database connection and security
-realms. It is a third-party image and is not built from this repository.
+The server image is built from `docker/server/` on the official
+`payara/server-full` image. It adds the PostgreSQL JDBC driver, and creates the
+database pool `jdbc/sola` and the login realm `SolaRealm` when it starts.
 
 [Build](#building-from-scratch) first, then:
 
@@ -204,6 +196,9 @@ applications. It is ready when this returns `200`:
 curl -s -o /dev/null -w '%{http_code}\n' \
   'http://localhost:8080/sola/webservices/search-service?wsdl'
 ```
+
+When the server container is restarted, its log reports that the pool, resource
+and realm already exist. That is expected.
 
 The load script ends with `1 SQL error(s)`: `database.sql` also runs a query for
 PostgreSQL 9.1 and older, which fails on newer versions. That is expected.
@@ -369,7 +364,7 @@ The development certificate is valid for three years. Delete
 | `bind source path does not exist` | Build the project first |
 | `port is already allocated` | See [Other ports](#other-ports) |
 | Server restarts again and again, log shows `waiting ... for database:5432` | The database container is not running: `docker compose ps -a` |
-| `SEVERE` lines about certificates in the server log | Expired certificates in the image's trust store; the services still work |
+| `Failed to retrieve mail session` in the server log | E-mail notifications need a `mail/sola` session, which is not configured |
 | `run-client: not built` | Build with `-P Runnable` |
 | Web Start shows an old version | `javaws -Xclearcache` |
 | Web Start: `404` for `xbean.jar` in the log | Harmless; nothing lists or needs that file |

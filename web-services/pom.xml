@@ -68,9 +68,16 @@
             <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>javax</groupId>
-            <artifactId>javaee-web-api</artifactId>
-            <version>8.0.1</version>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>11.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <!-- SOAP web services are no longer part of the Jakarta EE platform API -->
+            <groupId>jakarta.xml.ws</groupId>
+            <artifactId>jakarta.xml.ws-api</artifactId>
+            <version>4.0.2</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -111,7 +118,7 @@
                maven-war-plugin to ensure the WAR is packaged correctly. --> 
                 <groupId>com.sun.xml.ws</groupId>
                 <artifactId>jaxws-maven-plugin</artifactId>
-                <version>2.3.5</version>
+                <version>4.0.5</version>
                 <configuration>
                     <resourceDestDir>${project.build.directory}/wsdl</resourceDestDir>
                     <genWsdl>true</genWsdl>

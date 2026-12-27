@@ -28,7 +28,7 @@
 package org.sola.services.ejb.cadastre.repository.entities;
 
 import java.util.List;
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 import org.sola.services.common.repository.AccessFunctions;
 import org.sola.services.common.repository.entities.AbstractReadOnlyEntity;
 

@@ -24,16 +24,20 @@ services:
     restart: unless-stopped
 
   server:
-    # Payara 5 on JDK 8, already configured with the jdbc/sola pool and SolaRealm.
-    # The applications it ships with are replaced by the ones built here.
-    image: mcdowella/sola-registry-server
+    build:
+      context: .
+      dockerfile: docker/server/Dockerfile
     depends_on:
       database:
         condition: service_healthy
     environment:
-      POSTBOOT_COMMANDS: /opt/foncier/post-boot-commands.asadmin
+      FONCIER_DB_HOST: database
+      FONCIER_DB_PORT: "5432"
+      FONCIER_DB_NAME: sola
+      FONCIER_DB_USER: postgres
+      # Not checked: the development database trusts the Compose network
+      FONCIER_DB_PASSWORD: unused
     volumes:
-      - ./docker/server/post-boot-commands.asadmin:/opt/foncier/post-boot-commands.asadmin:ro
       - type: bind
         source: ./services-ear/target/sola-services-ear.ear
         target: /opt/foncier/sola-services-ear.ear

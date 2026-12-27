@@ -27,7 +27,7 @@
  */
 package org.sola.clients.beans.security;
 
-import javax.validation.constraints.Size;
+import jakarta.validation.constraints.Size;
 import org.sola.clients.beans.controls.SolaList;
 import org.sola.clients.beans.converters.TypeConverters;
 import org.sola.clients.beans.validation.Localized;
