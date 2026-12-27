@@ -206,9 +206,10 @@ SOLA targets Java EE 6 on GlassFish 3.1.2 (Metro 2.2). The server needs JDBC
 resources for the database, mainly `jdbc/sola`. Deploy
 `services-ear/target/sola-services-ear.ear`.
 
-Deployment has not been verified for this repository. The
-`maven-glassfish-plugin` configuration still holds Windows paths
-(`C:\glassfish3`); change them before using its goals.
+Deployment has not been verified for this repository. To use the
+`maven-glassfish-plugin` goals in `services-ear`, define the properties
+`local.glassfish.home`, `local.glassfish.user`, `local.glassfish.passfile` and
+`local.glassfish.domain`, for example in a `~/.m2/settings.xml` profile.
 
 ## Security notes
 

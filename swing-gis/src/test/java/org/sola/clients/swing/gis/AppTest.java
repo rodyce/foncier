@@ -209,8 +209,8 @@ public class AppTest {
         System.out.println("Test ExternalFileImporterSurveyPointBeans");
         File directory = new File(".");
         String sampleFile =
-                String.format("%s\\src\\test\\java\\org\\sola\\clients\\swing\\gis"
-                + "\\sample\\data\\survey_points.csv",
+                String.format("%s/src/test/java/org/sola/clients/swing/gis"
+                + "/sample/data/survey_points.csv",
                 directory.getAbsolutePath());
         List<SurveyPointBean> beanList =
                 ExternalFileImporterSurveyPointBeans.getInstance().getBeans(sampleFile);

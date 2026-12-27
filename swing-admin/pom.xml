@@ -10,9 +10,7 @@
     </parent>
     
     <groupId>org.sola.clients.swing</groupId>
-    <!-- Updated artifactId from sola-admin as this is the same as the artifactId used for the 
-    Admin EJB. Duplicate artifactIds cause failure of the Colver QA builds. 
-    See  https://jira.atlassian.com/browse/CLOV-1026 -->
+    <!-- Not sola-admin: that artifactId belongs to the Admin EJB -->
     <artifactId>sola-desktop-admin</artifactId>
     <packaging>jar</packaging>
     <version>1503a</version>

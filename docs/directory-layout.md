@@ -13,7 +13,7 @@ package names are the same as in SOLA.
 | `pom.xml` | Parent of all modules: module list, repositories, shared dependencies and plugins |
 | `.mvn/` | Marks the root so that `${maven.multiModuleProjectDirectory}` resolves |
 | `database/` | PostgreSQL scripts, changesets and test data (not a Maven module) |
-| `docs/` | This file and the READMEs of the former repositories (historical) |
+| `docs/` | This file |
 | `fitnesse/` | FitNesse acceptance tests (not a Maven module) |
 | `licenses/` | License header text |
 | `README.md` | Build instructions |
@@ -42,7 +42,6 @@ Paths on the right are `<SOLA-FAO repository>: <path inside it>`.
 | `ejb-parent/` | `sola-ejbs` (POM only) | `services: ejbs/pom.xml` |
 | `ejb-<name>/` | `sola-<name>` | `services: ejbs/<name>` |
 | `services-ear/` | `sola-services-ear` | `services: services-ear` |
-| `services-ear-with-admin/` | not built, see below | `services: services-ear-with-admin` |
 
 The EJB modules are `address`, `admin`, `administrative`, `application`, `cadastre`,
 `digitalarchive` (artifact `sola-digital-archive`), `party`, `refdata`, `scheduler`,
@@ -99,7 +98,7 @@ Rules for new modules:
 - The generated WSDL files moved from `services/boundary/wsdl/` to
   `web-services/target/wsdl/`. `web-service-clients` reads them from there and
   declares a `provided` dependency on the WAR to fix the build order.
-- Repository URLs were replaced: Maven Central first, then OSGeo, JBoss and, for
+- Repository URLs were replaced: Maven Central first, then OSGeo and, for
   `org.kabeja:kabeja:0.4` only, the SourceForge-hosted LogicalDOC repository. No
   standard repository publishes that library.
 - `web-service-clients/src/wsdl/www.w3.org/2005/05/xmlmime.xsd` is now tracked.
@@ -107,11 +106,16 @@ Rules for new modules:
   wrong.
 - `gits`, `gits2`, `.gitslave` and the Azure Pipelines files were removed.
 
-## Not part of the build
+## Removed as unused or broken
 
-`services-ear-with-admin/` has the same artifact ID as `services-ear` and depends
-on `org.fao.sola.admin.clients.web:sola-admin-clients-web:1504a`, which is not
-among these projects. It is kept for reference.
+- `services-ear-with-admin/`: it had the same artifact ID as `services-ear` and
+  needed `org.fao.sola.admin.clients.web:sola-admin-clients-web:1504a`, which is
+  not among these projects.
+- The per-repository `README.txt` files, which described the Git Slave setup.
+- The JBoss repository (nothing was downloaded from it), commented-out repository
+  blocks, the Clover and Sonar plugins, and the GlassFish plugin of
+  `web-services`, which pointed to `C:\glassfish3`.
+- Entries in `jax-ws-catalog.xml` whose target files do not exist.
 
 ## Git history
 
