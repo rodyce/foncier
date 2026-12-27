@@ -13,9 +13,9 @@ Contents:
 [Running the clients](#running-the-clients) ·
 [Troubleshooting](#troubleshooting)
 
-> **Work in progress on this branch.** The build and the desktop clients are
-> moving to Java 21. **The map does not work on Java 9 or later** until GeoTools
-> is upgraded. For a fully working system use the `release/1503a-java8` branch.
+> **Modernization in progress on this branch.** The desktop clients run on
+> Java 21. The application server still runs Java 8 until it moves to Payara 7.
+> For the last all-Java-8 state use the `release/1503a-java8` branch.
 
 ## Quick start
 
@@ -36,7 +36,7 @@ The server needs a few minutes on its first start.
 
 | Requirement | Notes |
 |---|---|
-| **JDK 21 or later** | Tested with 21; 27 also builds and logs in. The code is compiled for Java 8, which the application server still runs. |
+| **JDK 21 or later** | Tested with 21; 27 also builds and logs in. The server code is compiled for Java 8, which the application server still runs. |
 | **Maven 3** | Tested with Maven 3.10.2 |
 | **Git** | To clone the repository |
 | **Internet access** | For dependencies and container images |
@@ -278,7 +278,7 @@ For a server elsewhere or on another port, add its address:
 The script selects the JDK through `dev-shell` and tells the client where the web
 services are. To copy a client to a machine without this repository, take its
 JAR together with the `lib/` directory next to it, and start it with
-`java -jar` on Java 8 or later. It then connects to `localhost:8080`.
+`java -jar` on Java 17 or later. It then connects to `localhost:8080`.
 
 ### Option B: OpenWebStart
 
@@ -306,7 +306,7 @@ These steps were written for version 1.14.1.
 - **macOS:** download the `.dmg` for your processor (Apple Silicon or Intel),
   open it and run the installer.
 
-No separate Java is needed: OpenWebStart downloads a matching Java 8 (Eclipse
+No separate Java is needed: OpenWebStart downloads a matching Java 21 (Eclipse
 Temurin) on first launch.
 
 Only the Debian package has been tested with this project. The AUR, Windows and
@@ -329,7 +329,7 @@ address it was downloaded from, so other ports need no extra settings.
 
 On the first launch:
 
-1. It downloads Java 8 and the application, which takes a few minutes.
+1. It downloads Java 21 and the application, which takes a few minutes.
 2. It warns that the signature cannot be verified, because the certificate is
    self-signed. Check that the publisher is **Foncier development**, tick
    **Always trust content from this publisher** and choose **Run**. Without the
