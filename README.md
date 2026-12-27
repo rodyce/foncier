@@ -17,7 +17,8 @@ layout.
 | **Git** | To clone the repository |
 | **Internet access** | For dependencies, and for timestamping when the Web Start JARs are signed |
 
-No database or application server is needed to compile and package.
+No database or application server is needed to compile and package. To run the
+system you also need Docker.
 
 Install JDK 8 and Maven:
 
@@ -154,7 +155,7 @@ the JAR's classpath:
 mvn clean package -DskipTests -P Runnable
 ```
 
-The clients need a running server.
+The clients need a running server: see [docs/running.md](docs/running.md).
 
 ### 7. Tests
 
@@ -184,32 +185,14 @@ add `-DargLine=-Djava.awt.headless=true`.
 
 ## Running the system
 
-Building does not require this section.
-
-### Database
-
-The scripts are in `database/`. They need PostgreSQL with the PostGIS and
-`uuid-ossp` extensions, `psql`, and `7z` for the test data.
-
 ```sh
-cd database
-./create_database.sh
+mvn clean package -DskipTests -P Runnable        # with JDK 8, step 2 above
+docker compose up -d --build                     # database and application server
+java -jar swing-desktop/target/sola-desktop.jar  # sign in: test / test
 ```
 
-Before running it, edit the `psql` and `zip_exe` paths at the top of the script.
-They default to Debian's PostgreSQL 9.3 locations. Errors are written to
-`build.log`. `database/README.txt` describes changesets and the other scripts.
-
-### Application server
-
-SOLA targets Java EE 6 on GlassFish 3.1.2 (Metro 2.2). The server needs JDBC
-resources for the database, mainly `jdbc/sola`. Deploy
-`services-ear/target/sola-services-ear.ear`.
-
-Deployment has not been verified for this repository. To use the
-`maven-glassfish-plugin` goals in `services-ear`, define the properties
-`local.glassfish.home`, `local.glassfish.user`, `local.glassfish.passfile` and
-`local.glassfish.domain`, for example in a `~/.m2/settings.xml` profile.
+See [docs/running.md](docs/running.md) for the other clients, ports,
+troubleshooting and what this setup does not cover.
 
 ## Security notes
 
