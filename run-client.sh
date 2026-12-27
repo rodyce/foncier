@@ -35,5 +35,5 @@ for service in CASE_MANAGEMENT_SERVICE:casemanagement REFERENCE_DATA_SERVICE:ref
     opts+=("-Djnlp.SOLA_WS_${service%:*}_URL=${server%/}/sola/webservices/${service#*:}-service?wsdl")
 done
 
-# dev-shell.sh selects JDK 8
+# dev-shell.sh selects the JDK
 exec "$root/dev-shell.sh" java "${opts[@]}" -jar "$jar"

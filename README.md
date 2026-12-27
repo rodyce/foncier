@@ -13,6 +13,10 @@ Contents:
 [Running the clients](#running-the-clients) ·
 [Troubleshooting](#troubleshooting)
 
+> **Work in progress on this branch.** The build and the desktop clients are
+> moving to Java 21. **The map does not work on Java 9 or later** until GeoTools
+> is upgraded. For a fully working system use the `release/1503a-java8` branch.
+
 ## Quick start
 
 With [the prerequisites](#1-prerequisites) installed, from the repository root:
@@ -32,7 +36,7 @@ The server needs a few minutes on its first start.
 
 | Requirement | Notes |
 |---|---|
-| **JDK 8** | Required. The build uses `tools.jar` and the endorsed-API mechanism, both removed in later JDKs. The build stops with a message on any other version. |
+| **JDK 21 or later** | Tested with 21; 27 also builds and logs in. The code is compiled for Java 8, which the application server still runs. |
 | **Maven 3** | Tested with Maven 3.10.2 |
 | **Git** | To clone the repository |
 | **Internet access** | For dependencies and container images |
@@ -41,71 +45,33 @@ The server needs a few minutes on its first start.
 
 No database or application server is needed to compile and package.
 
-Install JDK 8 and Maven:
+Install a JDK and Maven:
 
 ```sh
 # Arch / CachyOS
-sudo pacman -S jdk8-openjdk maven git
-# Debian / Ubuntu (if your release still packages JDK 8)
-sudo apt install openjdk-8-jdk maven git
+sudo pacman -S jdk21-openjdk maven git
+# Debian / Ubuntu
+sudo apt install openjdk-21-jdk maven git
 ```
 
-On other systems, use a JDK 8 build such as Eclipse Temurin.
+On other systems, use a JDK 21 build such as Eclipse Temurin.
 
-### 2. Select JDK 8 (before building)
+### 2. Select the JDK (before building)
 
-**`JAVA_HOME` must point to JDK 8 before you run any Maven command** in the steps
-below. Use either the project shell or set it yourself.
-
-#### Option A: the project shell (recommended)
-
-It finds a JDK 8, sets `JAVA_HOME` and `PATH`, and opens a new shell in the
-repository root with a `(foncier)` prompt. Your own settings are not changed;
-type `exit` to leave.
+**`JAVA_HOME` must point to JDK 21 or later before you run any Maven command.**
+The project shell does this for you:
 
 ```sh
-./dev-shell.sh                  # bash or zsh (Linux, macOS)
+./dev-shell.sh                  # bash or zsh; or: ./dev-shell.sh mvn ...
 ```
 
 ```powershell
-.\dev-shell.ps1                 # PowerShell (Windows)
+.\dev-shell.ps1                 # PowerShell
 ```
 
-If PowerShell refuses to run the script, use
-`powershell -ExecutionPolicy Bypass -File .\dev-shell.ps1`.
-
-To run a single command without opening a shell:
-
-```sh
-./dev-shell.sh mvn clean package -DskipTests
-```
-
-```powershell
-.\dev-shell.ps1 mvn clean package '-DskipTests'
-```
-
-If no JDK 8 is found, or you want a particular one, set `FONCIER_JDK8` to its
-directory. `FONCIER_SHELL=bash` or `zsh` overrides your default shell.
-
-#### Option B: set `JAVA_HOME` yourself
-
-```sh
-# bash or zsh; adjust the path to your installation
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk
-export PATH="$JAVA_HOME/bin:$PATH"
-```
-
-```powershell
-# PowerShell; adjust the path to your installation
-$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-8.0.442.6-hotspot'
-$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
-```
-
-#### Check
-
-```sh
-mvn -version                    # must report "Java version: 1.8"
-```
+It prefers JDK 21, sets `JAVA_HOME` and `PATH`, and opens a shell with a
+`(foncier)` prompt. Set `FONCIER_JDK` to choose a particular installation, or
+set `JAVA_HOME` yourself.
 
 ### 3. Check your Maven settings
 
@@ -128,7 +94,7 @@ entries:
 
 ### 4. Build
 
-With JDK 8 selected (step 2), from the repository root:
+With the JDK selected (step 2), from the repository root:
 
 ```sh
 git clone <repository-url> FONCIER   # or use your existing copy
@@ -309,10 +275,10 @@ For a server elsewhere or on another port, add its address:
 ./run-client.sh desktop http://localhost:18080
 ```
 
-The script selects JDK 8 through `dev-shell` and tells the client where the web
+The script selects the JDK through `dev-shell` and tells the client where the web
 services are. To copy a client to a machine without this repository, take its
 JAR together with the `lib/` directory next to it, and start it with
-`java -jar` on Java 8. It then connects to `localhost:8080`.
+`java -jar` on Java 8 or later. It then connects to `localhost:8080`.
 
 ### Option B: OpenWebStart
 

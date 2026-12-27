@@ -1,35 +1,41 @@
 #!/usr/bin/env bash
-# FONCIER project prompt: a shell with JDK 8 selected, ready to build.
+# FONCIER project prompt: a shell with JDK 21 or later selected, ready to build.
 #
 #   ./dev-shell.sh                     open an interactive bash or zsh
 #   ./dev-shell.sh mvn clean package   run one command with the same environment
 #
-# Set FONCIER_JDK8 to choose a JDK 8 installation, and FONCIER_SHELL (bash or
+# Set FONCIER_JDK to choose a JDK installation, and FONCIER_SHELL (bash or
 # zsh) to choose the shell. The default shell is $SHELL.
 
-is_jdk8() {
+# Major version of the JDK in a directory, or nothing
+jdk_major() {
     [ -n "$1" ] && [ -x "$1/bin/javac" ] &&
-        "$1/bin/javac" -version 2>&1 | grep -q '^javac 1\.8\.'
+        "$1/bin/javac" -version 2>&1 | sed -n 's/^javac \([0-9]*\).*/\1/p'
 }
 
-find_jdk8() {
-    local dir
-    if [ -n "${FONCIER_JDK8:-}" ]; then
+is_suitable() {
+    local major
+    major=$(jdk_major "$1")
+    [ -n "$major" ] && [ "$major" -ge 21 ]
+}
+
+find_jdk() {
+    local dir major
+    if [ -n "${FONCIER_JDK:-}" ]; then
         # An explicit choice is never silently replaced by another JDK
-        is_jdk8 "$FONCIER_JDK8" && printf '%s\n' "$FONCIER_JDK8"
+        is_suitable "$FONCIER_JDK" && printf '%s\n' "$FONCIER_JDK"
         return
     fi
+    local candidates=("${JAVA_HOME:-}" /usr/lib/jvm/* "$HOME"/.sdkman/candidates/java/* "$HOME"/.jdks/*)
     if [ -x /usr/libexec/java_home ]; then # macOS
-        dir=$(/usr/libexec/java_home -v 1.8 2>/dev/null)
-        is_jdk8 "$dir" && { printf '%s\n' "$dir"; return; }
+        candidates+=("$(/usr/libexec/java_home -v 21 2>/dev/null)")
     fi
-    for dir in "${JAVA_HOME:-}" \
-        /usr/lib/jvm/java-8-openjdk* \
-        /usr/lib/jvm/java-1.8* \
-        /usr/lib/jvm/*-8 /usr/lib/jvm/*-8-* /usr/lib/jvm/*-8.* \
-        "$HOME"/.sdkman/candidates/java/8* \
-        "$HOME"/.jdks/*1.8*; do
-        is_jdk8 "$dir" && { printf '%s\n' "$dir"; return; }
+    # Java 21 is the version this project is tested with
+    for dir in "${candidates[@]}"; do
+        [ "$(jdk_major "$dir")" = 21 ] && { printf '%s\n' "$dir"; return; }
+    done
+    for dir in "${candidates[@]}"; do
+        is_suitable "$dir" && { printf '%s\n' "$dir"; return; }
     done
 }
 
@@ -39,8 +45,8 @@ fail() {
 }
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd) || exit 1
-jdk=$(find_jdk8)
-[ -n "$jdk" ] || fail "no JDK 8 found. Install one, or set FONCIER_JDK8 to its directory."
+jdk=$(find_jdk)
+[ -n "$jdk" ] || fail "no JDK 21 or later found. Install one, or set FONCIER_JDK to its directory."
 
 export JAVA_HOME="$jdk"
 export PATH="$JAVA_HOME/bin:$PATH"

@@ -43,6 +43,7 @@
                     <skipTests>${smoke.skip}</skipTests>
                     <!-- A new JVM for each test class -->
                     <reuseForks>false</reuseForks>
+                    <argLine>--add-exports=java.xml.crypto/com.sun.org.apache.xml.internal.security.algorithms=ALL-UNNAMED</argLine>
                     <systemPropertyVariables>
                         <smoke.server>${smoke.server}</smoke.server>
                         <user.home>${project.build.directory}/home</user.home>
