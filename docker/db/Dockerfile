@@ -6,7 +6,7 @@ COPY database/data/waiheke.7z /tmp/
 RUN 7z e -y -o/data /tmp/waiheke.7z
 
 # PostgreSQL with PostGIS, loaded from database/ the first time it starts
-FROM postgis/postgis:11-3.3
+FROM postgis/postgis:17-3.5
 COPY database/database.sql /opt/sola-db/
 COPY database/schema /opt/sola-db/schema
 COPY database/config /opt/sola-db/config

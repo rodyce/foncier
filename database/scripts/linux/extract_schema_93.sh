@@ -54,7 +54,7 @@ echo "Starting Extract at $(date)" > $EXTRACT_LOG 2>&1
 # file in the schema directory. 
 echo "Dumping SOLA schemas..."
 echo "### Dumping SOLA schemas..." >> $EXTRACT_LOG 2>&1 
-$pg_dump -h $host -p $port -U $username -d $dbname -F p --schema-only \
+$pg_dump -h $host -p $port -U $username -d $dbname -F p --schema-only --no-owner --no-privileges \
     -n address -n party -n document -n transaction -n source \
 	-n cadastre -n system -n administrative -n application \
 	-n bulk_operation -n opentenure \

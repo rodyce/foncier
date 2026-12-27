@@ -9,9 +9,5 @@ DROP SCHEMA IF EXISTS system CASCADE;
 DROP SCHEMA IF EXISTS administrative CASCADE;
 DROP SCHEMA IF EXISTS application CASCADE;
 DROP SCHEMA IF EXISTS opentenure CASCADE;
-
-
-
-
-
-
+-- Left over only if an earlier load stopped half way, see fn_triggerall
+DROP TABLE IF EXISTS public.suspended_foreign_key;

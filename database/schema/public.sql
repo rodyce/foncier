@@ -68,6 +68,11 @@ COMMENT ON FUNCTION public.f_for_trg_track_history(
 ) IS 'This function is called after a change is happening in a table to push the former values to the historic keeping table.';
     
 -- Function public.fn_triggerall --
+-- Managed PostgreSQL services give no superuser, and only a superuser can
+-- disable the triggers behind foreign keys. The keys are therefore dropped and
+-- remembered in public.suspended_foreign_key, then added again, which also
+-- checks all the rows. After that ALTER TABLE ... TRIGGER ALL needs only table
+-- ownership, both here and in the data scripts.
 CREATE OR REPLACE FUNCTION public.fn_triggerall(
  doenable bool
 ) RETURNS integer 
@@ -75,26 +80,55 @@ AS $$
 DECLARE
   rec RECORD;
 BEGIN
-  FOR rec IN select * from information_schema.tables where table_type = 'BASE TABLE' and table_schema not in ('pg_catalog', 'information_schema')
+  IF NOT doenable THEN
+    CREATE TABLE IF NOT EXISTS public.suspended_foreign_key(
+      table_name text NOT NULL,
+      constraint_name name NOT NULL,
+      definition text NOT NULL,
+      PRIMARY KEY (table_name, constraint_name));
+    FOR rec IN
+      SELECT c.conrelid::regclass::text AS table_name, c.conname, pg_get_constraintdef(c.oid) AS definition
+      FROM pg_constraint c INNER JOIN pg_class t ON t.oid = c.conrelid
+      WHERE c.contype = 'f' AND c.conparentid = 0 AND pg_has_role(current_user, t.relowner, 'USAGE')
+    LOOP
+      INSERT INTO public.suspended_foreign_key VALUES (rec.table_name, rec.conname, rec.definition);
+      EXECUTE format('ALTER TABLE %s DROP CONSTRAINT %I', rec.table_name, rec.conname);
+    END LOOP;
+  END IF;
+
+  -- Only tables of this role: extensions such as PostGIS belong to another one
+  FOR rec IN
+    SELECT t.oid::regclass::text AS table_name
+    FROM pg_class t INNER JOIN pg_namespace n ON n.oid = t.relnamespace
+    WHERE t.relkind IN ('r', 'p') AND t.relpersistence != 't'
+      AND n.nspname NOT IN ('pg_catalog', 'information_schema')
+      AND pg_has_role(current_user, t.relowner, 'USAGE')
   LOOP
-    IF DoEnable THEN
-      EXECUTE 'ALTER TABLE "'  || rec.table_schema || '"."' ||  rec.table_name || '" ENABLE TRIGGER ALL';
-    ELSE
-      EXECUTE 'ALTER TABLE "'  || rec.table_schema || '"."' ||  rec.table_name || '" DISABLE TRIGGER ALL';
-    END IF; 
-  END LOOP; 
+    EXECUTE format('ALTER TABLE %s %s TRIGGER ALL', rec.table_name,
+      CASE WHEN doenable THEN 'ENABLE' ELSE 'DISABLE' END);
+  END LOOP;
+
+  IF doenable AND to_regclass('public.suspended_foreign_key') IS NOT NULL THEN
+    FOR rec IN SELECT * FROM public.suspended_foreign_key LOOP
+      EXECUTE format('ALTER TABLE %s ADD CONSTRAINT %I %s', rec.table_name, rec.constraint_name, rec.definition);
+    END LOOP;
+    DROP TABLE public.suspended_foreign_key;
+  END IF;
   RETURN 1;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql
+-- so that table names and constraint definitions are schema qualified
+SET search_path = pg_catalog;
 COMMENT ON FUNCTION public.fn_triggerall(
  doenable bool
-) IS 'This function can be used to disable all triggers in the database.
+) IS 'This function can be used to disable all triggers and foreign keys of the tables
+owned by the current user. It needs no superuser.
 
 <b>How to use </b>
-to call to disable all triggers in all schemas in db
+to call to disable all triggers and foreign keys in all schemas in db
 select fn_triggerall(false);
 
-to call to enable all triggers in all schemas in db
+to call to enable them again, which fails if a row violates a foreign key
 select fn_triggerall(true);
 ';
     
@@ -147,8 +181,6 @@ $BODY$
 $BODY$
   LANGUAGE plpgsql VOLATILE
   COST 100;
-ALTER FUNCTION compare_strings(character varying, character varying)
-  OWNER TO postgres;
 COMMENT ON FUNCTION compare_strings(character varying, character varying) IS E'Special string compare function. Allows spaces to be recognized as valid search parameters when entered as \s';
     
 -- Function public.get_geometry_with_srid --
@@ -199,8 +231,6 @@ END;
 $BODY$
   LANGUAGE plpgsql VOLATILE
   COST 100;
-ALTER FUNCTION public.get_translation(character varying, character varying)
-  OWNER TO postgres;
 COMMENT ON FUNCTION public.get_translation(character varying, character varying) IS 'This function is used to translate the values that are supposed to be multilingual like the reference data values (display_value)';
     
 -- Function public.clean_db_foreign_constraints --

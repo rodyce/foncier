@@ -9,8 +9,11 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import org.sola.clients.beans.security.SecurityBean;
 import org.sola.services.boundary.wsclients.WSManager;
+import org.sola.webservices.spatial.QueryForNavigation;
 
 import org.sola.webservices.transferobjects.casemanagement.ApplicationTO;
+import org.sola.webservices.search.ConfigMapLayerTO;
+import org.sola.webservices.search.MapDefinitionTO;
 
 /**
  * Checks a running server loaded with the test data, through the same client
@@ -57,6 +60,35 @@ public class ServerSmokeTest {
     public void mapDefinition() throws Exception {
         assertFalse(WSManager.getInstance().getSearchService().getMapDefinition()
                 .getLayers().isEmpty());
+    }
+
+    @Test
+    public void mapQueries() throws Exception {
+        MapDefinitionTO map = WSManager.getInstance().getSearchService().getMapDefinition();
+        int features = 0;
+        for (ConfigMapLayerTO layer : map.getLayers()) {
+            if (!"pojo".equals(layer.getTypeCode())) {
+                continue;
+            }
+            QueryForNavigation query = new QueryForNavigation();
+            query.setQueryName(layer.getPojoQueryName());
+            query.setWest(map.getWest());
+            query.setSouth(map.getSouth());
+            query.setEast(map.getEast());
+            query.setNorth(map.getNorth());
+            query.setSrid(map.getCrsList().get(0).getSrid());
+            features += WSManager.getInstance().getSpatialService()
+                    .getSpatialForNavigation(query).getToAdd().size();
+        }
+        assertTrue("map features", features > 0);
+
+        // Parcel nodes, as the cadastre change tools request them
+        WSManager.getInstance().getCadastreService().getCadastreObjectNode(
+                map.getWest(), map.getSouth(), map.getEast(), map.getNorth(),
+                map.getCrsList().get(0).getSrid(), "parcel");
+        WSManager.getInstance().getCadastreService().getCadastreObjectNodePotential(
+                map.getWest(), map.getSouth(), map.getEast(), map.getNorth(),
+                map.getCrsList().get(0).getSrid(), "parcel");
     }
 
     @Test
