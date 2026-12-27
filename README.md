@@ -253,7 +253,7 @@ data). The clients keep settings, logs and a document cache in `~/sola`. The
 
 | | Option A: desktop only | Option B: OpenWebStart |
 |---|---|---|
-| Needs | A build of this repository and JDK 8 | OpenWebStart and the server's address |
+| Needs | A build of this repository and JDK 21 or later | OpenWebStart and the server's address |
 | Downloads from the server | Nothing but data | The application itself |
 | Applications | Desktop, Admin, Bulk Operations | Desktop, Admin |
 
