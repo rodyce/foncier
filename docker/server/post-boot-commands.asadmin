@@ -1,2 +1,10 @@
+set resources.jdbc-connection-pool.sola.property.User=sola
+set resources.jdbc-connection-pool.sola.property.Password=${ENV=FONCIER_DB_PASSWORD}
+set resources.jdbc-connection-pool.sola.property.ServerName=${ENV=DATABASE_HOST}
+set resources.jdbc-connection-pool.sola.property.PortNumber=${ENV=DATABASE_PORT}
+set resources.jdbc-connection-pool.sola.property.URL=jdbc:postgresql://${ENV=DATABASE_HOST}:${ENV=DATABASE_PORT}/sola
+set resources.jdbc-connection-pool.sola.property.Url=jdbc:postgresql://${ENV=DATABASE_HOST}:${ENV=DATABASE_PORT}/sola
+set resources.jdbc-connection-pool.sola.property.SslMode=${ENV=FONCIER_DB_SSLMODE}
+set resources.jdbc-connection-pool.sola.property.SslRootCert=${ENV=FONCIER_DB_SSLROOTCERT}
 deploy --force=true --precompilejsp=false --availabilityEnabled=false --verify=false --name=sola-services-ear-1503a --properties=implicitCdiEnabled=true:preserveAppScopedResources=false --target=server /opt/foncier/sola-services-ear.ear
 deploy --force=true --precompilejsp=false --availabilityEnabled=false --verify=false --name=desktop-web-start-1503a --contextroot=sola --properties=implicitCdiEnabled=true:preserveAppScopedResources=false:cdiDevModeEnabled=false --target=server /opt/foncier/desktop-web-start.war

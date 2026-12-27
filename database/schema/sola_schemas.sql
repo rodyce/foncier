@@ -15,7 +15,6 @@ SET client_min_messages = warning;
 CREATE SCHEMA address;
 
 
-ALTER SCHEMA address OWNER TO postgres;
 
 --
 -- Name: SCHEMA address; Type: COMMENT; Schema: -; Owner: postgres
@@ -31,7 +30,6 @@ COMMENT ON SCHEMA address IS 'Extension to the LADM for capturing postal and phy
 CREATE SCHEMA administrative;
 
 
-ALTER SCHEMA administrative OWNER TO postgres;
 
 --
 -- Name: SCHEMA administrative; Type: COMMENT; Schema: -; Owner: postgres
@@ -47,7 +45,6 @@ COMMENT ON SCHEMA administrative IS 'The SOLA implementation of the LADM Adminis
 CREATE SCHEMA application;
 
 
-ALTER SCHEMA application OWNER TO postgres;
 
 --
 -- Name: SCHEMA application; Type: COMMENT; Schema: -; Owner: postgres
@@ -63,7 +60,6 @@ COMMENT ON SCHEMA application IS 'Extension to the LADM used by SOLA to implemen
 CREATE SCHEMA bulk_operation;
 
 
-ALTER SCHEMA bulk_operation OWNER TO postgres;
 
 --
 -- Name: SCHEMA bulk_operation; Type: COMMENT; Schema: -; Owner: postgres
@@ -78,7 +74,6 @@ COMMENT ON SCHEMA bulk_operation IS 'Extension to the LADM used by SOLA to imple
 CREATE SCHEMA cadastre;
 
 
-ALTER SCHEMA cadastre OWNER TO postgres;
 
 --
 -- Name: SCHEMA cadastre; Type: COMMENT; Schema: -; Owner: postgres
@@ -94,7 +89,6 @@ COMMENT ON SCHEMA cadastre IS 'The SOLA implementation of the LADM Spatial Unit 
 CREATE SCHEMA document;
 
 
-ALTER SCHEMA document OWNER TO postgres;
 
 --
 -- Name: SCHEMA document; Type: COMMENT; Schema: -; Owner: postgres
@@ -110,7 +104,6 @@ COMMENT ON SCHEMA document IS 'Extension to the LADM used by SOLA to store elect
 CREATE SCHEMA party;
 
 
-ALTER SCHEMA party OWNER TO postgres;
 
 --
 -- Name: SCHEMA party; Type: COMMENT; Schema: -; Owner: postgres
@@ -126,7 +119,6 @@ COMMENT ON SCHEMA party IS 'The SOLA implementation of the LADM Party package. R
 CREATE SCHEMA source;
 
 
-ALTER SCHEMA source OWNER TO postgres;
 
 --
 -- Name: SCHEMA source; Type: COMMENT; Schema: -; Owner: postgres
@@ -142,7 +134,6 @@ COMMENT ON SCHEMA source IS 'The SOLA implementation of the LADM LA_Source class
 CREATE SCHEMA system;
 
 
-ALTER SCHEMA system OWNER TO postgres;
 
 --
 -- Name: SCHEMA system; Type: COMMENT; Schema: -; Owner: postgres
@@ -158,7 +149,6 @@ COMMENT ON SCHEMA system IS 'Extension to the LADM that contains SOLA system con
 CREATE SCHEMA transaction;
 
 
-ALTER SCHEMA transaction OWNER TO postgres;
 
 --
 -- Name: SCHEMA transaction; Type: COMMENT; Schema: -; Owner: postgres
@@ -186,7 +176,6 @@ end;
 $$;
 
 
-ALTER FUNCTION administrative.ba_unit_name_is_valid(name_firstpart character varying, name_lastpart character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION ba_unit_name_is_valid(name_firstpart character varying, name_lastpart character varying); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -213,7 +202,6 @@ end;
 $$;
 
 
-ALTER FUNCTION administrative.f_for_tbl_rrr_trg_change_from_pending() OWNER TO postgres;
 
 --
 -- Name: FUNCTION f_for_tbl_rrr_trg_change_from_pending(); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -240,7 +228,6 @@ END;
 $$;
 
 
-ALTER FUNCTION administrative.get_ba_unit_pending_action(baunit_id character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_ba_unit_pending_action(baunit_id character varying); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -268,7 +255,6 @@ END;
 $$;
 
 
-ALTER FUNCTION administrative.get_calculated_area_size_action(co_list character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_calculated_area_size_action(co_list character varying); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -321,7 +307,6 @@ END;
 $$;
 
 
-ALTER FUNCTION administrative.get_concatenated_name(baunit_id character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_concatenated_name(baunit_id character varying); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -377,7 +362,6 @@ END;
 $$;
 
 
-ALTER FUNCTION administrative.get_objections(namelastpart character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_objections(namelastpart character varying); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -549,7 +533,6 @@ END;
 $$;
 
 
-ALTER FUNCTION administrative.get_parcel_ownergender(gender character varying, query character varying) OWNER TO postgres;
 
 --
 -- Name: get_parcel_ownernames(character varying); Type: FUNCTION; Schema: administrative; Owner: postgres
@@ -594,7 +577,6 @@ END;
 $$;
 
 
-ALTER FUNCTION administrative.get_parcel_ownernames(baunit_id character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_parcel_ownernames(baunit_id character varying); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -1223,7 +1205,6 @@ END;
 $$;
 
 
-ALTER FUNCTION administrative.getsysregmanagement(fromdate character varying, todate character varying, namelastpart character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION getsysregmanagement(fromdate character varying, todate character varying, namelastpart character varying); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -1841,7 +1822,6 @@ END;
 $$;
 
 
-ALTER FUNCTION administrative.getsysregprogress(fromdate character varying, todate character varying, namelastpart character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION getsysregprogress(fromdate character varying, todate character varying, namelastpart character varying); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -2325,7 +2305,6 @@ END;
 $$;
 
 
-ALTER FUNCTION administrative.getsysregstatus(fromdate character varying, todate character varying, namelastpart character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION getsysregstatus(fromdate character varying, todate character varying, namelastpart character varying); Type: COMMENT; Schema: administrative; Owner: postgres
@@ -2387,7 +2366,6 @@ END;
 $$;
 
 
-ALTER FUNCTION application.get_concatenated_name(service_id character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_concatenated_name(service_id character varying); Type: COMMENT; Schema: application; Owner: postgres
@@ -2707,7 +2685,6 @@ BEGIN
    END; $$;
 
 
-ALTER FUNCTION application.get_work_summary(from_date date, to_date date) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_work_summary(from_date date, to_date date); Type: COMMENT; Schema: application; Owner: postgres
@@ -2887,7 +2864,6 @@ END;
 $$;
 
 
-ALTER FUNCTION application.getlodgement(fromdate character varying, todate character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION getlodgement(fromdate character varying, todate character varying); Type: COMMENT; Schema: application; Owner: postgres
@@ -2937,7 +2913,6 @@ END;
 $$;
 
 
-ALTER FUNCTION application.getlodgetiming(fromdate date, todate date) OWNER TO postgres;
 
 --
 -- Name: FUNCTION getlodgetiming(fromdate date, todate date); Type: COMMENT; Schema: application; Owner: postgres
@@ -2968,7 +2943,6 @@ end;
 $$;
 
 
-ALTER FUNCTION bulk_operation.clean_after_rollback() OWNER TO postgres;
 
 --
 -- Name: FUNCTION clean_after_rollback(); Type: COMMENT; Schema: bulk_operation; Owner: postgres
@@ -3071,7 +3045,6 @@ end;
 $_$;
 
 
-ALTER FUNCTION bulk_operation.move_cadastre_objects(transaction_id_v character varying, change_user_v character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION move_cadastre_objects(transaction_id_v character varying, change_user_v character varying); Type: COMMENT; Schema: bulk_operation; Owner: postgres
@@ -3145,7 +3118,6 @@ end;
 $$;
 
 
-ALTER FUNCTION bulk_operation.move_other_objects(transaction_id_v character varying, change_user_v character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION move_other_objects(transaction_id_v character varying, change_user_v character varying); Type: COMMENT; Schema: bulk_operation; Owner: postgres
@@ -3179,7 +3151,6 @@ end;
 $$;
 
 
-ALTER FUNCTION bulk_operation.move_spatial_units(transaction_id_v character varying, change_user_v character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION move_spatial_units(transaction_id_v character varying, change_user_v character varying); Type: COMMENT; Schema: bulk_operation; Owner: postgres
@@ -3237,7 +3208,6 @@ end;
 $$;
 
 
-ALTER FUNCTION cadastre.add_topo_points(source public.geometry, target public.geometry) OWNER TO postgres;
 
 --
 -- Name: FUNCTION add_topo_points(source public.geometry, target public.geometry); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3263,7 +3233,6 @@ end;
 $$;
 
 
-ALTER FUNCTION cadastre.cadastre_object_name_is_valid(name_firstpart character varying, name_lastpart character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION cadastre_object_name_is_valid(name_firstpart character varying, name_lastpart character varying); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3314,7 +3283,6 @@ end;
 $$;
 
 
-ALTER FUNCTION cadastre.f_for_tbl_cadastre_object_trg_geommodify() OWNER TO postgres;
 
 --
 -- Name: FUNCTION f_for_tbl_cadastre_object_trg_geommodify(); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3341,7 +3309,6 @@ END;
 $$;
 
 
-ALTER FUNCTION cadastre.f_for_tbl_cadastre_object_trg_new() OWNER TO postgres;
 
 --
 -- Name: FUNCTION f_for_tbl_cadastre_object_trg_new(); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3364,7 +3331,6 @@ END;
 $$;
 
 
-ALTER FUNCTION cadastre.f_for_tbl_cadastre_object_trg_remove() OWNER TO postgres;
 
 --
 -- Name: FUNCTION f_for_tbl_cadastre_object_trg_remove(); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3394,7 +3360,6 @@ END;
 $$;
 
 
-ALTER FUNCTION cadastre.generate_spatial_unit_group_name(geom_v public.geometry, hierarchy_level_v integer, label_v character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION generate_spatial_unit_group_name(geom_v public.geometry, hierarchy_level_v integer, label_v character varying); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3416,7 +3381,6 @@ end;
 $$;
 
 
-ALTER FUNCTION cadastre.get_map_center_label(center_point public.geometry) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_map_center_label(center_point public.geometry); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3438,7 +3402,6 @@ end;
 $$;
 
 
-ALTER FUNCTION cadastre.get_new_cadastre_object_identifier_first_part(last_part character varying, cadastre_object_type character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_new_cadastre_object_identifier_first_part(last_part character varying, cadastre_object_type character varying); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3460,7 +3423,6 @@ end;
 $$;
 
 
-ALTER FUNCTION cadastre.get_new_cadastre_object_identifier_last_part(geom public.geometry, cadastre_object_type character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_new_cadastre_object_identifier_last_part(geom public.geometry, cadastre_object_type character varying); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3586,7 +3548,6 @@ END;
 $$;
 
 
-ALTER FUNCTION cadastre.snap_geometry_to_geometry(INOUT geom_to_snap public.geometry, INOUT target_geom public.geometry, snap_distance double precision, change_target_if_needed boolean, OUT snapped boolean, OUT target_is_changed boolean) OWNER TO postgres;
 
 --
 -- Name: FUNCTION snap_geometry_to_geometry(INOUT geom_to_snap public.geometry, INOUT target_geom public.geometry, snap_distance double precision, change_target_if_needed boolean, OUT snapped boolean, OUT target_is_changed boolean); Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -3610,7 +3571,6 @@ END;
 $$;
 
 
-ALTER FUNCTION party.is_rightholder(id character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION is_rightholder(id character varying); Type: COMMENT; Schema: party; Owner: postgres
@@ -3639,7 +3599,6 @@ end;
 $$;
 
 
-ALTER FUNCTION source.f_for_tbl_source_trg_change_of_status() OWNER TO postgres;
 
 --
 -- Name: FUNCTION f_for_tbl_source_trg_change_of_status(); Type: COMMENT; Schema: source; Owner: postgres
@@ -3701,7 +3660,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.check_brs(br_target character varying, conditions character varying[]) OWNER TO postgres;
 
 --
 -- Name: FUNCTION check_brs(br_target character varying, conditions character varying[]); Type: COMMENT; Schema: system; Owner: postgres
@@ -3799,7 +3757,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.consolidation_consolidate(admin_user character varying, process_name character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION consolidation_consolidate(admin_user character varying, process_name character varying); Type: COMMENT; Schema: system; Owner: postgres
@@ -3954,7 +3911,6 @@ END;
 $_$;
 
 
-ALTER FUNCTION system.consolidation_extract(admin_user character varying, everything boolean, process_name character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION consolidation_extract(admin_user character varying, everything boolean, process_name character varying); Type: COMMENT; Schema: system; Owner: postgres
@@ -3998,7 +3954,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.get_already_consolidated_records(OUT result character varying, OUT records_found boolean) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_already_consolidated_records(OUT result character varying, OUT records_found boolean); Type: COMMENT; Schema: system; Owner: postgres
@@ -4020,7 +3975,6 @@ end;
 $$;
 
 
-ALTER FUNCTION system.get_setting(setting_name character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION get_setting(setting_name character varying); Type: COMMENT; Schema: system; Owner: postgres
@@ -4045,7 +3999,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.process_log_update(log_input character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION process_log_update(log_input character varying); Type: COMMENT; Schema: system; Owner: postgres
@@ -4073,7 +4026,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.process_progress_get(process_id character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION process_progress_get(process_id character varying); Type: COMMENT; Schema: system; Owner: postgres
@@ -4102,7 +4054,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.process_progress_get_in_percentage(process_id character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION process_progress_get_in_percentage(process_id character varying); Type: COMMENT; Schema: system; Owner: postgres
@@ -4136,7 +4087,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.process_progress_set(process_id character varying, progress_value integer) OWNER TO postgres;
 
 --
 -- Name: FUNCTION process_progress_set(process_id character varying, progress_value integer); Type: COMMENT; Schema: system; Owner: postgres
@@ -4162,7 +4112,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.process_progress_start(process_id character varying, max_value integer) OWNER TO postgres;
 
 --
 -- Name: FUNCTION process_progress_start(process_id character varying, max_value integer); Type: COMMENT; Schema: system; Owner: postgres
@@ -4186,7 +4135,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.process_progress_stop(process_id character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION process_progress_stop(process_id character varying); Type: COMMENT; Schema: system; Owner: postgres
@@ -4213,7 +4161,6 @@ END;
 $$;
 
 
-ALTER FUNCTION system.setpassword(usrname character varying, pass character varying, changeuser character varying) OWNER TO postgres;
 
 --
 -- Name: FUNCTION setpassword(usrname character varying, pass character varying, changeuser character varying); Type: COMMENT; Schema: system; Owner: postgres
@@ -4244,7 +4191,6 @@ CREATE TABLE address (
 );
 
 
-ALTER TABLE address.address OWNER TO postgres;
 
 --
 -- Name: TABLE address; Type: COMMENT; Schema: address; Owner: postgres
@@ -4327,7 +4273,6 @@ CREATE TABLE address_historic (
 );
 
 
-ALTER TABLE address.address_historic OWNER TO postgres;
 
 SET search_path = administrative, pg_catalog;
 
@@ -4355,7 +4300,6 @@ CREATE TABLE ba_unit (
 );
 
 
-ALTER TABLE administrative.ba_unit OWNER TO postgres;
 
 --
 -- Name: TABLE ba_unit; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -4494,7 +4438,6 @@ CREATE TABLE ba_unit_area (
 );
 
 
-ALTER TABLE administrative.ba_unit_area OWNER TO postgres;
 
 --
 -- Name: TABLE ba_unit_area; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -4585,7 +4528,6 @@ CREATE TABLE ba_unit_area_historic (
 );
 
 
-ALTER TABLE administrative.ba_unit_area_historic OWNER TO postgres;
 
 --
 -- Name: ba_unit_as_party; Type: TABLE; Schema: administrative; Owner: postgres; Tablespace: 
@@ -4598,7 +4540,6 @@ CREATE TABLE ba_unit_as_party (
 );
 
 
-ALTER TABLE administrative.ba_unit_as_party OWNER TO postgres;
 
 --
 -- Name: TABLE ba_unit_as_party; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -4644,7 +4585,6 @@ CREATE TABLE ba_unit_contains_spatial_unit (
 );
 
 
-ALTER TABLE administrative.ba_unit_contains_spatial_unit OWNER TO postgres;
 
 --
 -- Name: TABLE ba_unit_contains_spatial_unit; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -4719,7 +4659,6 @@ CREATE TABLE ba_unit_contains_spatial_unit_historic (
 );
 
 
-ALTER TABLE administrative.ba_unit_contains_spatial_unit_historic OWNER TO postgres;
 
 --
 -- Name: ba_unit_first_name_part_seq; Type: SEQUENCE; Schema: administrative; Owner: postgres
@@ -4734,7 +4673,6 @@ CREATE SEQUENCE ba_unit_first_name_part_seq
     CYCLE;
 
 
-ALTER TABLE administrative.ba_unit_first_name_part_seq OWNER TO postgres;
 
 --
 -- Name: SEQUENCE ba_unit_first_name_part_seq; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -4768,7 +4706,6 @@ CREATE TABLE ba_unit_historic (
 );
 
 
-ALTER TABLE administrative.ba_unit_historic OWNER TO postgres;
 
 --
 -- Name: ba_unit_last_name_part_seq; Type: SEQUENCE; Schema: administrative; Owner: postgres
@@ -4783,7 +4720,6 @@ CREATE SEQUENCE ba_unit_last_name_part_seq
     CYCLE;
 
 
-ALTER TABLE administrative.ba_unit_last_name_part_seq OWNER TO postgres;
 
 --
 -- Name: SEQUENCE ba_unit_last_name_part_seq; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -4804,7 +4740,6 @@ CREATE TABLE ba_unit_rel_type (
 );
 
 
-ALTER TABLE administrative.ba_unit_rel_type OWNER TO postgres;
 
 --
 -- Name: TABLE ba_unit_rel_type; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -4857,7 +4792,6 @@ CREATE TABLE ba_unit_target (
 );
 
 
-ALTER TABLE administrative.ba_unit_target OWNER TO postgres;
 
 --
 -- Name: TABLE ba_unit_target; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -4932,7 +4866,6 @@ CREATE TABLE ba_unit_target_historic (
 );
 
 
-ALTER TABLE administrative.ba_unit_target_historic OWNER TO postgres;
 
 --
 -- Name: ba_unit_type; Type: TABLE; Schema: administrative; Owner: postgres; Tablespace: 
@@ -4946,7 +4879,6 @@ CREATE TABLE ba_unit_type (
 );
 
 
-ALTER TABLE administrative.ba_unit_type OWNER TO postgres;
 
 --
 -- Name: TABLE ba_unit_type; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5003,7 +4935,6 @@ CREATE TABLE condition_for_rrr (
 );
 
 
-ALTER TABLE administrative.condition_for_rrr OWNER TO postgres;
 
 --
 -- Name: TABLE condition_for_rrr; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5110,7 +5041,6 @@ CREATE TABLE condition_for_rrr_historic (
 );
 
 
-ALTER TABLE administrative.condition_for_rrr_historic OWNER TO postgres;
 
 --
 -- Name: condition_type; Type: TABLE; Schema: administrative; Owner: postgres; Tablespace: 
@@ -5124,7 +5054,6 @@ CREATE TABLE condition_type (
 );
 
 
-ALTER TABLE administrative.condition_type OWNER TO postgres;
 
 --
 -- Name: TABLE condition_type; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5177,7 +5106,6 @@ CREATE TABLE mortgage_isbased_in_rrr (
 );
 
 
-ALTER TABLE administrative.mortgage_isbased_in_rrr OWNER TO postgres;
 
 --
 -- Name: TABLE mortgage_isbased_in_rrr; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5252,7 +5180,6 @@ CREATE TABLE mortgage_isbased_in_rrr_historic (
 );
 
 
-ALTER TABLE administrative.mortgage_isbased_in_rrr_historic OWNER TO postgres;
 
 --
 -- Name: mortgage_type; Type: TABLE; Schema: administrative; Owner: postgres; Tablespace: 
@@ -5266,7 +5193,6 @@ CREATE TABLE mortgage_type (
 );
 
 
-ALTER TABLE administrative.mortgage_type OWNER TO postgres;
 
 --
 -- Name: TABLE mortgage_type; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5327,7 +5253,6 @@ CREATE TABLE notation (
 );
 
 
-ALTER TABLE administrative.notation OWNER TO postgres;
 
 --
 -- Name: TABLE notation; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5466,7 +5391,6 @@ CREATE TABLE notation_historic (
 );
 
 
-ALTER TABLE administrative.notation_historic OWNER TO postgres;
 
 --
 -- Name: notation_reference_nr_seq; Type: SEQUENCE; Schema: administrative; Owner: postgres
@@ -5481,7 +5405,6 @@ CREATE SEQUENCE notation_reference_nr_seq
     CYCLE;
 
 
-ALTER TABLE administrative.notation_reference_nr_seq OWNER TO postgres;
 
 --
 -- Name: SEQUENCE notation_reference_nr_seq; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5506,7 +5429,6 @@ CREATE TABLE party_for_rrr (
 );
 
 
-ALTER TABLE administrative.party_for_rrr OWNER TO postgres;
 
 --
 -- Name: TABLE party_for_rrr; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5589,7 +5511,6 @@ CREATE TABLE party_for_rrr_historic (
 );
 
 
-ALTER TABLE administrative.party_for_rrr_historic OWNER TO postgres;
 
 --
 -- Name: required_relationship_baunit; Type: TABLE; Schema: administrative; Owner: postgres; Tablespace: 
@@ -5607,7 +5528,6 @@ CREATE TABLE required_relationship_baunit (
 );
 
 
-ALTER TABLE administrative.required_relationship_baunit OWNER TO postgres;
 
 --
 -- Name: TABLE required_relationship_baunit; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5690,7 +5610,6 @@ CREATE TABLE required_relationship_baunit_historic (
 );
 
 
-ALTER TABLE administrative.required_relationship_baunit_historic OWNER TO postgres;
 
 --
 -- Name: rrr; Type: TABLE; Schema: administrative; Owner: postgres; Tablespace: 
@@ -5722,7 +5641,6 @@ CREATE TABLE rrr (
 );
 
 
-ALTER TABLE administrative.rrr OWNER TO postgres;
 
 --
 -- Name: TABLE rrr; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5898,7 +5816,6 @@ CREATE TABLE rrr_group_type (
 );
 
 
-ALTER TABLE administrative.rrr_group_type OWNER TO postgres;
 
 --
 -- Name: TABLE rrr_group_type; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -5967,7 +5884,6 @@ CREATE TABLE rrr_historic (
 );
 
 
-ALTER TABLE administrative.rrr_historic OWNER TO postgres;
 
 --
 -- Name: rrr_nr_seq; Type: SEQUENCE; Schema: administrative; Owner: postgres
@@ -5982,7 +5898,6 @@ CREATE SEQUENCE rrr_nr_seq
     CYCLE;
 
 
-ALTER TABLE administrative.rrr_nr_seq OWNER TO postgres;
 
 --
 -- Name: SEQUENCE rrr_nr_seq; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -6008,7 +5923,6 @@ CREATE TABLE rrr_share (
 );
 
 
-ALTER TABLE administrative.rrr_share OWNER TO postgres;
 
 --
 -- Name: TABLE rrr_share; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -6099,7 +6013,6 @@ CREATE TABLE rrr_share_historic (
 );
 
 
-ALTER TABLE administrative.rrr_share_historic OWNER TO postgres;
 
 --
 -- Name: rrr_type; Type: TABLE; Schema: administrative; Owner: postgres; Tablespace: 
@@ -6118,7 +6031,6 @@ CREATE TABLE rrr_type (
 );
 
 
-ALTER TABLE administrative.rrr_type OWNER TO postgres;
 
 --
 -- Name: TABLE rrr_type; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -6206,7 +6118,6 @@ CREATE TABLE source_describes_ba_unit (
 );
 
 
-ALTER TABLE administrative.source_describes_ba_unit OWNER TO postgres;
 
 --
 -- Name: TABLE source_describes_ba_unit; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -6281,7 +6192,6 @@ CREATE TABLE source_describes_ba_unit_historic (
 );
 
 
-ALTER TABLE administrative.source_describes_ba_unit_historic OWNER TO postgres;
 
 --
 -- Name: source_describes_rrr; Type: TABLE; Schema: administrative; Owner: postgres; Tablespace: 
@@ -6298,7 +6208,6 @@ CREATE TABLE source_describes_rrr (
 );
 
 
-ALTER TABLE administrative.source_describes_rrr OWNER TO postgres;
 
 --
 -- Name: TABLE source_describes_rrr; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -6373,7 +6282,6 @@ CREATE TABLE source_describes_rrr_historic (
 );
 
 
-ALTER TABLE administrative.source_describes_rrr_historic OWNER TO postgres;
 
 SET search_path = application, pg_catalog;
 
@@ -6415,7 +6323,6 @@ CREATE TABLE application (
 );
 
 
-ALTER TABLE application.application OWNER TO postgres;
 
 --
 -- Name: TABLE application; Type: COMMENT; Schema: application; Owner: postgres
@@ -6625,7 +6532,6 @@ CREATE TABLE service (
 );
 
 
-ALTER TABLE application.service OWNER TO postgres;
 
 --
 -- Name: TABLE service; Type: COMMENT; Schema: application; Owner: postgres
@@ -6752,7 +6658,6 @@ CREATE TABLE cadastre_object (
 );
 
 
-ALTER TABLE cadastre.cadastre_object OWNER TO postgres;
 
 --
 -- Name: TABLE cadastre_object; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -6907,7 +6812,6 @@ CREATE TABLE land_use_type (
 );
 
 
-ALTER TABLE cadastre.land_use_type OWNER TO postgres;
 
 --
 -- Name: TABLE land_use_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -6961,7 +6865,6 @@ CREATE TABLE spatial_value_area (
 );
 
 
-ALTER TABLE cadastre.spatial_value_area OWNER TO postgres;
 
 --
 -- Name: TABLE spatial_value_area; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -7064,7 +6967,6 @@ CREATE TABLE party (
 );
 
 
-ALTER TABLE party.party OWNER TO postgres;
 
 --
 -- Name: TABLE party; Type: COMMENT; Schema: party; Owner: postgres
@@ -7270,7 +7172,6 @@ CREATE TABLE transaction (
 );
 
 
-ALTER TABLE transaction.transaction OWNER TO postgres;
 
 --
 -- Name: TABLE transaction; Type: COMMENT; Schema: transaction; Owner: postgres
@@ -7367,7 +7268,6 @@ CREATE VIEW sys_reg_owner_name AS
     SELECT (((pp.name)::text || ' '::text) || (COALESCE(pp.last_name, ''::character varying))::text) AS value, (pp.name)::text AS name, (COALESCE(pp.last_name, ''::character varying))::text AS last_name, co.id, co.name_firstpart, co.name_lastpart, public.get_translation(lu.display_value, NULL::character varying) AS land_use_code, su.ba_unit_id, sa.size, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'residential'::text) THEN sa.size ELSE (0)::numeric END AS residential, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'agricultural'::text) THEN sa.size ELSE (0)::numeric END AS agricultural, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'commercial'::text) THEN sa.size ELSE (0)::numeric END AS commercial, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'industrial'::text) THEN sa.size ELSE (0)::numeric END AS industrial FROM cadastre.land_use_type lu, cadastre.cadastre_object co, cadastre.spatial_value_area sa, ba_unit_contains_spatial_unit su, application.application aa, application.service s, party.party pp, party_for_rrr pr, rrr rrr, ba_unit bu, transaction.transaction t WHERE (((((((((((((((sa.spatial_unit_id)::text = (co.id)::text) AND ((sa.type_code)::text = 'officialArea'::text)) AND ((su.spatial_unit_id)::text = (sa.spatial_unit_id)::text)) AND ((bu.transaction_id)::text = (t.id)::text)) AND ((t.from_service_id)::text = (s.id)::text)) AND ((s.application_id)::text = (aa.id)::text)) AND ((s.request_type_code)::text = 'systematicRegn'::text)) AND ((s.status_code)::text = 'completed'::text)) AND ((pp.id)::text = (pr.party_id)::text)) AND ((pr.rrr_id)::text = (rrr.id)::text)) AND ((rrr.ba_unit_id)::text = (su.ba_unit_id)::text)) AND ((((rrr.type_code)::text = 'ownership'::text) OR ((rrr.type_code)::text = 'apartment'::text)) OR ((rrr.type_code)::text = 'commonOwnership'::text))) AND ((bu.id)::text = (su.ba_unit_id)::text)) AND ((COALESCE(co.land_use_code, 'residential'::character varying))::text = (lu.code)::text)) UNION SELECT DISTINCT 'No Claimant '::text AS value, 'No Claimant '::text AS name, 'No Claimant '::text AS last_name, co.id, co.name_firstpart, co.name_lastpart, public.get_translation(lu.display_value, NULL::character varying) AS land_use_code, su.ba_unit_id, sa.size, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'residential'::text) THEN sa.size ELSE (0)::numeric END AS residential, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'agricultural'::text) THEN sa.size ELSE (0)::numeric END AS agricultural, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'commercial'::text) THEN sa.size ELSE (0)::numeric END AS commercial, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'industrial'::text) THEN sa.size ELSE (0)::numeric END AS industrial FROM cadastre.land_use_type lu, cadastre.cadastre_object co, cadastre.spatial_value_area sa, ba_unit_contains_spatial_unit su, application.application aa, party.party pp, party_for_rrr pr, rrr rrr, application.service s, ba_unit bu, transaction.transaction t WHERE ((((((((((((sa.spatial_unit_id)::text = (co.id)::text) AND ((COALESCE(co.land_use_code, 'residential'::character varying))::text = (lu.code)::text)) AND ((sa.type_code)::text = 'officialArea'::text)) AND ((bu.id)::text = (su.ba_unit_id)::text)) AND ((su.spatial_unit_id)::text = (sa.spatial_unit_id)::text)) AND ((bu.transaction_id)::text = (t.id)::text)) AND ((t.from_service_id)::text = (s.id)::text)) AND (NOT ((su.ba_unit_id)::text IN (SELECT rrr_1.ba_unit_id FROM rrr rrr_1, party.party pp_1, party_for_rrr pr_1 WHERE (((((((rrr_1.type_code)::text = 'ownership'::text) OR ((rrr_1.type_code)::text = 'apartment'::text)) OR ((rrr_1.type_code)::text = 'commonOwnership'::text)) OR ((rrr_1.type_code)::text = 'stateOwnership'::text)) AND ((pp_1.id)::text = (pr_1.party_id)::text)) AND ((pr_1.rrr_id)::text = (rrr_1.id)::text)))))) AND ((s.application_id)::text = (aa.id)::text)) AND ((s.request_type_code)::text = 'systematicRegn'::text)) AND ((s.status_code)::text = 'completed'::text)) ORDER BY 3, 2;
 
 
-ALTER TABLE administrative.sys_reg_owner_name OWNER TO postgres;
 
 --
 -- Name: VIEW sys_reg_owner_name; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -7384,7 +7284,6 @@ CREATE VIEW sys_reg_state_land AS
     SELECT (((pp.name)::text || ' '::text) || (COALESCE(pp.last_name, ' '::character varying))::text) AS value, co.id, co.name_firstpart, co.name_lastpart, public.get_translation(lu.display_value, NULL::character varying) AS land_use_code, su.ba_unit_id, sa.size, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'residential'::text) THEN sa.size ELSE (0)::numeric END AS residential, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'agricultural'::text) THEN sa.size ELSE (0)::numeric END AS agricultural, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'commercial'::text) THEN sa.size ELSE (0)::numeric END AS commercial, CASE WHEN ((COALESCE(co.land_use_code, 'residential'::character varying))::text = 'industrial'::text) THEN sa.size ELSE (0)::numeric END AS industrial FROM cadastre.land_use_type lu, cadastre.cadastre_object co, cadastre.spatial_value_area sa, ba_unit_contains_spatial_unit su, application.application aa, application.service s, party.party pp, party_for_rrr pr, rrr rrr, ba_unit bu, transaction.transaction t WHERE (((((((((((((((sa.spatial_unit_id)::text = (co.id)::text) AND ((COALESCE(co.land_use_code, 'residential'::character varying))::text = (lu.code)::text)) AND ((sa.type_code)::text = 'officialArea'::text)) AND ((su.spatial_unit_id)::text = (sa.spatial_unit_id)::text)) AND ((bu.transaction_id)::text = (t.id)::text)) AND ((t.from_service_id)::text = (s.id)::text)) AND ((s.application_id)::text = (aa.id)::text)) AND ((s.request_type_code)::text = 'systematicRegn'::text)) AND ((s.status_code)::text = 'completed'::text)) AND ((pp.id)::text = (pr.party_id)::text)) AND ((pr.rrr_id)::text = (rrr.id)::text)) AND ((rrr.ba_unit_id)::text = (su.ba_unit_id)::text)) AND ((rrr.type_code)::text = 'stateOwnership'::text)) AND ((bu.id)::text = (su.ba_unit_id)::text)) ORDER BY (((pp.name)::text || ' '::text) || (COALESCE(pp.last_name, ' '::character varying))::text);
 
 
-ALTER TABLE administrative.sys_reg_state_land OWNER TO postgres;
 
 --
 -- Name: VIEW sys_reg_state_land; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -7401,7 +7300,6 @@ CREATE VIEW systematic_registration_listing AS
     SELECT DISTINCT co.id, co.name_firstpart, co.name_lastpart, sa.size, public.get_translation(lu.display_value, NULL::character varying) AS land_use_code, su.ba_unit_id, (((bu.name_firstpart)::text || '/'::text) || (bu.name_lastpart)::text) AS name FROM cadastre.land_use_type lu, cadastre.cadastre_object co, cadastre.spatial_value_area sa, ba_unit_contains_spatial_unit su, application.application aa, application.service s, ba_unit bu, transaction.transaction t WHERE (((((((((((sa.spatial_unit_id)::text = (co.id)::text) AND ((bu.transaction_id)::text = (t.id)::text)) AND ((t.from_service_id)::text = (s.id)::text)) AND ((sa.type_code)::text = 'officialArea'::text)) AND ((su.spatial_unit_id)::text = (sa.spatial_unit_id)::text)) AND ((s.application_id)::text = (aa.id)::text)) AND ((s.request_type_code)::text = 'systematicRegn'::text)) AND ((s.status_code)::text = 'completed'::text)) AND ((COALESCE(co.land_use_code, 'residential'::character varying))::text = (lu.code)::text)) AND ((bu.id)::text = (su.ba_unit_id)::text));
 
 
-ALTER TABLE administrative.systematic_registration_listing OWNER TO postgres;
 
 --
 -- Name: VIEW systematic_registration_listing; Type: COMMENT; Schema: administrative; Owner: postgres
@@ -7425,7 +7323,6 @@ CREATE TABLE application_action_type (
 );
 
 
-ALTER TABLE application.application_action_type OWNER TO postgres;
 
 --
 -- Name: TABLE application_action_type; Type: COMMENT; Schema: application; Owner: postgres
@@ -7501,7 +7398,6 @@ CREATE TABLE application_historic (
 );
 
 
-ALTER TABLE application.application_historic OWNER TO postgres;
 
 --
 -- Name: application_nr_seq; Type: SEQUENCE; Schema: application; Owner: postgres
@@ -7516,7 +7412,6 @@ CREATE SEQUENCE application_nr_seq
     CYCLE;
 
 
-ALTER TABLE application.application_nr_seq OWNER TO postgres;
 
 --
 -- Name: SEQUENCE application_nr_seq; Type: COMMENT; Schema: application; Owner: postgres
@@ -7548,7 +7443,6 @@ CREATE TABLE application_property (
 );
 
 
-ALTER TABLE application.application_property OWNER TO postgres;
 
 --
 -- Name: TABLE application_property; Type: COMMENT; Schema: application; Owner: postgres
@@ -7687,7 +7581,6 @@ CREATE TABLE application_property_historic (
 );
 
 
-ALTER TABLE application.application_property_historic OWNER TO postgres;
 
 --
 -- Name: application_spatial_unit; Type: TABLE; Schema: application; Owner: postgres; Tablespace: 
@@ -7704,7 +7597,6 @@ CREATE TABLE application_spatial_unit (
 );
 
 
-ALTER TABLE application.application_spatial_unit OWNER TO postgres;
 
 --
 -- Name: TABLE application_spatial_unit; Type: COMMENT; Schema: application; Owner: postgres
@@ -7779,7 +7671,6 @@ CREATE TABLE application_spatial_unit_historic (
 );
 
 
-ALTER TABLE application.application_spatial_unit_historic OWNER TO postgres;
 
 --
 -- Name: application_status_type; Type: TABLE; Schema: application; Owner: postgres; Tablespace: 
@@ -7793,7 +7684,6 @@ CREATE TABLE application_status_type (
 );
 
 
-ALTER TABLE application.application_status_type OWNER TO postgres;
 
 --
 -- Name: TABLE application_status_type; Type: COMMENT; Schema: application; Owner: postgres
@@ -7846,7 +7736,6 @@ CREATE TABLE application_uses_source (
 );
 
 
-ALTER TABLE application.application_uses_source OWNER TO postgres;
 
 --
 -- Name: TABLE application_uses_source; Type: COMMENT; Schema: application; Owner: postgres
@@ -7921,7 +7810,6 @@ CREATE TABLE application_uses_source_historic (
 );
 
 
-ALTER TABLE application.application_uses_source_historic OWNER TO postgres;
 
 SET search_path = party, pg_catalog;
 
@@ -7940,7 +7828,6 @@ CREATE TABLE group_party (
 );
 
 
-ALTER TABLE party.group_party OWNER TO postgres;
 
 --
 -- Name: TABLE group_party; Type: COMMENT; Schema: party; Owner: postgres
@@ -8015,7 +7902,6 @@ CREATE TABLE party_member (
 );
 
 
-ALTER TABLE party.party_member OWNER TO postgres;
 
 --
 -- Name: TABLE party_member; Type: COMMENT; Schema: party; Owner: postgres
@@ -8095,7 +7981,6 @@ CREATE TABLE request_category_type (
 );
 
 
-ALTER TABLE application.request_category_type OWNER TO postgres;
 
 --
 -- Name: TABLE request_category_type; Type: COMMENT; Schema: application; Owner: postgres
@@ -8145,7 +8030,6 @@ CREATE TABLE request_display_group (
 );
 
 
-ALTER TABLE application.request_display_group OWNER TO postgres;
 
 --
 -- Name: TABLE request_display_group; Type: COMMENT; Schema: application; Owner: postgres
@@ -8207,7 +8091,6 @@ CREATE TABLE request_type (
 );
 
 
-ALTER TABLE application.request_type OWNER TO postgres;
 
 --
 -- Name: TABLE request_type; Type: COMMENT; Schema: application; Owner: postgres
@@ -8339,7 +8222,6 @@ CREATE TABLE request_type_requires_source_type (
 );
 
 
-ALTER TABLE application.request_type_requires_source_type OWNER TO postgres;
 
 --
 -- Name: TABLE request_type_requires_source_type; Type: COMMENT; Schema: application; Owner: postgres
@@ -8376,7 +8258,6 @@ CREATE TABLE service_action_type (
 );
 
 
-ALTER TABLE application.service_action_type OWNER TO postgres;
 
 --
 -- Name: TABLE service_action_type; Type: COMMENT; Schema: application; Owner: postgres
@@ -8447,7 +8328,6 @@ CREATE TABLE service_historic (
 );
 
 
-ALTER TABLE application.service_historic OWNER TO postgres;
 
 --
 -- Name: service_status_type; Type: TABLE; Schema: application; Owner: postgres; Tablespace: 
@@ -8461,7 +8341,6 @@ CREATE TABLE service_status_type (
 );
 
 
-ALTER TABLE application.service_status_type OWNER TO postgres;
 
 --
 -- Name: TABLE service_status_type; Type: COMMENT; Schema: application; Owner: postgres
@@ -8507,7 +8386,6 @@ CREATE VIEW systematic_registration_certificates AS
     SELECT aa.nr, co.name_firstpart, co.name_lastpart, su.ba_unit_id FROM application_status_type ast, cadastre.cadastre_object co, administrative.ba_unit bu, cadastre.spatial_value_area sa, administrative.ba_unit_contains_spatial_unit su, application aa, service s, transaction.transaction t WHERE (((((((((((sa.spatial_unit_id)::text = (co.id)::text) AND ((sa.type_code)::text = 'officialArea'::text)) AND ((su.spatial_unit_id)::text = (sa.spatial_unit_id)::text)) AND ((su.ba_unit_id)::text = (bu.id)::text)) AND ((bu.transaction_id)::text = (t.id)::text)) AND ((t.from_service_id)::text = (s.id)::text)) AND ((s.application_id)::text = (aa.id)::text)) AND ((s.request_type_code)::text = 'systematicRegn'::text)) AND ((aa.status_code)::text = (ast.code)::text)) AND ((aa.status_code)::text = 'approved'::text));
 
 
-ALTER TABLE application.systematic_registration_certificates OWNER TO postgres;
 
 --
 -- Name: VIEW systematic_registration_certificates; Type: COMMENT; Schema: application; Owner: postgres
@@ -8528,7 +8406,6 @@ CREATE TABLE type_action (
 );
 
 
-ALTER TABLE application.type_action OWNER TO postgres;
 
 --
 -- Name: TABLE type_action; Type: COMMENT; Schema: application; Owner: postgres
@@ -8593,7 +8470,6 @@ CREATE TABLE spatial_unit_temporary (
 );
 
 
-ALTER TABLE bulk_operation.spatial_unit_temporary OWNER TO postgres;
 
 --
 -- Name: TABLE spatial_unit_temporary; Type: COMMENT; Schema: bulk_operation; Owner: postgres
@@ -8681,7 +8557,6 @@ CREATE TABLE area_type (
 );
 
 
-ALTER TABLE cadastre.area_type OWNER TO postgres;
 
 --
 -- Name: TABLE area_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -8731,7 +8606,6 @@ CREATE TABLE building_unit_type (
 );
 
 
-ALTER TABLE cadastre.building_unit_type OWNER TO postgres;
 
 --
 -- Name: TABLE building_unit_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -8801,7 +8675,6 @@ CREATE TABLE cadastre_object_historic (
 );
 
 
-ALTER TABLE cadastre.cadastre_object_historic OWNER TO postgres;
 
 --
 -- Name: cadastre_object_node_target; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -8823,7 +8696,6 @@ CREATE TABLE cadastre_object_node_target (
 );
 
 
-ALTER TABLE cadastre.cadastre_object_node_target OWNER TO postgres;
 
 --
 -- Name: TABLE cadastre_object_node_target; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -8910,7 +8782,6 @@ CREATE TABLE cadastre_object_node_target_historic (
 );
 
 
-ALTER TABLE cadastre.cadastre_object_node_target_historic OWNER TO postgres;
 
 --
 -- Name: cadastre_object_target; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -8932,7 +8803,6 @@ CREATE TABLE cadastre_object_target (
 );
 
 
-ALTER TABLE cadastre.cadastre_object_target OWNER TO postgres;
 
 --
 -- Name: TABLE cadastre_object_target; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9019,7 +8889,6 @@ CREATE TABLE cadastre_object_target_historic (
 );
 
 
-ALTER TABLE cadastre.cadastre_object_target_historic OWNER TO postgres;
 
 --
 -- Name: cadastre_object_type; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -9034,7 +8903,6 @@ CREATE TABLE cadastre_object_type (
 );
 
 
-ALTER TABLE cadastre.cadastre_object_type OWNER TO postgres;
 
 --
 -- Name: TABLE cadastre_object_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9091,7 +8959,6 @@ CREATE TABLE dimension_type (
 );
 
 
-ALTER TABLE cadastre.dimension_type OWNER TO postgres;
 
 --
 -- Name: TABLE dimension_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9158,7 +9025,6 @@ CREATE TABLE spatial_unit_group (
 );
 
 
-ALTER TABLE cadastre.spatial_unit_group OWNER TO postgres;
 
 --
 -- Name: TABLE spatial_unit_group; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9268,7 +9134,6 @@ CREATE VIEW hierarchy AS
     SELECT sug.id, sug.label, sug.geom, (sug.hierarchy_level)::character varying AS filter_category FROM spatial_unit_group sug;
 
 
-ALTER TABLE cadastre.hierarchy OWNER TO postgres;
 
 --
 -- Name: VIEW hierarchy; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9289,7 +9154,6 @@ CREATE TABLE hierarchy_level (
 );
 
 
-ALTER TABLE cadastre.hierarchy_level OWNER TO postgres;
 
 --
 -- Name: TABLE hierarchy_level; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9348,7 +9212,6 @@ CREATE TABLE legal_space_utility_network (
 );
 
 
-ALTER TABLE cadastre.legal_space_utility_network OWNER TO postgres;
 
 --
 -- Name: TABLE legal_space_utility_network; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9450,7 +9313,6 @@ CREATE TABLE legal_space_utility_network_historic (
 );
 
 
-ALTER TABLE cadastre.legal_space_utility_network_historic OWNER TO postgres;
 
 --
 -- Name: level; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -9471,7 +9333,6 @@ CREATE TABLE level (
 );
 
 
-ALTER TABLE cadastre.level OWNER TO postgres;
 
 --
 -- Name: TABLE level; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9573,7 +9434,6 @@ CREATE TABLE level_config_map_layer (
 );
 
 
-ALTER TABLE cadastre.level_config_map_layer OWNER TO postgres;
 
 --
 -- Name: TABLE level_config_map_layer; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9594,7 +9454,6 @@ CREATE TABLE level_content_type (
 );
 
 
-ALTER TABLE cadastre.level_content_type OWNER TO postgres;
 
 --
 -- Name: TABLE level_content_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9652,7 +9511,6 @@ CREATE TABLE level_historic (
 );
 
 
-ALTER TABLE cadastre.level_historic OWNER TO postgres;
 
 --
 -- Name: COLUMN level_historic.editable; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9690,7 +9548,6 @@ CREATE TABLE spatial_unit (
 );
 
 
-ALTER TABLE cadastre.spatial_unit OWNER TO postgres;
 
 --
 -- Name: TABLE spatial_unit; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9807,7 +9664,6 @@ CREATE VIEW place_name AS
     SELECT su.id, su.label, su.geom FROM level l, spatial_unit su WHERE (((l.id)::text = (su.level_id)::text) AND ((l.name)::text = 'Place Names'::text));
 
 
-ALTER TABLE cadastre.place_name OWNER TO postgres;
 
 --
 -- Name: VIEW place_name; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9828,7 +9684,6 @@ CREATE TABLE register_type (
 );
 
 
-ALTER TABLE cadastre.register_type OWNER TO postgres;
 
 --
 -- Name: TABLE register_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9874,7 +9729,6 @@ CREATE VIEW road AS
     SELECT su.id, su.label, su.geom FROM level l, spatial_unit su WHERE (((l.id)::text = (su.level_id)::text) AND ((l.name)::text = 'Roads'::text));
 
 
-ALTER TABLE cadastre.road OWNER TO postgres;
 
 --
 -- Name: VIEW road; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9898,7 +9752,6 @@ CREATE TABLE spatial_unit_address (
 );
 
 
-ALTER TABLE cadastre.spatial_unit_address OWNER TO postgres;
 
 --
 -- Name: TABLE spatial_unit_address; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -9973,7 +9826,6 @@ CREATE TABLE spatial_unit_address_historic (
 );
 
 
-ALTER TABLE cadastre.spatial_unit_address_historic OWNER TO postgres;
 
 --
 -- Name: spatial_unit_group_historic; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -10005,7 +9857,6 @@ CREATE TABLE spatial_unit_group_historic (
 );
 
 
-ALTER TABLE cadastre.spatial_unit_group_historic OWNER TO postgres;
 
 --
 -- Name: spatial_unit_historic; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -10037,7 +9888,6 @@ CREATE TABLE spatial_unit_historic (
 );
 
 
-ALTER TABLE cadastre.spatial_unit_historic OWNER TO postgres;
 
 --
 -- Name: spatial_unit_in_group; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -10054,7 +9904,6 @@ CREATE TABLE spatial_unit_in_group (
 );
 
 
-ALTER TABLE cadastre.spatial_unit_in_group OWNER TO postgres;
 
 --
 -- Name: TABLE spatial_unit_in_group; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -10130,7 +9979,6 @@ CREATE TABLE spatial_unit_in_group_historic (
 );
 
 
-ALTER TABLE cadastre.spatial_unit_in_group_historic OWNER TO postgres;
 
 --
 -- Name: spatial_value_area_historic; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -10149,7 +9997,6 @@ CREATE TABLE spatial_value_area_historic (
 );
 
 
-ALTER TABLE cadastre.spatial_value_area_historic OWNER TO postgres;
 
 --
 -- Name: structure_type; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -10163,7 +10010,6 @@ CREATE TABLE structure_type (
 );
 
 
-ALTER TABLE cadastre.structure_type OWNER TO postgres;
 
 --
 -- Name: TABLE structure_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -10213,7 +10059,6 @@ CREATE TABLE surface_relation_type (
 );
 
 
-ALTER TABLE cadastre.surface_relation_type OWNER TO postgres;
 
 --
 -- Name: TABLE surface_relation_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -10259,7 +10104,6 @@ CREATE VIEW survey_control AS
     SELECT su.id, su.label, su.geom FROM level l, spatial_unit su WHERE (((l.id)::text = (su.level_id)::text) AND ((l.name)::text = 'Survey Control'::text));
 
 
-ALTER TABLE cadastre.survey_control OWNER TO postgres;
 
 --
 -- Name: VIEW survey_control; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -10295,7 +10139,6 @@ CREATE TABLE survey_point (
 );
 
 
-ALTER TABLE cadastre.survey_point OWNER TO postgres;
 
 --
 -- Name: TABLE survey_point; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -10410,7 +10253,6 @@ CREATE TABLE survey_point_historic (
 );
 
 
-ALTER TABLE cadastre.survey_point_historic OWNER TO postgres;
 
 --
 -- Name: utility_network_status_type; Type: TABLE; Schema: cadastre; Owner: postgres; Tablespace: 
@@ -10424,7 +10266,6 @@ CREATE TABLE utility_network_status_type (
 );
 
 
-ALTER TABLE cadastre.utility_network_status_type OWNER TO postgres;
 
 --
 -- Name: TABLE utility_network_status_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -10475,7 +10316,6 @@ CREATE TABLE utility_network_type (
 );
 
 
-ALTER TABLE cadastre.utility_network_type OWNER TO postgres;
 
 --
 -- Name: TABLE utility_network_type; Type: COMMENT; Schema: cadastre; Owner: postgres
@@ -10535,7 +10375,6 @@ CREATE TABLE document (
 );
 
 
-ALTER TABLE document.document OWNER TO postgres;
 
 --
 -- Name: TABLE document; Type: COMMENT; Schema: document; Owner: postgres
@@ -10639,7 +10478,6 @@ CREATE TABLE document_chunk (
 );
 
 
-ALTER TABLE document.document_chunk OWNER TO postgres;
 
 --
 -- Name: TABLE document_chunk; Type: COMMENT; Schema: document; Owner: postgres
@@ -10731,7 +10569,6 @@ CREATE TABLE document_historic (
 );
 
 
-ALTER TABLE document.document_historic OWNER TO postgres;
 
 --
 -- Name: document_nr_seq; Type: SEQUENCE; Schema: document; Owner: postgres
@@ -10746,7 +10583,6 @@ CREATE SEQUENCE document_nr_seq
     CYCLE;
 
 
-ALTER TABLE document.document_nr_seq OWNER TO postgres;
 
 --
 -- Name: SEQUENCE document_nr_seq; Type: COMMENT; Schema: document; Owner: postgres
@@ -10769,7 +10605,6 @@ CREATE TABLE communication_type (
 );
 
 
-ALTER TABLE party.communication_type OWNER TO postgres;
 
 --
 -- Name: TABLE communication_type; Type: COMMENT; Schema: party; Owner: postgres
@@ -10819,7 +10654,6 @@ CREATE TABLE gender_type (
 );
 
 
-ALTER TABLE party.gender_type OWNER TO postgres;
 
 --
 -- Name: TABLE gender_type; Type: COMMENT; Schema: party; Owner: postgres
@@ -10873,7 +10707,6 @@ CREATE TABLE group_party_historic (
 );
 
 
-ALTER TABLE party.group_party_historic OWNER TO postgres;
 
 --
 -- Name: group_party_type; Type: TABLE; Schema: party; Owner: postgres; Tablespace: 
@@ -10887,7 +10720,6 @@ CREATE TABLE group_party_type (
 );
 
 
-ALTER TABLE party.group_party_type OWNER TO postgres;
 
 --
 -- Name: TABLE group_party_type; Type: COMMENT; Schema: party; Owner: postgres
@@ -10937,7 +10769,6 @@ CREATE TABLE id_type (
 );
 
 
-ALTER TABLE party.id_type OWNER TO postgres;
 
 --
 -- Name: TABLE id_type; Type: COMMENT; Schema: party; Owner: postgres
@@ -11009,7 +10840,6 @@ CREATE TABLE party_historic (
 );
 
 
-ALTER TABLE party.party_historic OWNER TO postgres;
 
 --
 -- Name: party_member_historic; Type: TABLE; Schema: party; Owner: postgres; Tablespace: 
@@ -11028,7 +10858,6 @@ CREATE TABLE party_member_historic (
 );
 
 
-ALTER TABLE party.party_member_historic OWNER TO postgres;
 
 --
 -- Name: party_role; Type: TABLE; Schema: party; Owner: postgres; Tablespace: 
@@ -11045,7 +10874,6 @@ CREATE TABLE party_role (
 );
 
 
-ALTER TABLE party.party_role OWNER TO postgres;
 
 --
 -- Name: TABLE party_role; Type: COMMENT; Schema: party; Owner: postgres
@@ -11120,7 +10948,6 @@ CREATE TABLE party_role_historic (
 );
 
 
-ALTER TABLE party.party_role_historic OWNER TO postgres;
 
 --
 -- Name: party_role_type; Type: TABLE; Schema: party; Owner: postgres; Tablespace: 
@@ -11134,7 +10961,6 @@ CREATE TABLE party_role_type (
 );
 
 
-ALTER TABLE party.party_role_type OWNER TO postgres;
 
 --
 -- Name: TABLE party_role_type; Type: COMMENT; Schema: party; Owner: postgres
@@ -11184,7 +11010,6 @@ CREATE TABLE party_type (
 );
 
 
-ALTER TABLE party.party_type OWNER TO postgres;
 
 --
 -- Name: TABLE party_type; Type: COMMENT; Schema: party; Owner: postgres
@@ -11237,7 +11062,6 @@ CREATE TABLE source_describes_party (
 );
 
 
-ALTER TABLE party.source_describes_party OWNER TO postgres;
 
 --
 -- Name: TABLE source_describes_party; Type: COMMENT; Schema: party; Owner: postgres
@@ -11267,7 +11091,6 @@ CREATE TABLE source_describes_party_historic (
 );
 
 
-ALTER TABLE party.source_describes_party_historic OWNER TO postgres;
 
 SET search_path = source, pg_catalog;
 
@@ -11284,7 +11107,6 @@ CREATE TABLE administrative_source_type (
 );
 
 
-ALTER TABLE source.administrative_source_type OWNER TO postgres;
 
 --
 -- Name: TABLE administrative_source_type; Type: COMMENT; Schema: source; Owner: postgres
@@ -11345,7 +11167,6 @@ CREATE TABLE archive (
 );
 
 
-ALTER TABLE source.archive OWNER TO postgres;
 
 --
 -- Name: TABLE archive; Type: COMMENT; Schema: source; Owner: postgres
@@ -11420,7 +11241,6 @@ CREATE TABLE archive_historic (
 );
 
 
-ALTER TABLE source.archive_historic OWNER TO postgres;
 
 --
 -- Name: availability_status_type; Type: TABLE; Schema: source; Owner: postgres; Tablespace: 
@@ -11434,7 +11254,6 @@ CREATE TABLE availability_status_type (
 );
 
 
-ALTER TABLE source.availability_status_type OWNER TO postgres;
 
 --
 -- Name: TABLE availability_status_type; Type: COMMENT; Schema: source; Owner: postgres
@@ -11488,7 +11307,6 @@ CREATE TABLE power_of_attorney (
 );
 
 
-ALTER TABLE source.power_of_attorney OWNER TO postgres;
 
 --
 -- Name: TABLE power_of_attorney; Type: COMMENT; Schema: source; Owner: postgres
@@ -11571,7 +11389,6 @@ CREATE TABLE power_of_attorney_historic (
 );
 
 
-ALTER TABLE source.power_of_attorney_historic OWNER TO postgres;
 
 --
 -- Name: presentation_form_type; Type: TABLE; Schema: source; Owner: postgres; Tablespace: 
@@ -11585,7 +11402,6 @@ CREATE TABLE presentation_form_type (
 );
 
 
-ALTER TABLE source.presentation_form_type OWNER TO postgres;
 
 --
 -- Name: TABLE presentation_form_type; Type: COMMENT; Schema: source; Owner: postgres
@@ -11657,7 +11473,6 @@ CREATE TABLE source (
 );
 
 
-ALTER TABLE source.source OWNER TO postgres;
 
 --
 -- Name: TABLE source; Type: COMMENT; Schema: source; Owner: postgres
@@ -11877,7 +11692,6 @@ CREATE TABLE source_historic (
 );
 
 
-ALTER TABLE source.source_historic OWNER TO postgres;
 
 --
 -- Name: source_la_nr_seq; Type: SEQUENCE; Schema: source; Owner: postgres
@@ -11892,7 +11706,6 @@ CREATE SEQUENCE source_la_nr_seq
     CYCLE;
 
 
-ALTER TABLE source.source_la_nr_seq OWNER TO postgres;
 
 --
 -- Name: SEQUENCE source_la_nr_seq; Type: COMMENT; Schema: source; Owner: postgres
@@ -11917,7 +11730,6 @@ CREATE TABLE spatial_source (
 );
 
 
-ALTER TABLE source.spatial_source OWNER TO postgres;
 
 --
 -- Name: TABLE spatial_source; Type: COMMENT; Schema: source; Owner: postgres
@@ -12000,7 +11812,6 @@ CREATE TABLE spatial_source_historic (
 );
 
 
-ALTER TABLE source.spatial_source_historic OWNER TO postgres;
 
 --
 -- Name: spatial_source_measurement; Type: TABLE; Schema: source; Owner: postgres; Tablespace: 
@@ -12017,7 +11828,6 @@ CREATE TABLE spatial_source_measurement (
 );
 
 
-ALTER TABLE source.spatial_source_measurement OWNER TO postgres;
 
 --
 -- Name: TABLE spatial_source_measurement; Type: COMMENT; Schema: source; Owner: postgres
@@ -12092,7 +11902,6 @@ CREATE TABLE spatial_source_measurement_historic (
 );
 
 
-ALTER TABLE source.spatial_source_measurement_historic OWNER TO postgres;
 
 --
 -- Name: spatial_source_type; Type: TABLE; Schema: source; Owner: postgres; Tablespace: 
@@ -12106,7 +11915,6 @@ CREATE TABLE spatial_source_type (
 );
 
 
-ALTER TABLE source.spatial_source_type OWNER TO postgres;
 
 --
 -- Name: TABLE spatial_source_type; Type: COMMENT; Schema: source; Owner: postgres
@@ -12161,7 +11969,6 @@ CREATE TABLE approle_appgroup (
 );
 
 
-ALTER TABLE system.approle_appgroup OWNER TO postgres;
 
 --
 -- Name: TABLE approle_appgroup; Type: COMMENT; Schema: system; Owner: postgres
@@ -12244,7 +12051,6 @@ CREATE TABLE appuser (
 );
 
 
-ALTER TABLE system.appuser OWNER TO postgres;
 
 --
 -- Name: TABLE appuser; Type: COMMENT; Schema: system; Owner: postgres
@@ -12304,7 +12110,6 @@ CREATE TABLE appuser_appgroup (
 );
 
 
-ALTER TABLE system.appuser_appgroup OWNER TO postgres;
 
 --
 -- Name: TABLE appuser_appgroup; Type: COMMENT; Schema: system; Owner: postgres
@@ -12388,7 +12193,6 @@ CREATE TABLE appuser_historic (
 );
 
 
-ALTER TABLE system.appuser_historic OWNER TO postgres;
 
 --
 -- Name: setting; Type: TABLE; Schema: system; Owner: postgres; Tablespace: 
@@ -12402,7 +12206,6 @@ CREATE TABLE setting (
 );
 
 
-ALTER TABLE system.setting OWNER TO postgres;
 
 --
 -- Name: TABLE setting; Type: COMMENT; Schema: system; Owner: postgres
@@ -12448,7 +12251,6 @@ CREATE VIEW user_roles AS
     SELECT u.username, rg.approle_code AS rolename FROM ((appuser u JOIN appuser_appgroup ug ON ((((u.id)::text = (ug.appuser_id)::text) AND u.active))) JOIN approle_appgroup rg ON (((ug.appgroup_id)::text = (rg.appgroup_id)::text)));
 
 
-ALTER TABLE system.user_roles OWNER TO postgres;
 
 --
 -- Name: VIEW user_roles; Type: COMMENT; Schema: system; Owner: postgres
@@ -12465,7 +12267,6 @@ CREATE VIEW user_pword_expiry AS
     WITH pw_change_all AS (SELECT u.username, u.change_time, u.change_user, u.rowversion FROM appuser u WHERE (NOT (EXISTS (SELECT uh2.id FROM appuser_historic uh2 WHERE ((((uh2.username)::text = (u.username)::text) AND (uh2.rowversion = (u.rowversion - 1))) AND ((uh2.passwd)::text = (u.passwd)::text))))) UNION SELECT uh.username, uh.change_time, uh.change_user, uh.rowversion FROM appuser_historic uh WHERE (NOT (EXISTS (SELECT uh2.id FROM appuser_historic uh2 WHERE ((((uh2.username)::text = (uh.username)::text) AND (uh2.rowversion = (uh.rowversion - 1))) AND ((uh2.passwd)::text = (uh.passwd)::text)))))), pw_change AS (SELECT pall.username AS uname, pall.change_time AS last_pword_change, pall.change_user AS pword_change_user FROM pw_change_all pall WHERE (pall.rowversion = (SELECT max(p2.rowversion) AS max FROM pw_change_all p2 WHERE ((p2.username)::text = (pall.username)::text)))) SELECT p.uname, p.last_pword_change, p.pword_change_user, CASE WHEN (EXISTS (SELECT r.username FROM user_roles r WHERE (((r.username)::text = (p.uname)::text) AND ((r.rolename)::text = ANY (ARRAY[('ManageSecurity'::character varying)::text, ('NoPasswordExpiry'::character varying)::text]))))) THEN true ELSE false END AS no_pword_expiry, CASE WHEN (s.vl IS NULL) THEN NULL::integer ELSE (((p.last_pword_change)::date - (now())::date) + (s.vl)::integer) END AS pword_expiry_days FROM (pw_change p LEFT JOIN setting s ON ((((s.name)::text = 'pword-expiry-days'::text) AND s.active)));
 
 
-ALTER TABLE system.user_pword_expiry OWNER TO postgres;
 
 --
 -- Name: VIEW user_pword_expiry; Type: COMMENT; Schema: system; Owner: postgres
@@ -12482,7 +12283,6 @@ CREATE VIEW active_users AS
     SELECT u.username, u.passwd FROM appuser u, user_pword_expiry ex WHERE (((u.active = true) AND ((ex.uname)::text = (u.username)::text)) AND ((COALESCE(ex.pword_expiry_days, 1) > 0) OR (ex.no_pword_expiry = true)));
 
 
-ALTER TABLE system.active_users OWNER TO postgres;
 
 --
 -- Name: VIEW active_users; Type: COMMENT; Schema: system; Owner: postgres
@@ -12502,7 +12302,6 @@ CREATE TABLE appgroup (
 );
 
 
-ALTER TABLE system.appgroup OWNER TO postgres;
 
 --
 -- Name: TABLE appgroup; Type: COMMENT; Schema: system; Owner: postgres
@@ -12545,7 +12344,6 @@ CREATE TABLE approle (
 );
 
 
-ALTER TABLE system.approle OWNER TO postgres;
 
 --
 -- Name: TABLE approle; Type: COMMENT; Schema: system; Owner: postgres
@@ -12599,7 +12397,6 @@ CREATE TABLE approle_appgroup_historic (
 );
 
 
-ALTER TABLE system.approle_appgroup_historic OWNER TO postgres;
 
 --
 -- Name: appuser_appgroup_historic; Type: TABLE; Schema: system; Owner: postgres; Tablespace: 
@@ -12617,7 +12414,6 @@ CREATE TABLE appuser_appgroup_historic (
 );
 
 
-ALTER TABLE system.appuser_appgroup_historic OWNER TO postgres;
 
 --
 -- Name: appuser_setting; Type: TABLE; Schema: system; Owner: postgres; Tablespace: 
@@ -12631,7 +12427,6 @@ CREATE TABLE appuser_setting (
 );
 
 
-ALTER TABLE system.appuser_setting OWNER TO postgres;
 
 --
 -- Name: TABLE appuser_setting; Type: COMMENT; Schema: system; Owner: postgres
@@ -12683,7 +12478,6 @@ CREATE TABLE br (
 );
 
 
-ALTER TABLE system.br OWNER TO postgres;
 
 --
 -- Name: TABLE br; Type: COMMENT; Schema: system; Owner: postgres
@@ -12747,7 +12541,6 @@ CREATE TABLE br_definition (
 );
 
 
-ALTER TABLE system.br_definition OWNER TO postgres;
 
 --
 -- Name: TABLE br_definition; Type: COMMENT; Schema: system; Owner: postgres
@@ -12793,7 +12586,6 @@ CREATE VIEW br_current AS
     SELECT b.id, b.technical_type_code, b.feedback, bd.body FROM (br b JOIN br_definition bd ON (((b.id)::text = (bd.br_id)::text))) WHERE ((now() >= bd.active_from) AND (now() <= bd.active_until));
 
 
-ALTER TABLE system.br_current OWNER TO postgres;
 
 --
 -- Name: VIEW br_current; Type: COMMENT; Schema: system; Owner: postgres
@@ -12825,7 +12617,6 @@ CREATE TABLE br_validation (
 );
 
 
-ALTER TABLE system.br_validation OWNER TO postgres;
 
 --
 -- Name: TABLE br_validation; Type: COMMENT; Schema: system; Owner: postgres
@@ -12913,7 +12704,6 @@ CREATE VIEW br_report AS
     SELECT b.id, b.technical_type_code, b.feedback, b.description, CASE WHEN ((bv.target_code)::text = 'application'::text) THEN bv.target_application_moment WHEN ((bv.target_code)::text = 'service'::text) THEN bv.target_service_moment ELSE bv.target_reg_moment END AS moment_code, bd.body, bv.severity_code, bv.target_code, bv.target_request_type_code, bv.target_rrr_type_code, bv.order_of_execution FROM ((br b LEFT JOIN br_validation bv ON (((b.id)::text = (bv.br_id)::text))) JOIN br_definition bd ON (((b.id)::text = (bd.br_id)::text))) WHERE ((now() >= bd.active_from) AND (now() <= bd.active_until)) ORDER BY b.id;
 
 
-ALTER TABLE system.br_report OWNER TO postgres;
 
 --
 -- Name: VIEW br_report; Type: COMMENT; Schema: system; Owner: postgres
@@ -12934,7 +12724,6 @@ CREATE TABLE br_severity_type (
 );
 
 
-ALTER TABLE system.br_severity_type OWNER TO postgres;
 
 --
 -- Name: TABLE br_severity_type; Type: COMMENT; Schema: system; Owner: postgres
@@ -12984,7 +12773,6 @@ CREATE TABLE br_technical_type (
 );
 
 
-ALTER TABLE system.br_technical_type OWNER TO postgres;
 
 --
 -- Name: TABLE br_technical_type; Type: COMMENT; Schema: system; Owner: postgres
@@ -13034,7 +12822,6 @@ CREATE TABLE br_validation_target_type (
 );
 
 
-ALTER TABLE system.br_validation_target_type OWNER TO postgres;
 
 --
 -- Name: TABLE br_validation_target_type; Type: COMMENT; Schema: system; Owner: postgres
@@ -13102,7 +12889,6 @@ CREATE TABLE config_map_layer (
 );
 
 
-ALTER TABLE system.config_map_layer OWNER TO postgres;
 
 --
 -- Name: TABLE config_map_layer; Type: COMMENT; Schema: system; Owner: postgres
@@ -13270,7 +13056,6 @@ CREATE TABLE config_map_layer_metadata (
 );
 
 
-ALTER TABLE system.config_map_layer_metadata OWNER TO postgres;
 
 --
 -- Name: config_map_layer_type; Type: TABLE; Schema: system; Owner: postgres; Tablespace: 
@@ -13284,7 +13069,6 @@ CREATE TABLE config_map_layer_type (
 );
 
 
-ALTER TABLE system.config_map_layer_type OWNER TO postgres;
 
 --
 -- Name: TABLE config_map_layer_type; Type: COMMENT; Schema: system; Owner: postgres
@@ -13338,7 +13122,6 @@ CREATE TABLE config_panel_launcher (
 );
 
 
-ALTER TABLE system.config_panel_launcher OWNER TO postgres;
 
 --
 -- Name: TABLE config_panel_launcher; Type: COMMENT; Schema: system; Owner: postgres
@@ -13420,7 +13203,6 @@ CREATE TABLE consolidation_config (
 );
 
 
-ALTER TABLE system.consolidation_config OWNER TO postgres;
 
 --
 -- Name: TABLE consolidation_config; Type: COMMENT; Schema: system; Owner: postgres
@@ -13490,7 +13272,6 @@ CREATE TABLE crs (
 );
 
 
-ALTER TABLE system.crs OWNER TO postgres;
 
 --
 -- Name: TABLE crs; Type: COMMENT; Schema: system; Owner: postgres
@@ -13549,7 +13330,6 @@ CREATE TABLE email (
 );
 
 
-ALTER TABLE system.email OWNER TO postgres;
 
 --
 -- Name: TABLE email; Type: COMMENT; Schema: system; Owner: postgres
@@ -13659,7 +13439,6 @@ CREATE TABLE extracted_rows (
 );
 
 
-ALTER TABLE system.extracted_rows OWNER TO postgres;
 
 --
 -- Name: TABLE extracted_rows; Type: COMMENT; Schema: system; Owner: postgres
@@ -13696,7 +13475,6 @@ CREATE TABLE language (
 );
 
 
-ALTER TABLE system.language OWNER TO postgres;
 
 --
 -- Name: TABLE language; Type: COMMENT; Schema: system; Owner: postgres
@@ -13763,7 +13541,6 @@ CREATE TABLE map_search_option (
 );
 
 
-ALTER TABLE system.map_search_option OWNER TO postgres;
 
 --
 -- Name: TABLE map_search_option; Type: COMMENT; Schema: system; Owner: postgres
@@ -13834,7 +13611,6 @@ CREATE TABLE panel_launcher_group (
 );
 
 
-ALTER TABLE system.panel_launcher_group OWNER TO postgres;
 
 --
 -- Name: TABLE panel_launcher_group; Type: COMMENT; Schema: system; Owner: postgres
@@ -13884,7 +13660,6 @@ CREATE SEQUENCE process_consolidate
     CACHE 1;
 
 
-ALTER TABLE system.process_consolidate OWNER TO postgres;
 
 --
 -- Name: process_extract; Type: SEQUENCE; Schema: system; Owner: postgres
@@ -13898,7 +13673,6 @@ CREATE SEQUENCE process_extract
     CACHE 1;
 
 
-ALTER TABLE system.process_extract OWNER TO postgres;
 
 --
 -- Name: query; Type: TABLE; Schema: system; Owner: postgres; Tablespace: 
@@ -13911,7 +13685,6 @@ CREATE TABLE query (
 );
 
 
-ALTER TABLE system.query OWNER TO postgres;
 
 --
 -- Name: TABLE query; Type: COMMENT; Schema: system; Owner: postgres
@@ -13954,7 +13727,6 @@ CREATE TABLE query_field (
 );
 
 
-ALTER TABLE system.query_field OWNER TO postgres;
 
 --
 -- Name: TABLE query_field; Type: COMMENT; Schema: system; Owner: postgres
@@ -14001,7 +13773,6 @@ CREATE TABLE version (
 );
 
 
-ALTER TABLE system.version OWNER TO postgres;
 
 --
 -- Name: TABLE version; Type: COMMENT; Schema: system; Owner: postgres
@@ -14032,7 +13803,6 @@ CREATE TABLE reg_status_type (
 );
 
 
-ALTER TABLE transaction.reg_status_type OWNER TO postgres;
 
 --
 -- Name: TABLE reg_status_type; Type: COMMENT; Schema: transaction; Owner: postgres
@@ -14090,7 +13860,6 @@ CREATE TABLE transaction_historic (
 );
 
 
-ALTER TABLE transaction.transaction_historic OWNER TO postgres;
 
 --
 -- Name: transaction_source; Type: TABLE; Schema: transaction; Owner: postgres; Tablespace: 
@@ -14107,7 +13876,6 @@ CREATE TABLE transaction_source (
 );
 
 
-ALTER TABLE transaction.transaction_source OWNER TO postgres;
 
 --
 -- Name: TABLE transaction_source; Type: COMMENT; Schema: transaction; Owner: postgres
@@ -14182,7 +13950,6 @@ CREATE TABLE transaction_source_historic (
 );
 
 
-ALTER TABLE transaction.transaction_source_historic OWNER TO postgres;
 
 --
 -- Name: transaction_status_type; Type: TABLE; Schema: transaction; Owner: postgres; Tablespace: 
@@ -14196,7 +13963,6 @@ CREATE TABLE transaction_status_type (
 );
 
 
-ALTER TABLE transaction.transaction_status_type OWNER TO postgres;
 
 --
 -- Name: TABLE transaction_status_type; Type: COMMENT; Schema: transaction; Owner: postgres
@@ -19383,8 +19149,6 @@ CREATE TABLE application.notify_relationship_type
   CONSTRAINT notify_relationship_type_pkey PRIMARY KEY (code),
   CONSTRAINT notify_relationship_type_display_value_unique UNIQUE (display_value)
 );
-ALTER TABLE application.notify_relationship_type
-  OWNER TO postgres;
 COMMENT ON TABLE application.notify_relationship_type
   IS 'Code list identifying the type of relationship a party has with land affected by a job. Used for bulk notification purposes. 
 Tags: SOLA State Land Extension, Reference Table';
@@ -19429,8 +19193,6 @@ CREATE TABLE application.notify
       REFERENCES application.notify_relationship_type (code) MATCH SIMPLE
       ON UPDATE NO ACTION ON DELETE NO ACTION
 );
-ALTER TABLE application.notify
-  OWNER TO postgres;
 COMMENT ON TABLE application.notify
   IS 'Identifies parties to be notified in bulk as well as the relationship the party has with the land affected by the job.
 Tags: SOLA State Land Extension, Change History';
@@ -19522,8 +19284,6 @@ CREATE TABLE application.notify_property
       REFERENCES application.notify (id) MATCH SIMPLE
       ON UPDATE CASCADE ON DELETE CASCADE
 );
-ALTER TABLE application.notify_property
-  OWNER TO postgres;
 COMMENT ON TABLE application.notify_property
   IS 'Identifies the properties (a.k.a. Ba Units) this notification party is related to. 
 Tags: FLOSS SOLA Extension, Change History';
@@ -19601,8 +19361,6 @@ CREATE TABLE application.notify_property_historic
   cancel_service_id character varying(40),  -- Identifier for the cancelaation service if requested.
   status character varying(40) NOT NULL DEFAULT 'c'::character varying -- status of the notification if still enabled (c) or waiting for cancellation (x)
 );
-ALTER TABLE application.notify_property_historic
-  OWNER TO postgres;
 
 -- Index: application.notify_property_historic_index_on_rowidentifier
 
@@ -19635,8 +19393,6 @@ CREATE TABLE application.notify_uses_source
       REFERENCES source.source (id) MATCH SIMPLE
       ON UPDATE CASCADE ON DELETE CASCADE
 );
-ALTER TABLE application.notify_uses_source
-  OWNER TO postgres;
 COMMENT ON TABLE application.notify_uses_source
   IS 'Links the notification parties to the sources (a.k.a. documents) genreated for the bulk notification. 
 Tags: FLOSS SOLA Extension, Change History';
@@ -19722,8 +19478,6 @@ CREATE TABLE application.notify_historic
   change_time timestamp without time zone,
   change_time_valid_until timestamp without time zone NOT NULL DEFAULT now()
 );
-ALTER TABLE application.notify_historic
-  OWNER TO postgres;
 COMMENT ON TABLE application.notify_historic
   IS 'History table for the application.notify table';
 
@@ -19754,8 +19508,6 @@ CREATE TABLE application.notify_uses_source_historic
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE application.notify_uses_source_historic
-  OWNER TO postgres;
 
 -- Index: application.notify_uses_source_historic_index_on_rowidentifier
 
@@ -19829,8 +19581,6 @@ CREATE OR REPLACE VIEW application.cancel_notification AS
 --
 
 REVOKE ALL ON SCHEMA system FROM PUBLIC;
-REVOKE ALL ON SCHEMA system FROM postgres;
-GRANT ALL ON SCHEMA system TO postgres;
 
 
 --

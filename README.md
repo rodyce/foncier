@@ -10,6 +10,7 @@ Contents:
 [Quick start](#quick-start) ·
 [Building from scratch](#building-from-scratch) ·
 [Running the server](#running-the-server) ·
+[Database](#database) ·
 [Running the clients](#running-the-clients) ·
 [Troubleshooting](#troubleshooting)
 
@@ -201,7 +202,8 @@ add `-DargLine=-Djava.awt.headless=true`.
 ### 7. Smoke test
 
 With the [server running](#running-the-server), this checks login, reference
-data, the map definition, business rule validation and the admin services:
+data, the map definition and map queries, business rule validation and the admin
+services:
 
 ```sh
 ./smoke-test.sh                          # or: ./smoke-test.sh http://localhost:18080
@@ -211,13 +213,13 @@ data, the map definition, business rule validation and the admin services:
 
 | Part | Where it runs | Built from |
 |---|---|---|
-| Database (PostgreSQL 11, PostGIS) | `database` container | `database/` |
+| Database (PostgreSQL 17, PostGIS 3.5) | `database` container | `database/` |
 | Application server (Payara 5, JDK 8) | `server` container | `services-ear/`, `desktop-web-start/` |
 | Registry Desktop, Admin, Bulk Operations | your machine | `swing-desktop/`, `swing-admin/`, `swing-bulk-operations/` |
 
-**This is a development setup.** The database has no password, the server uses
-development keystores and default passwords, and the ports are open to this
-machine only. Do not use it in production.
+**This is a development setup.** The database and server use default passwords
+and development keystores, and the ports are open to this machine only. Do not
+use it in production.
 
 The server uses the public image `mcdowella/sola-registry-server`, which
 provides Payara already configured with the database connection and security
@@ -239,8 +241,7 @@ curl -s -o /dev/null -w '%{http_code}\n' \
   'http://localhost:8080/sola/webservices/search-service?wsdl'
 ```
 
-The load script ends with `1 SQL error(s)`: `database.sql` also runs a query for
-PostgreSQL 9.1 and older, which fails on newer versions. That is expected.
+The load script should end with `0 SQL error(s)`.
 
 | URL | What |
 |---|---|
@@ -275,9 +276,127 @@ After rebuilding, make the server deploy the new files:
 docker compose up -d --force-recreate server
 ```
 
-The database is loaded only when its volume is empty. After changing scripts in
+The database is loaded only when its volume (`db17-data`) is empty. After changing scripts in
 `database/`, run `docker compose down -v`, then `docker compose up -d --build`.
 This deletes all data in it.
+
+## Database
+
+PostgreSQL 17 or newer with PostGIS 3. Nothing but the first, administrative
+step needs more than an ordinary role:
+
+| Step | Who | What |
+|---|---|---|
+| `database/database.sql` | Administrator | Creates the role `sola`, the database owned by it, and the `postgis` and `uuid-ossp` extensions. **Drops an existing database of that name.** |
+| `database/schema`, `config`, test data | `sola` (not a superuser) | Creates and fills everything else |
+| The running server | `sola` | Connects with its password (SCRAM) |
+
+### Passwords
+
+The defaults are for development. Set these before the first start, in the shell
+or in a `.env` file next to `docker-compose.yml` (do not commit it):
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `FONCIER_DB_PASSWORD` | `foncier-dev` | Password of the role `sola`, used by the server |
+| `FONCIER_DB_ADMIN_PASSWORD` | `foncier-dev-admin` | Password of the `postgres` superuser in the `database` container |
+| `FONCIER_DB_HOST`, `FONCIER_DB_PORT` | `database`, `5432` | Where the server finds the database |
+| `FONCIER_DB_SSLMODE` | `prefer` | TLS mode of the server's connections |
+| `FONCIER_DB_SSLROOTCERT` | empty | CA certificate file, inside the `server` container |
+
+The database name and role name are `sola`. Changing a password later does not
+change it in an existing volume; use `ALTER ROLE`.
+
+### Upgrading from the PostgreSQL 11 setup
+
+PostgreSQL 17 cannot open a PostgreSQL 11 data directory, so the Compose volume
+is now `db17-data` and is loaded afresh with the test data. The old volume
+(`foncier_db-data`) is left as it is and its contents are **not** migrated.
+Remove it with `docker volume rm foncier_db-data` when you no longer need it.
+
+### Creating the database outside Docker
+
+With `psql` 17 and 7-Zip installed:
+
+```sh
+cd database
+./create_database.sh        # Windows: create_database.bat
+```
+
+Loading the test data takes many minutes, more over a slow network. The script
+asks for the server, the `sola` role and its password, and, when creating the
+database, the administrator. Answer `n` to "Create or replace the database?" if
+the administrator has already done that step.
+
+### Managed PostgreSQL services
+
+The load was tested with a role that is not a superuser, against PostgreSQL in
+a container. **It has not been tried on AWS RDS, Azure or Google Cloud.** The
+notes below come from their documentation.
+
+1. Create a PostgreSQL 17 instance that accepts connections from your machine
+   and from the application server.
+2. Allow the extensions:
+   - **Azure Database for PostgreSQL (flexible server):** add `POSTGIS` and
+     `UUID-OSSP` to the server parameter
+     [`azure.extensions`](https://learn.microsoft.com/azure/postgresql/extensions/how-to-allow-extensions)
+     first.
+   - **AWS RDS** and **Google Cloud SQL:** nothing to do; create the database as
+     the master user (RDS) or `postgres` (Cloud SQL), which may
+     [create extensions](https://docs.cloud.google.com/sql/docs/postgres/extensions).
+3. Run `create_database.sh` with that administrator, requiring TLS:
+
+   ```sh
+   cd database
+   PGSSLMODE=require ./create_database.sh
+   ```
+
+4. Start only the server, pointed at the instance. The certificate authority
+   file is the provider's; it is needed for `verify-full`, which also checks
+   that you reach the right host.
+
+   ```sh
+   FONCIER_DB_HOST=your-instance.example.com FONCIER_DB_PASSWORD=... \
+   FONCIER_DB_SSLMODE=require docker compose up -d --no-deps server
+   ```
+
+The script loads the test data, including the user `test`/`test`. For real use,
+load the schema and configuration without it (`create_database.bat` can skip it)
+and replace the users.
+
+### TLS
+
+The server image can use TLS. Its PostgreSQL JDBC driver (42.2.5) takes the
+usual modes through `FONCIER_DB_SSLMODE`:
+
+- `prefer` (default): TLS if the database offers it. The local `database`
+  container does not.
+- `require`: always TLS, without checking the certificate.
+- `verify-ca` or `verify-full`: also check the certificate against
+  `FONCIER_DB_SSLROOTCERT`. Mount the file into the `server` service, for
+  example in a `docker-compose.override.yml`:
+
+  ```yaml
+  services:
+    server:
+      volumes:
+        - ./db-ca.pem:/opt/foncier/db-ca.pem:ro
+      environment:
+        FONCIER_DB_SSLMODE: verify-full
+        FONCIER_DB_SSLROOTCERT: /opt/foncier/db-ca.pem
+  ```
+
+RDS for PostgreSQL 15 and later
+[rejects connections without TLS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html)
+by default.
+
+### Loading data as `sola`
+
+Only a superuser can disable foreign key triggers. `SELECT fn_triggerall(false)`
+therefore drops the foreign keys of the tables `sola` owns and disables their
+triggers, and `SELECT fn_triggerall(true)` restores both, checking every row.
+The load scripts and the consolidation functions use it. Run a data script that
+contains `DISABLE TRIGGER ALL` between those two calls.
 
 ## Running the clients
 

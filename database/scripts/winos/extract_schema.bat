@@ -39,7 +39,7 @@ REM for SOLA. Updates to these functions require manual updating of the public.s
 REM file in the schema directory. 
 echo Dumping SOLA schemas...
 echo ### Dumping SOLA schemas... >> %EXTRACT_LOG% 2>&1 
-%pg_dump% -h %host% -p %port% -U %username% -F p --schema-only ^
+%pg_dump% -h %host% -p %port% -U %username% -F p --schema-only --no-owner --no-privileges ^
     -n address -n party -n document -n transaction -n source ^
 	-n cadastre -n system -n administrative -n application ^
 	-f "%schema_path%sola_schemas.sql" %db_name% >> %EXTRACT_LOG% 2>&1

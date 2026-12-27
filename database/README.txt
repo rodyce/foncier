@@ -30,6 +30,16 @@ The Bash shell files can also be customized for use on MacOS by
 setting the appropriate installation locations for the psql, 
 pg_dump and zip_exe variables.  
 
+> Roles
+
+PostgreSQL 17 or newer with PostGIS 3 is required. database.sql is run by an
+administrator and creates the role that owns the database (sola), the database
+and the extensions. Everything else is loaded and used by that role, which is
+not a superuser, so managed PostgreSQL services can be used. Scripts must not
+assign objects to other roles (no OWNER TO). Data is loaded between
+SELECT fn_triggerall(false) and SELECT fn_triggerall(true). See the Database
+section of the README in the repository root.
+
 > Managing Database Changes
 
 All changes to the database must be captured as a changeset script 

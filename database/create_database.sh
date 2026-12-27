@@ -8,20 +8,23 @@
 # extract scripts from the scripts directory. The extract
 # scripts will export the schema, configuration and test data
 # from an existing SOLA database into the necessary SQL files. 
+#
+# An administrator creates the role, database and extensions (database.sql).
+# Everything else is loaded as that role, which needs no superuser.
+# PostgreSQL 17 or newer is required. To require TLS, set PGSSLMODE=require
+# (or verify-full with PGSSLROOTCERT) before running the script.
 
 # Configure variables to use for script:
 
 # The current directory where this command has been executed from
 current_dir=$(pwd)  
-# Default install location for psql on linux/Debian. This location
-# may need to be modified if a different version of postgresql
-# is being used and/or it is installed in a custom location.
-psql="/usr/lib/postgresql/9.3/bin/psql"
+# psql from the PATH. Set the PSQL environment variable to use another one.
+psql="${PSQL:-psql}"
 # Default install location for p7zip on linux/Debian. This location
 # may need to be modified if a custom install location is used
 # and/or a different archiver (e.g. Keka on MacOS) is used to unzip 
 # the data files.  Note that p7zip is also available for MacOS.
-zip_exe="/usr/bin/7z"
+zip_exe="${ZIP_EXE:-/usr/bin/7z}"
 data_path="$current_dir/data/"
 BUILD_LOG="$current_dir/build.log"
 
@@ -29,7 +32,8 @@ BUILD_LOG="$current_dir/build.log"
 host=localhost
 port=5432
 dbname=sola
-username=postgres
+username=sola
+adminname=postgres
 createDb=n
 
 # Prompt the user for variable override values
@@ -39,14 +43,18 @@ read -p "Port [$port] : " input
 port=${input:-$port}
 read -p "Database name [$dbname] : " input
 dbname=${input:-$dbname}
-read -p "Username [$username] : " input
+read -p "Role that owns the database [$username] : " input
 username=${input:-$username}
-read -p "DB Password [?] : " pword
+read -s -p "Password of that role [?] : " pword
+echo
 read -p "Create or replace the database? (y/n) [$createDb] : " input
 createDb=${input:-$createDb}
-
-# Get the password from the command line and set the PGPASSWORD environ variable
-PGPASSWORD=$pword
+if [ "$createDb" == "y" ]; then
+   read -p "Administrator username [$adminname] : " input
+   adminname=${input:-$adminname}
+   read -s -p "Administrator password [?] : " adminpword
+   echo
+fi
 
 # If the 7z data archive is password protected, prompt the user for the password.
 # DO NOT RECORD THE PASSWORD AS A DEFAULT VALUE IN THIS BATCH FILE!
@@ -56,45 +64,73 @@ PGPASSWORD=$pword
 echo 
 echo 
 echo "Starting Build at $(date)"
-echo "Starting Build at $(date)" > $BUILD_LOG 2>&1
+echo "Starting Build at $(date)" > "$BUILD_LOG" 2>&1
 
 # Skip creating the database depending on the users choice 
-if [ $createDb == "y" ]; then
-   # Create database passing in dbName as a variable
+if [ "$createDb" == "y" ]; then
+   # Create the role, database and extensions
    echo "Creating database..."
-   echo "Creating database..." >> %BUILD_LOG% 2>&1
-   $psql --host=$host --port=$port --username=$username --file=database.sql -v dbName=$dbname >>$BUILD_LOG 2>&1
+   echo "Creating database..." >> "$BUILD_LOG"
+   # An empty password leaves that of an existing role unchanged
+   if [ -n "$pword" ]; then export FONCIER_DB_PASSWORD="$pword"; fi
+   PGPASSWORD="$adminpword" "$psql" --host="$host" --port="$port" --username="$adminname" \
+       --dbname=postgres -v dbName="$dbname" -v roleName="$username" \
+       --file=database.sql >>"$BUILD_LOG" 2>&1 ||
+       { echo "Could not create the database, see $BUILD_LOG"; exit 1; }
+   unset FONCIER_DB_PASSWORD
 fi
 
+export PGPASSWORD="$pword"
+
+run() {
+   "$psql" --host="$host" --port="$port" --dbname="$dbname" --username="$username" "$@" \
+       > /dev/null 2>> "$BUILD_LOG"
+}
+
+load() {
+   echo "Running $1..."
+   echo "### Running $1..." >> "$BUILD_LOG"
+   run --file="$1"
+}
+
 # Run the files to create the tables, functions and views, etc, of the database
-# and load the configuration data from the config directory. 
-for sqlfile in schema/*.sql config/*.sql
+for sqlfile in schema/*.sql
 do
-   echo "Running $sqlfile..."
-   echo "### Running $sqlfile..." >> $BUILD_LOG 2>&1
-   $psql --host=$host --port=$port --dbname=$dbname --username=$username --file="$sqlfile" > /dev/null 2>> $BUILD_LOG
+   load "$sqlfile"
+done
+
+# Foreign keys and triggers are off while data is loaded, see fn_triggerall
+run --command="SELECT fn_triggerall(false)"
+
+# Load the configuration data from the config directory
+for sqlfile in config/*.sql
+do
+   load "$sqlfile"
 done
 
 # Extract the test data from the 7z archive and load it into the database.
 echo 
 echo "Extracting data files..."
-echo "### Extracting data files..." >> $BUILD_LOG 2>&1
-$zip_exe e -y -o"$data_path" "$data_path/waiheke.7z" >> $BUILD_LOG 2>&1
+echo "### Extracting data files..." >> "$BUILD_LOG"
+"$zip_exe" e -y -o"$data_path" "$data_path/waiheke.7z" >> "$BUILD_LOG" 2>&1 ||
+    echo "ERROR: could not extract the test data with $zip_exe, see $BUILD_LOG" | tee -a "$BUILD_LOG"
 # Use -p option if the archive is password protected as follows
 # $zip_exe e -y -p$archive_password -o"$data_path" "$data_path/waiheke.7z" >> $BUILD_LOG 2>&1
 
 # Load the SQL files containing the test data
 for sqlfile in data/*.sql
 do
-   echo "Loading $sqlfile..."
-   echo "### Loading $sqlfile" >> $BUILD_LOG 2>&1
-   $psql --host=$host --port=$port --dbname=$dbname --username=$username --file="$sqlfile" > /dev/null 2>> $BUILD_LOG
+   load "$sqlfile"
 done
+
+echo "Restoring foreign keys and triggers..."
+echo "### Restoring foreign keys and triggers..." >> "$BUILD_LOG"
+run --command="SELECT fn_triggerall(true)"
 
 #Clear the pg password from the shell
 unset PGPASSWORD
 
 # Report the finish time
 echo "Finished at $(date) - Check build.log for errors!"
-echo "Finished at $(date)" >> $BUILD_LOG 2>&1
+echo "Finished at $(date)" >> "$BUILD_LOG"
 read -p "Press [Enter] key to continue..."

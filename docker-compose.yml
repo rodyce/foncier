@@ -9,13 +9,17 @@ services:
       context: .
       dockerfile: docker/db/Dockerfile
     environment:
-      # No password: the database is reachable only from this Compose network
-      POSTGRES_HOST_AUTH_METHOD: trust
+      # Development defaults. Network connections need a password (SCRAM).
+      # Both take effect only when the volume is empty.
+      POSTGRES_PASSWORD: ${FONCIER_DB_ADMIN_PASSWORD:-foncier-dev-admin}
+      # Password of "sola", the role that owns the database
+      FONCIER_DB_PASSWORD: ${FONCIER_DB_PASSWORD:-foncier-dev}
     volumes:
-      - db-data:/var/lib/postgresql/data
+      # Named after the major version: PostgreSQL cannot open older data
+      - db17-data:/var/lib/postgresql/data
     healthcheck:
       # TCP only answers after the initial load has finished
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "sola"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "sola", "-d", "sola"]
       interval: 10s
       timeout: 5s
       retries: 30
@@ -32,6 +36,13 @@ services:
         condition: service_healthy
     environment:
       POSTBOOT_COMMANDS: /opt/foncier/post-boot-commands.asadmin
+      # How the server reaches the database, as role "sola"
+      DATABASE_HOST: ${FONCIER_DB_HOST:-database}
+      DATABASE_PORT: ${FONCIER_DB_PORT:-5432}
+      FONCIER_DB_PASSWORD: ${FONCIER_DB_PASSWORD:-foncier-dev}
+      # TLS, see README.md. The certificate path is inside the container.
+      FONCIER_DB_SSLMODE: ${FONCIER_DB_SSLMODE:-prefer}
+      FONCIER_DB_SSLROOTCERT: ${FONCIER_DB_SSLROOTCERT:-}
     volumes:
       - ./docker/server/post-boot-commands.asadmin:/opt/foncier/post-boot-commands.asadmin:ro
       - type: bind
@@ -53,4 +64,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  db-data:
+  db17-data:
