@@ -1,0 +1,8 @@
+target/
+logs/
+catalog.xml
+Thumbs.db
+thumbs.db
+*.log
+msg.txt
+*.bak

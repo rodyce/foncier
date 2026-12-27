@@ -1,0 +1,206 @@
+    
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.sola</groupId>
+    <artifactId>sola-main</artifactId>
+    <version>1503a</version>
+    <packaging>pom</packaging>
+    <name>Main POM</name>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
+    </properties>
+
+    <modules>
+        <!-- Common libraries -->
+        <module>rules</module>
+        <module>messaging</module>
+        <module>common</module>
+        <module>help</module>
+        <!-- Services -->
+        <module>cache</module>
+        <module>services-common</module>
+        <module>test-common</module>
+        <module>ejb-parent</module>
+        <module>ejb-address</module>
+        <module>ejb-system</module>
+        <module>ejb-search</module>
+        <module>ejb-digitalarchive</module>
+        <module>ejb-cadastre</module>
+        <module>ejb-transaction</module>
+        <module>ejb-source</module>
+        <module>ejb-party</module>
+        <module>ejb-administrative</module>
+        <module>ejb-application</module>
+        <module>ejb-scheduler</module>
+        <module>ejb-admin</module>
+        <module>ejb-refdata</module>
+        <!-- Web service boundary and EAR -->
+        <module>transfer-objects</module>
+        <module>web-services</module>
+        <module>services-ear</module>
+        <module>web-service-clients</module>
+        <module>unit-tests</module>
+        <!-- Desktop clients -->
+        <module>swing-common</module>
+        <module>swing-geotools-ui</module>
+        <module>clients-beans</module>
+        <module>clients-reports</module>
+        <module>swing-ui</module>
+        <module>swing-gis</module>
+        <module>swing-desktop</module>
+        <module>swing-admin</module>
+        <module>swing-bulk-operations</module>
+        <module>desktop-web-start</module>
+        <!-- Test support -->
+        <module>desktop-fixture</module>
+    </modules>
+    <!-- All repositories are declared here; modules must not add their own.
+         Order matters: Maven Central is listed first so that it is preferred. -->
+    <repositories>
+        <repository>
+            <id>central</id>
+            <url>https://repo.maven.apache.org/maven2/</url>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+        <repository>
+            <id>osgeo</id>
+            <url>https://repo.osgeo.org/repository/release/</url>
+        </repository>
+        <repository>
+            <id>jboss-releases</id>
+            <url>https://repository.jboss.org/nexus/content/groups/public/</url>
+        </repository>
+        <!-- Only known source of org.kabeja:kabeja:0.4 (used by swing-bulk-operations) -->
+        <repository>
+            <id>logicaldoc</id>
+            <url>https://logicaldoc.sourceforge.net/maven/</url>
+        </repository>
+    </repositories>
+    <organization>
+        <name>Food and Agriculture Organization of the United Nations (FAO)</name>
+        <url>http://www.fao.org</url>
+    </organization>
+       
+    <dependencies>
+        <dependency>
+            <!-- Junit to be used by all projects -->
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.8.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <!-- Pinned: newer Surefire versions reject JUnit 4.8.2 -->
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>2.22.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+        <plugins>
+            <plugin>
+                <!-- The build relies on tools.jar and the endorsed mechanism, so it needs JDK 8 -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>require-jdk8</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[1.8,9)</version>
+                                    <message>Build with JDK 8: set JAVA_HOME to a JDK 8 installation.</message>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- Default compiler plugin targeting Java 6 -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>2.3.2</version>
+                <configuration>
+                    <source>1.6</source>
+                    <target>1.6</target>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- Used by all projects to execute Integration Tests. All java test classes ending 
+                     with IT will be executed as integration tests (e.g. <className>IT.java). -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>2.9</version>
+                <executions>
+                    <execution>
+                        <id>integration-test</id>
+                        <goals>
+                            <goal>integration-test</goal>
+                        </goals>
+                    </execution>    
+                    <execution>
+                        <id>verify</id>
+                        <goals>
+                            <goal>verify</goal>
+                        </goals>
+                    </execution> 
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- The Clover2 plugin to allow test coverage reporting. Executed by the Bamboo
+                Build Server. The clover license is located on the Bamboo Build Server and configured
+                through settings.xml -->
+                <groupId>com.atlassian.maven.plugins</groupId>
+                <artifactId>maven-clover2-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+            <plugin>
+                <!-- Sonar plugin to allow sonar code metrics to be captured -->
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>2.0</version>                     
+            </plugin>
+            <plugin>
+                <groupId>com.mycila.maven-license-plugin</groupId>
+                <artifactId>maven-license-plugin</artifactId>
+                <version>1.9.0</version>
+                <configuration>
+                    <header>${maven.multiModuleProjectDirectory}/licenses/BSD3-lic.txt</header>
+                    <includes>
+                        <include>**/*.java</include>                       
+                    </includes>
+
+                    <excludes>
+                        <exclude>**/DateUtility.java</exclude>
+                        <exclude>**/Money.java</exclude>  
+                        <exclude>**/UnZip.java</exclude> 
+                        <exclude>**/JMapPane.java</exclude> 
+                        <exclude>**/JCoordsStatusBarItem.java</exclude> 
+                        <exclude>**/JMapStatusBar.java</exclude> 
+                        <exclude>**/JRendererStatusBarItem.java</exclude>
+                        <exclude>**/FindAccessory.java</exclude>
+                        <!--exclude>**/*.xsd</exclude--> 
+                    </excludes>
+                    <strictCheck>true</strictCheck>
+                    <useDefaultExcludes>true</useDefaultExcludes>
+                    <skipExistingHeaders>false</skipExistingHeaders>
+
+                </configuration>
+
+            </plugin>
+        </plugins>
+    </build>
+</project>
