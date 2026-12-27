@@ -9,6 +9,7 @@ layout.
 Contents:
 [Quick start](#quick-start) ·
 [Building from scratch](#building-from-scratch) ·
+[Keys and certificates](#keys-and-certificates) ·
 [Running the server](#running-the-server) ·
 [Running the clients](#running-the-clients) ·
 [Troubleshooting](#troubleshooting)
@@ -27,6 +28,7 @@ docker compose up -d --build                               # database and server
 ```
 
 On Windows use `.\dev-shell.ps1` (with `'-DskipTests'` quoted) and `.\run-client.ps1`.
+The first command also creates the [development keys](#keys-and-certificates).
 The server needs a few minutes on its first start.
 
 ## Building from scratch
@@ -68,8 +70,9 @@ The project shell does this for you:
 .\dev-shell.ps1                 # PowerShell
 ```
 
-It prefers JDK 21, sets `JAVA_HOME` and `PATH`, and opens a shell with a
-`(foncier)` prompt. Set `FONCIER_JDK` to choose a particular installation, or
+It prefers JDK 21, sets `JAVA_HOME` and `PATH`, creates the
+[development keys](#keys-and-certificates) if they are missing, and opens a
+shell with a `(foncier)` prompt. Set `FONCIER_JDK` to choose a particular installation, or
 set `JAVA_HOME` yourself.
 
 ### 3. Check your Maven settings
@@ -96,6 +99,7 @@ entries:
 With the JDK selected (step 2), from the repository root:
 
 ```sh
+./generate-keys.sh      # Windows: .\generate-keys.ps1. The project shell does this.
 git clone <repository-url> FONCIER   # or use your existing copy
 cd FONCIER
 mvn clean package -DskipTests
@@ -107,10 +111,8 @@ The first build downloads all dependencies and takes a while. Add `-P Runnable`
 if you want to [run the clients](#running-the-clients): it puts each client's
 libraries in `target/lib/`.
 
-The `desktop-web-start` module signs every client JAR. On the first build it
-creates a self-signed development certificate in
-`desktop-web-start/dev-keystore.jks` (not tracked by Git). To skip the module
-while developing:
+The `desktop-web-start` module signs every client JAR, with a self-signed
+certificate created on the first build. To skip the module while developing:
 
 ```sh
 mvn clean package -DskipTests -pl '!:sola-desktop-web-start'
@@ -164,6 +166,54 @@ data, the map definition, business rule validation and the admin services:
 ```sh
 ./smoke-test.sh                          # or: ./smoke-test.sh http://localhost:18080
 ```
+
+## Keys and certificates
+
+No keys are stored in the repository. They are created locally under `keys/`,
+which Git ignores.
+
+| File | What | Created by | Used by |
+|---|---|---|---|
+| `keys/server/keystore.jks` | Server's private key, RSA 3072, alias `xws-security-server` | `generate-keys` | the server container, mounted at run time |
+| `keys/client/cacerts.jks` | The matching certificate (no private key) | `generate-keys` | built into the client JARs |
+| `keys/webstart.jks` | Code-signing key for Web Start | the first build | `desktop-web-start` |
+
+```sh
+./generate-keys.sh            # create what is missing (Windows: .\generate-keys.ps1)
+./generate-keys.sh --force    # replace the server key and client trust store
+```
+
+The project shell (`dev-shell`), and therefore `smoke-test.sh` and
+`run-client`, run this automatically. A plain `mvn` build stops with a message
+if the trust store is missing.
+
+**Clients and server must be built from the same pair.** A client only accepts
+the server whose certificate was built into it. So:
+
+- after `--force`, or after deleting `keys/`, rebuild and run
+  `docker compose up -d --force-recreate server`;
+- to build clients on another machine for an existing server, copy
+  `keys/client/cacerts.jks` there before building. Never copy the private key to
+  a client machine.
+
+The key store password is `changeit`: these are development keys, valid for 825
+days, and the file permissions protect them, not the password. For production,
+use keys from your own certificate authority and keep them in a secret store.
+
+### Keeping secrets out of Git
+
+`generate-keys` turns on the hooks in `.githooks` (or run
+`git config core.hooksPath .githooks`). Before each commit, the hook refuses key
+stores and key files, then scans the staged changes with
+[gitleaks](https://github.com/gitleaks/gitleaks): an installed `gitleaks`, or
+else its Docker image. A commit fails if neither is available.
+
+The hook only runs on your machine. Also turn on GitHub's own check, which
+rejects a push containing a recognised secret: in the repository on GitHub,
+**Settings → Advanced Security → Secret Protection → Push protection**.
+
+Keys that SOLA kept in the repository are still in the Git history (they were
+also public in SOLA-FAO). Do not use them for anything.
 
 ## Running the server
 
@@ -353,15 +403,17 @@ mvn clean package -DskipTests \
   -Dwebstart.codesigning.storepass=... -Dwebstart.codesigning.keypass=...
 ```
 
-The development certificate is valid for three years. Delete
-`desktop-web-start/dev-keystore.jks` to create a new one.
+The development certificate is valid for three years. Delete `keys/webstart.jks`
+to create a new one.
 
 ## Troubleshooting
 
 | Symptom | Cause and fix |
 |---|---|
 | Build fails: `error in opening zip file` | A broken download in `~/.m2`, see [step 3](#3-check-your-maven-settings) |
-| `bind source path does not exist` | Build the project first |
+| `bind source path does not exist` | Run `./generate-keys.sh`, then build the project |
+| Client: `WSS1927` or decryption errors in the server log | Client and server were built from different keys: rebuild both, see [Keys and certificates](#keys-and-certificates) |
+| `pre-commit: gitleaks is not available` | Install gitleaks or start Docker |
 | `port is already allocated` | See [Other ports](#other-ports) |
 | Server restarts again and again, log shows `waiting ... for database:5432` | The database container is not running: `docker compose ps -a` |
 | `Failed to retrieve mail session` in the server log | E-mail notifications need a `mail/sola` session, which is not configured |
@@ -373,9 +425,9 @@ The web-based admin application (`/sola/admin`) is not among these projects.
 
 ## Security notes
 
-The repository contains the development keystores and passwords that the web
-services inherited from SOLA (the `*.jks` files). Replace them before any
-production use.
+This is a development setup: see [Keys and certificates](#keys-and-certificates).
+The default passwords in the server and database configuration must be changed
+before any real use.
 
 ## Licence
 

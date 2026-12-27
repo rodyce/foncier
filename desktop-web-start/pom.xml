@@ -18,7 +18,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <solaVersion>1503a</solaVersion>
-        <webstart.codesigning.keystore>${basedir}/dev-keystore.jks</webstart.codesigning.keystore>
+        <webstart.codesigning.keystore>${maven.multiModuleProjectDirectory}/keys/webstart.jks</webstart.codesigning.keystore>
         <webstart.codesigning.alias>foncier-dev</webstart.codesigning.alias>
         <webstart.codesigning.storepass>changeit</webstart.codesigning.storepass>
         <webstart.codesigning.keypass>changeit</webstart.codesigning.keypass>

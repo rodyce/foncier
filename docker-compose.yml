@@ -38,6 +38,13 @@ services:
       # Not checked: the development database trusts the Compose network
       FONCIER_DB_PASSWORD: unused
     volumes:
+      # Created by ./generate-keys.sh
+      - type: bind
+        source: ./keys/server/keystore.jks
+        target: /opt/foncier/keys/keystore.jks
+        read_only: true
+        bind:
+          create_host_path: false
       - type: bind
         source: ./services-ear/target/sola-services-ear.ear
         target: /opt/foncier/sola-services-ear.ear

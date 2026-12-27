@@ -54,6 +54,8 @@ export FONCIER_HOME="$root"
 
 command -v mvn >/dev/null 2>&1 || echo "dev-shell: warning: mvn is not on the PATH" >&2
 
+"$root/generate-keys.sh" || fail "could not create the development keys"
+
 if [ $# -gt 0 ]; then
     exec "$@"
 fi

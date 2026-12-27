@@ -132,3 +132,5 @@ Each repository's history was merged into this one. Use
   `webstart-jnlp-servlet`, which only runs on `javax.servlet`.
 - `ejb-cadastre`'s unused `persistence.xml` was removed.
 - `test-common` and `unit-tests` are no longer built (embedded EJB container).
+- Key stores are no longer in the repository: `generate-keys.sh` / `.ps1` create
+  them in `keys/`, and `.githooks/pre-commit` keeps them out.

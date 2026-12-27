@@ -67,6 +67,8 @@ try {
     $env:PATH = (Join-Path $jdk 'bin') + [IO.Path]::PathSeparator + $env:PATH
     $env:FONCIER_HOME = $PSScriptRoot
 
+    & (Join-Path $PSScriptRoot 'generate-keys.ps1')
+
     if ($args.Count -gt 0) {
         $command = $args[0]
         $rest = @($args | Select-Object -Skip 1)

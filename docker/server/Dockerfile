@@ -6,10 +6,5 @@ RUN echo "9776fca62dfc84f312d5c1aff9791f6f3cf56d518a8eca4a3a8dca7a95ef8881  /opt
 
 COPY --chown=payara:payara docker/server/post-boot-commands.asadmin /opt/payara/config/post-boot-commands.asadmin
 
-# Metro in Payara takes the server's private key from the domain key store, not
-# from the one named in the WSIT files, so add SOLA's key there.
-# This is SOLA's development key (1024 bit, expired): replace it for real use.
-COPY web-services/src/main/java/META-INF/keystore.jks /tmp/sola-keystore.jks
-RUN keytool -importkeystore -noprompt -srckeystore /tmp/sola-keystore.jks -srcstorepass changeit \
-      -srcalias xws-security-server -destalias xws-security-server \
-      -destkeystore /opt/payara/appserver/glassfish/domains/domain1/config/keystore.p12 -deststorepass changeit
+# Loads the server's private key when the container starts
+COPY --chown=payara:payara docker/server/init.d/import-server-key.sh /opt/payara/scripts/init.d/

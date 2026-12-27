@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Stops keys and secrets from being committed. Enabled with:
+#   git config core.hooksPath .githooks      (generate-keys does this)
+set -u
+
+# 1. Key stores are binary, so secret scanners do not see into them
+files=$(git diff --cached --name-only --diff-filter=ACMR |
+    grep -iE '\.(jks|keystore|p12|pfx|pem|key|bcfks)$|(^|/)(admin-)?keyfile$' || true)
+if [ -n "$files" ]; then
+    echo "pre-commit: refusing to commit key material:" >&2
+    echo "$files" | sed 's/^/  /' >&2
+    echo "Keys belong under keys/, which generate-keys creates." >&2
+    exit 1
+fi
+
+# 2. gitleaks on what is staged: an installed binary, else its container image
+version=v8.28.0
+if command -v gitleaks >/dev/null 2>&1; then
+    exec gitleaks git --pre-commit --staged --redact --no-banner
+fi
+if command -v docker >/dev/null 2>&1; then
+    # In a worktree the Git directory is elsewhere, so mount that as well
+    top=$(git rev-parse --show-toplevel)
+    gitdir=$(cd "$(git rev-parse --git-common-dir)" && pwd)
+    index=$(git rev-parse --git-path index)
+    case $index in /*) ;; *) index="$PWD/$index" ;; esac
+    exec docker run --rm --network none -u "$(id -u):$(id -g)" -w "$top" \
+        -v "$top:$top:ro" -v "$gitdir:$gitdir:ro" \
+        -e GIT_INDEX_FILE="$index" -e HOME=/tmp \
+        -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
+        "ghcr.io/gitleaks/gitleaks:$version" git --pre-commit --staged --redact --no-banner "$top"
+fi
+echo "pre-commit: gitleaks is not available; install it or Docker" >&2
+exit 1
