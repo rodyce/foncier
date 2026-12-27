@@ -13,6 +13,7 @@ package names are the same as in SOLA.
 | `pom.xml` | Parent of all modules: module list, repositories, shared dependencies and plugins |
 | `.mvn/` | Marks the root so that `${maven.multiModuleProjectDirectory}` resolves |
 | `database/` | PostgreSQL scripts, changesets and test data (not a Maven module) |
+| `docker-compose.yml`, `docker/` | Runs the database and application server, see [running.md](running.md) |
 | `docs/` | This file |
 | `fitnesse/` | FitNesse acceptance tests (not a Maven module) |
 | `licenses/` | License header text |

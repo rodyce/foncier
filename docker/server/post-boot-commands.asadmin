@@ -1,0 +1,2 @@
+deploy --force=true --precompilejsp=false --availabilityEnabled=false --verify=false --name=sola-services-ear-1503a --properties=implicitCdiEnabled=true:preserveAppScopedResources=false --target=server /opt/foncier/sola-services-ear.ear
+deploy --force=true --precompilejsp=false --availabilityEnabled=false --verify=false --name=desktop-web-start-1503a --contextroot=sola --properties=implicitCdiEnabled=true:preserveAppScopedResources=false:cdiDevModeEnabled=false --target=server /opt/foncier/desktop-web-start.war
