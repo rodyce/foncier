@@ -38,6 +38,11 @@ import org.sola.services.boundary.wsclients.exception.WebServiceClientException;
  */
 public class WSManager {
     
+    static {
+        // Before any client is created
+        XmlEncryptionAlgorithms.register();
+    }
+    
     private CaseManagementClient caseManagementWS;
     private AdminClient adminWS;
     private ReferenceDataClient referenceWS;
