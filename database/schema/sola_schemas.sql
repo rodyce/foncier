@@ -3219,9 +3219,9 @@ begin
         where st_dwithin(target, s.geom, tolerance)
     loop
       if (select count(1) from st_dumppoints(target) t where st_dwithin(rec.geom, t.geom, tolerance))=0 then
-        point_location = ST_Line_Locate_Point(target, rec.geom);
-        --point_to_add = ST_Line_Interpolate_Point(target, point_location);
-        target = ST_LineMerge(ST_Union(ST_Line_Substring(target, 0, point_location), ST_Line_Substring(target, point_location, 1)));
+        point_location = ST_LineLocatePoint(target, rec.geom);
+        --point_to_add = ST_LineInterpolatePoint(target, point_location);
+        target = ST_LineMerge(ST_Union(ST_LineSubstring(target, 0, point_location), ST_LineSubstring(target, point_location, 1)));
       end if;
     end loop;
   elsif st_geometrytype(target)= 'ST_Polygon' then
@@ -3507,10 +3507,10 @@ BEGIN
       end if;
       --Check second if the point is within distance from linestring and get an interpolation point in the line.
       if st_dwithin(geom_to_snap, target_geom, snap_distance) then
-        point_location = ST_Line_Locate_Point(target_geom, geom_to_snap);
-        geom_to_snap = ST_Line_Interpolate_Point(target_geom, point_location);
+        point_location = ST_LineLocatePoint(target_geom, geom_to_snap);
+        geom_to_snap = ST_LineInterpolatePoint(target_geom, point_location);
         if change_target_if_needed then
-          target_geom = ST_LineMerge(ST_Union(ST_Line_Substring(target_geom, 0, point_location), ST_Line_Substring(target_geom, point_location, 1)));
+          target_geom = ST_LineMerge(ST_Union(ST_LineSubstring(target_geom, 0, point_location), ST_LineSubstring(target_geom, point_location, 1)));
           target_is_changed = true;
         end if;
         snapped = true;  
@@ -4094,7 +4094,8 @@ DECLARE
   vl double precision default 1;
 BEGIN
   if (select count(1) from information_schema.sequences where sequence_schema || '.' || sequence_name = sequence_prefix || process_id)>0 then
-    execute 'select cast(100 * last_value::double precision/max_value::double precision as integer) from ' || sequence_prefix || process_id into vl;
+    execute 'select cast(100 * last_value::double precision/seqmax::double precision as integer) from ' || sequence_prefix || process_id
+      || ', pg_catalog.pg_sequence where seqrelid = $1::regclass' into vl using sequence_prefix || process_id;
   end if;
   return vl;
 END;
@@ -4124,7 +4125,9 @@ BEGIN
   if (select count(1) from information_schema.sequences where sequence_schema || '.' || sequence_name = sequence_prefix || process_id)=0 then
     return;
   end if;
-  execute 'select max_value from ' || sequence_prefix || process_id into max_progress_value;
+  -- pg_sequence: since PostgreSQL 10 the sequence itself has no max_value
+  select seqmax into max_progress_value from pg_catalog.pg_sequence
+    where seqrelid = (sequence_prefix || process_id)::regclass;
   if progress_value> max_progress_value then
     progress_value = max_progress_value;
   end if;
