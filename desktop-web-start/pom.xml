@@ -19,10 +19,10 @@
         <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <solaVersion>1503a</solaVersion>
-        <webstart.codesigning.keystore>${basedir}/sola.jks</webstart.codesigning.keystore>
-        <webstart.codesigning.alias>sola</webstart.codesigning.alias>
-        <webstart.codesigning.storepass>FLOSS2011</webstart.codesigning.storepass>
-        <webstart.codesigning.keypass>FLOSS2011</webstart.codesigning.keypass>
+        <webstart.codesigning.keystore>${basedir}/dev-keystore.jks</webstart.codesigning.keystore>
+        <webstart.codesigning.alias>foncier-dev</webstart.codesigning.alias>
+        <webstart.codesigning.storepass>changeit</webstart.codesigning.storepass>
+        <webstart.codesigning.keypass>changeit</webstart.codesigning.keypass>
     </properties>
 
     <dependencies>
@@ -59,6 +59,34 @@
                     <compilerArguments>
                         <endorseddirs>${endorsed.dir}</endorseddirs>
                     </compilerArguments>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- Creates a self-signed development certificate on the first build.
+                     To sign with a real one, pass -Dwebstart.codesigning.keystore=... and
+                     the matching alias and passwords. -->
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>keytool-maven-plugin</artifactId>
+                <version>1.7</version>
+                <executions>
+                    <execution>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>generateKeyPair</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <skipIfExist>true</skipIfExist>
+                    <keystore>${webstart.codesigning.keystore}</keystore>
+                    <alias>${webstart.codesigning.alias}</alias>
+                    <storepass>${webstart.codesigning.storepass}</storepass>
+                    <keypass>${webstart.codesigning.keypass}</keypass>
+                    <dname>CN=Foncier development, O=Foncier</dname>
+                    <keyalg>RSA</keyalg>
+                    <keysize>3072</keysize>
+                    <sigalg>SHA256withRSA</sigalg>
+                    <validity>1095</validity>
                 </configuration>
             </plugin>
             <plugin>
@@ -158,10 +186,6 @@
                         <alias>${webstart.codesigning.alias}</alias>
                         <storepass>${webstart.codesigning.storepass}</storepass>
                         <keypass>${webstart.codesigning.keypass}</keypass>
-                        <!-- 7 Aug 2016 - See http://certhelp.ksoftware.net/support/solutions/articles/17164-how-do-i-sign-and-timestamp-a-java-jar-file- 
-                             Adding a timestamp to the signed jars will ensure they are still runnable after the code signing certificate
-                             expires. SOLA is currently using a Comodo code signing certificate due to expire on 14 Feb 2019.-->
-                        <tsaLocation>http://timestamp.comodoca.com/rfc3161</tsaLocation>
                     </sign>
                     <!-- Use verbose setting to monitor progress during build -->
                     <verbose>true</verbose>
