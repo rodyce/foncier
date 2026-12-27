@@ -198,6 +198,15 @@ Some tests write files under `~/sola`. Code under test reports some errors in
 Swing dialogs, so a test can open a window and still pass. To suppress windows,
 add `-DargLine=-Djava.awt.headless=true`.
 
+### 7. Smoke test
+
+With the [server running](#running-the-server), this checks login, reference
+data, the map definition, business rule validation and the admin services:
+
+```sh
+./smoke-test.sh                          # or: ./smoke-test.sh http://localhost:18080
+```
+
 ## Running the server
 
 | Part | Where it runs | Built from |

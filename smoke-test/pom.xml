@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.sola</groupId>
+        <artifactId>sola-main</artifactId>
+        <version>1503a</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <groupId>org.sola.test</groupId>
+    <artifactId>sola-smoke-test</artifactId>
+    <name>Smoke test against a running server</name>
+
+    <properties>
+        <!-- Skipped unless requested, because it needs a running server -->
+        <smoke.skip>true</smoke.skip>
+        <smoke.server>http://localhost:8080</smoke.server>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.sola.clients</groupId>
+            <artifactId>clients-beans</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-nop</artifactId>
+            <version>1.6.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- Set here, so that -DskipTests does not affect this module -->
+                    <skipTests>${smoke.skip}</skipTests>
+                    <!-- A new JVM for each test class -->
+                    <reuseForks>false</reuseForks>
+                    <systemPropertyVariables>
+                        <smoke.server>${smoke.server}</smoke.server>
+                        <user.home>${project.build.directory}/home</user.home>
+                        <java.awt.headless>true</java.awt.headless>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

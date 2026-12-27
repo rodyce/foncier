@@ -55,6 +55,7 @@
         <module>desktop-web-start</module>
         <!-- Test support -->
         <module>desktop-fixture</module>
+        <module>smoke-test</module>
     </modules>
     <!-- All repositories are declared here; modules must not add their own.
          Order matters: Maven Central is listed first so that it is preferred. -->
