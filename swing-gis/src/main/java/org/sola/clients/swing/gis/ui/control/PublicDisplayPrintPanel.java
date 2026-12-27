@@ -31,7 +31,7 @@
  */
 package org.sola.clients.swing.gis.ui.control;
 
-import com.vividsolutions.jts.geom.Point;
+import org.locationtech.jts.geom.Point;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;

@@ -29,7 +29,7 @@ package org.sola.clients.swing.gis.tool;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.geotools.geometry.Envelope2D;
+import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.map.extended.layer.ExtendedLayerGraphics;
 import org.sola.clients.beans.converters.TypeConverters;
 import org.sola.clients.swing.gis.beans.CadastreObjectBean;
@@ -80,7 +80,7 @@ public class CadastreRedefinitionBoundarySelectTool
     }
 
     @Override
-    protected void step1(Envelope2D env) {
+    protected void step1(ReferencedEnvelope env) {
         super.step1(env);
         if (this.pointLayer.getStartPoint() == null) {
             CadastreObjectNodeBean nodeBean = this.getNodeFromServer(env);
@@ -94,7 +94,7 @@ public class CadastreRedefinitionBoundarySelectTool
     }
 
     @Override
-    protected boolean step2(Envelope2D env) {
+    protected boolean step2(ReferencedEnvelope env) {
         boolean step2Finished = super.step2(env);
         if (!step2Finished) {
             CadastreObjectNodeBean nodeBean = this.getNodeFromServer(env);
@@ -129,7 +129,7 @@ public class CadastreRedefinitionBoundarySelectTool
         return step2Finished;
     }
 
-    private CadastreObjectNodeBean getNodeFromServer(Envelope2D env) {
+    private CadastreObjectNodeBean getNodeFromServer(ReferencedEnvelope env) {
         CadastreObjectNodeTO nodeTO = this.dataAccess.getCadastreService().getCadastreObjectNode(
                 env.getMinX(), env.getMinY(), env.getMaxX(), env.getMaxY(),
                 this.getMapControl().getSrid(), this.cadastreObjectType);

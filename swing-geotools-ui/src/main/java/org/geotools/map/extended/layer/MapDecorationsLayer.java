@@ -39,8 +39,8 @@ import org.geotools.map.MapContent;
 import org.geotools.map.MapViewport;
 import org.geotools.renderer.lite.RendererUtilities;
 import org.geotools.swing.extended.util.ScalebarGenerator;
-import org.opengis.referencing.FactoryException;
-import org.opengis.referencing.operation.TransformException;
+import org.geotools.api.referencing.FactoryException;
+import org.geotools.api.referencing.operation.TransformException;
 
 /**
  * A layer to add decorations in the map like a scalebar. If used this layer should be in the top

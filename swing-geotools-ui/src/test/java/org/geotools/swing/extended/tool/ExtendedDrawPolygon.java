@@ -31,12 +31,12 @@
  */
 package org.geotools.swing.extended.tool;
 
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Geometry;
 import java.util.HashMap;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.swing.extended.Map;
 import org.geotools.swing.tool.extended.ExtendedEditGeometryTool;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 
 /**
  *

@@ -31,10 +31,9 @@
  */
 package org.sola.clients.swing.gis.data;
 
-import com.vividsolutions.jts.geom.Envelope;
-import com.vividsolutions.jts.geom.Geometry;
-import com.vividsolutions.jts.io.ParseException;
-import com.vividsolutions.jts.io.WKBReader;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.io.ParseException;
+import org.locationtech.jts.io.WKBReader;
 import java.awt.RenderingHints.Key;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -43,22 +42,22 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
-import org.geotools.data.DataAccess;
+import org.geotools.api.data.DataAccess;
 import org.geotools.data.DataUtilities;
-import org.geotools.data.FeatureListener;
-import org.geotools.data.Query;
-import org.geotools.data.QueryCapabilities;
-import org.geotools.data.ResourceInfo;
+import org.geotools.api.data.FeatureListener;
+import org.geotools.api.data.Query;
+import org.geotools.api.data.QueryCapabilities;
+import org.geotools.api.data.ResourceInfo;
 import org.geotools.data.simple.SimpleFeatureCollection;
-import org.geotools.data.simple.SimpleFeatureSource;
+import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.feature.SchemaException;
 import org.geotools.feature.simple.SimpleFeatureBuilder;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.swing.extended.util.Messaging;
-import org.opengis.feature.simple.SimpleFeature;
-import org.opengis.feature.simple.SimpleFeatureType;
-import org.opengis.feature.type.Name;
-import org.opengis.filter.Filter;
+import org.geotools.api.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeatureType;
+import org.geotools.api.feature.type.Name;
+import org.geotools.api.filter.Filter;
 import org.sola.clients.swing.gis.layer.PojoBaseLayer;
 import org.sola.clients.swing.gis.layer.PojoLayer;
 import org.sola.common.logging.LogUtility;
@@ -234,14 +233,11 @@ public class PojoFeatureSource implements SimpleFeatureSource {
         if (filter == null) {
             throw new UnsupportedOperationException(GisMessage.GENERAL_EXCEPTION_FILTER_NOTFOUND);
         }
-        if (!(filter instanceof org.opengis.filter.spatial.BBOX)) {
+        if (!(filter instanceof org.geotools.api.filter.spatial.BBOX)) {
             throw new UnsupportedOperationException(GisMessage.GENERAL_EXCEPTION_TYPE_NOTSUPPORTED);
         }
-        org.opengis.filter.spatial.BBOX bboxFilter = (org.opengis.filter.spatial.BBOX) filter;
-        org.geotools.filter.LiteralExpressionImpl literalExpression =
-                (org.geotools.filter.LiteralExpressionImpl) bboxFilter.getExpression2();
-        Geometry filteringGeometry = (Geometry) literalExpression.getValue();
-        Envelope boundingBox = (Envelope) filteringGeometry.getEnvelopeInternal();
+        org.geotools.api.filter.spatial.BBOX bboxFilter = (org.geotools.api.filter.spatial.BBOX) filter;
+        org.geotools.api.geometry.BoundingBox boundingBox = bboxFilter.getBounds();
         double west = boundingBox.getMinX();
         double east = boundingBox.getMaxX();
         double south = boundingBox.getMinY();

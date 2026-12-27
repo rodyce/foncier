@@ -4,8 +4,8 @@
  */
 package org.sola.clients.swing.bulkoperations.beans;
 
-import com.vividsolutions.jts.geom.Coordinate;
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.Geometry;
 import org.geotools.swing.extended.util.GeometryUtility;
 import org.kabeja.dxf.DXFAttrib;
 import org.kabeja.dxf.DXFConstants;

@@ -41,12 +41,12 @@ import java.net.URL;
 import java.util.List;
 import java.util.logging.Level;
 import javax.imageio.ImageIO;
-import org.geotools.data.ows.SimpleHttpClient;
-import org.geotools.data.wms.WMS1_0_0;
-import org.geotools.data.wms.WMS1_1_0;
-import org.geotools.data.wms.WMS1_1_1;
-import org.geotools.data.wms.WMS1_3_0;
-import org.geotools.data.wms.response.GetMapResponse;
+import org.geotools.http.SimpleHttpClient;
+import org.geotools.ows.wms.WMS1_0_0;
+import org.geotools.ows.wms.WMS1_1_0;
+import org.geotools.ows.wms.WMS1_1_1;
+import org.geotools.ows.wms.WMS1_3_0;
+import org.geotools.ows.wms.response.GetMapResponse;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.map.DirectLayer;
 import org.geotools.map.MapContent;
@@ -69,7 +69,7 @@ public class WmsLiteLayer extends DirectLayer {
 
     private ReferencedEnvelope lastUsedBounds = null;
     private BufferedImage image;
-    private org.geotools.data.wms.request.GetMapRequest getMapRequest;
+    private org.geotools.ows.wms.request.GetMapRequest getMapRequest;
     //private Integer srid;
     private String wmsServerUrl = "";
     private String format = "image/png";

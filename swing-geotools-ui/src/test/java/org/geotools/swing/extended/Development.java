@@ -31,9 +31,9 @@
  */
 package org.geotools.swing.extended;
 
-import com.vividsolutions.jts.geom.Geometry;
-import com.vividsolutions.jts.io.WKTReader;
-import org.geotools.data.wms.request.GetMapRequest;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.io.WKTReader;
+import org.geotools.ows.wms.request.GetMapRequest;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
@@ -43,12 +43,12 @@ import java.net.URL;
 import java.util.ArrayList;
 import javax.imageio.ImageIO;
 import javax.swing.JDialog;
-import org.geotools.data.ows.HTTPResponse;
-import org.geotools.data.ows.SimpleHttpClient;
-import org.geotools.data.wms.WMS1_1_0;
-import org.geotools.data.wms.response.GetMapResponse;
-import org.geotools.geometry.DirectPosition2D;
-import org.geotools.geometry.Envelope2D;
+import org.geotools.http.HTTPResponse;
+import org.geotools.http.SimpleHttpClient;
+import org.geotools.ows.wms.WMS1_1_0;
+import org.geotools.ows.wms.response.GetMapResponse;
+import org.geotools.geometry.Position2D;
+import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.map.extended.layer.*;
 import org.geotools.map.extended.layer.ExtendedWmsLiteLayer;
@@ -150,8 +150,7 @@ public class Development {
                 new URL("http://localhost:8080/geoserver/nz_orthophoto/wms"));
         getMapRequest.addLayer("nz_orthophoto:nz_full_photo", "");
         getMapRequest.setBBox(
-                new Envelope2D(new DirectPosition2D(east, south),
-                new DirectPosition2D(west, north)));
+                new ReferencedEnvelope(west, east, south, north, null));
         getMapRequest.setDimensions(200, 300);
         getMapRequest.setFormat("image/jpeg");
         getMapRequest.setSRS("EPSG:2193");

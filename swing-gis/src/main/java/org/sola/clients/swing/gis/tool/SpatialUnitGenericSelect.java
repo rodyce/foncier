@@ -33,9 +33,9 @@
  */
 package org.sola.clients.swing.gis.tool;
 
-import com.vividsolutions.jts.geom.Envelope;
+import org.locationtech.jts.geom.Envelope;
 import java.util.List;
-import org.geotools.geometry.Envelope2D;
+import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.geometry.jts.JTS;
 import org.geotools.swing.extended.util.GeometryUtility;
 import org.geotools.swing.tool.extended.ExtendedDrawRectangle;
@@ -97,7 +97,7 @@ public abstract class SpatialUnitGenericSelect extends ExtendedDrawRectangle {
      * @param env The rectangle to filter
      */
     @Override
-    protected final void onRectangleFinished(Envelope2D env) {
+    protected final void onRectangleFinished(ReferencedEnvelope env) {
         byte[] filteringGeometry = GeometryUtility.getWkbFromGeometry(
                 JTS.toGeometry(new Envelope(env.getMinX(), env.getMaxX(), env.getMinY(), env.getMaxY())));
         this.changeTargetLayer(getSelectedSpatialBeans(filteringGeometry));

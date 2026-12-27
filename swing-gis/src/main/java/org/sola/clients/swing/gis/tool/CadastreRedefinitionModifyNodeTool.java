@@ -29,8 +29,8 @@ package org.sola.clients.swing.gis.tool;
 
 import java.util.List;
 import org.geotools.feature.CollectionEvent;
-import org.geotools.geometry.Envelope2D;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.geometry.jts.ReferencedEnvelope;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.beans.converters.TypeConverters;
 import org.sola.clients.swing.gis.beans.CadastreObjectNodeBean;
 import org.sola.clients.swing.gis.data.PojoDataAccess;
@@ -79,7 +79,7 @@ public class CadastreRedefinitionModifyNodeTool extends CadastreRedefinitionAbst
      * @param env 
      */
     @Override
-    protected void onRectangleFinished(Envelope2D env) {
+    protected void onRectangleFinished(ReferencedEnvelope env) {
 
         boolean nodeIsNewFromServer = false;
         SimpleFeature nodeFeature = this.getFirstNodeFeature(env);
@@ -106,7 +106,7 @@ public class CadastreRedefinitionModifyNodeTool extends CadastreRedefinitionAbst
      * @return The node bean if found otherwise null
      */
     @Override
-    protected CadastreObjectNodeBean getNodeFromServer(Envelope2D env) {
+    protected CadastreObjectNodeBean getNodeFromServer(ReferencedEnvelope env) {
         CadastreObjectNodeTO nodeTO =
                 this.dataAccess.getCadastreService().getCadastreObjectNode(
                 env.getMinX(), env.getMinY(), env.getMaxX(), env.getMaxY(),

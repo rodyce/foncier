@@ -31,7 +31,7 @@
  */
 package org.sola.clients.swing.gis.layer;
 
-import org.geotools.data.simple.SimpleFeatureSource;
+import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.feature.SchemaException;
 import org.geotools.swing.extended.exception.InitializeLayerException;
 import org.sola.clients.swing.gis.data.PojoDataAccess;

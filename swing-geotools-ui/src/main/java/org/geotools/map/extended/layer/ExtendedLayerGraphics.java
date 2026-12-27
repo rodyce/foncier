@@ -31,28 +31,27 @@
  */
 package org.geotools.map.extended.layer;
 
-import com.vividsolutions.jts.geom.Geometry;
-import com.vividsolutions.jts.geom.GeometryFactory;
-import com.vividsolutions.jts.io.ParseException;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.io.ParseException;
 import org.geotools.data.collection.CollectionFeatureSource;
-import org.geotools.data.simple.SimpleFeatureSource;
+import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.feature.SchemaException;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.geometry.jts.JTSFactoryFinder;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.data.collection.extended.GraphicsFeatureCollection;
 import org.geotools.data.simple.SimpleFeatureIterator;
 import org.geotools.feature.CollectionEvent;
 import org.geotools.geometry.jts.JTS;
-import org.geotools.graph.util.geom.GeometryUtil;
 import org.geotools.swing.extended.exception.GeometryTransformException;
 import org.geotools.swing.extended.exception.InitializeLayerException;
 import org.geotools.swing.extended.util.CRSUtility;
 import org.geotools.swing.extended.util.GeometryUtility;
 import org.geotools.swing.extended.util.Messaging;
-import org.opengis.geometry.MismatchedDimensionException;
-import org.opengis.referencing.operation.MathTransform;
-import org.opengis.referencing.operation.TransformException;
+import org.geotools.api.geometry.MismatchedDimensionException;
+import org.geotools.api.referencing.operation.MathTransform;
+import org.geotools.api.referencing.operation.TransformException;
 
 /**
  * This is a map layer that is used to visualize in the map control features
@@ -123,7 +122,7 @@ public class ExtendedLayerGraphics extends ExtendedFeatureLayer {
      * @return The added feature.
      */
     public SimpleFeature addFeature(String fid,
-            com.vividsolutions.jts.geom.Geometry geom,
+            org.locationtech.jts.geom.Geometry geom,
             java.util.HashMap<String, Object> fieldsWithValues,
             boolean refreshMap) {
         if (geom.getSRID() == 0 ){
@@ -152,7 +151,7 @@ public class ExtendedLayerGraphics extends ExtendedFeatureLayer {
             byte[] geomAsBytes,
             java.util.HashMap<String, Object> fieldsWithValues,
             boolean refreshMap) throws ParseException {
-        com.vividsolutions.jts.geom.Geometry geom = GeometryUtility.getGeometryFromWkb(geomAsBytes);
+        org.locationtech.jts.geom.Geometry geom = GeometryUtility.getGeometryFromWkb(geomAsBytes);
         return this.addFeature(fid, geom, fieldsWithValues, refreshMap);
     }
 

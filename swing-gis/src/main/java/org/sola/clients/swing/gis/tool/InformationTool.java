@@ -31,10 +31,10 @@
  */
 package org.sola.clients.swing.gis.tool;
 
-import com.vividsolutions.jts.geom.Envelope;
+import org.locationtech.jts.geom.Envelope;
 import java.util.ArrayList;
 import java.util.List;
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.geometry.jts.JTS;
 import org.geotools.map.extended.layer.ExtendedLayer;
 import org.geotools.swing.event.MapMouseEvent;
@@ -85,7 +85,7 @@ public class InformationTool extends ExtendedTool {
      */
     @Override
     public void onMouseClicked(MapMouseEvent ev) {
-        DirectPosition2D pos = ev.getWorldPos();
+        Position2D pos = ev.getWorldPos();
         double envelopeWidth =
                 this.getMapControl().getPixelResolution() * this.pixelTolerance / 2;
         Envelope env = new Envelope(

@@ -39,7 +39,7 @@ import org.geotools.feature.FeatureCollection;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.swing.extended.exception.InitializeLayerException;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.swing.gis.beans.CadastreObjectBean;
 import org.sola.clients.swing.gis.beans.CadastreObjectTargetListBean;
 import org.sola.clients.swing.gis.beans.CadastreObjectTargetRedefinitionBean;

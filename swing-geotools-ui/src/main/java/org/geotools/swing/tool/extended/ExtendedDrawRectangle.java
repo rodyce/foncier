@@ -32,8 +32,8 @@
 package org.geotools.swing.tool.extended;
 
 import java.awt.geom.Point2D;
-import org.geotools.geometry.DirectPosition2D;
-import org.geotools.geometry.Envelope2D;
+import org.geotools.geometry.Position2D;
+import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.swing.event.MapMouseEvent;
 
 /**
@@ -42,7 +42,7 @@ import org.geotools.swing.event.MapMouseEvent;
  * @author Elton Manoku
  */
 public abstract class ExtendedDrawRectangle extends ExtendedTool{
-    private Point2D startDragPos = new DirectPosition2D();
+    private Point2D startDragPos = new Position2D();
     private boolean dragged = false;
     
         
@@ -75,7 +75,7 @@ public abstract class ExtendedDrawRectangle extends ExtendedTool{
     public void onMouseReleased(MapMouseEvent ev) {
         if (dragged && !ev.getPoint().equals(startDragPos)) {
             dragged = false;
-            Envelope2D env = new Envelope2D();
+            ReferencedEnvelope env = new ReferencedEnvelope();
             env.setFrameFromDiagonal(startDragPos, ev.getWorldPos());
             this.onRectangleFinished(env);
         }
@@ -88,7 +88,7 @@ public abstract class ExtendedDrawRectangle extends ExtendedTool{
      * 
      * @param env The envelope drawn
      */
-    protected void onRectangleFinished(Envelope2D env){
+    protected void onRectangleFinished(ReferencedEnvelope env){
         
     }
     

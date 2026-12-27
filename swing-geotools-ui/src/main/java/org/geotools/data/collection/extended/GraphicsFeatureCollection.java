@@ -35,7 +35,7 @@ import org.geotools.feature.CollectionListener;
 import org.geotools.feature.SchemaException;
 import org.geotools.feature.simple.SimpleFeatureBuilder;
 import org.geotools.geometry.jts.Geometries;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.swing.extended.util.Messaging;
 
 /**
@@ -51,6 +51,9 @@ public class GraphicsFeatureCollection extends ListFeatureCollection {
 
     private SimpleFeatureBuilder builder;
     private static final String FIELD_NAME_GEOMETRY = "geom";
+    /** Feature collections no longer keep listeners themselves since GeoTools 9. */
+    private final java.util.List<CollectionListener> listeners =
+            new java.util.concurrent.CopyOnWriteArrayList<CollectionListener>();
 
     /**
      * Use this constructor for use in 
@@ -86,7 +89,7 @@ public class GraphicsFeatureCollection extends ListFeatureCollection {
      * @param fieldsWithValues A hashmap with Field, Value pairs
      */
     public SimpleFeature addFeature(String fid,
-            com.vividsolutions.jts.geom.Geometry geom,
+            org.locationtech.jts.geom.Geometry geom,
             java.util.HashMap<String, Object> fieldsWithValues){
         geom.normalize();
         this.builder.set(FIELD_NAME_GEOMETRY, geom);
@@ -163,10 +166,18 @@ public class GraphicsFeatureCollection extends ListFeatureCollection {
                 break;
             }
         }
-         this.close(iterator);
+         iterator.close();
         return feature;
     }
     
+    public void addListener(CollectionListener listener) {
+        this.listeners.add(listener);
+    }
+
+    public void removeListener(CollectionListener listener) {
+        this.listeners.remove(listener);
+    }
+
     /**
      * It notifies the listeners attached to the collection for events associated with a feature.
      * @param feature

@@ -29,12 +29,12 @@
  */
 package org.sola.clients.swing.gis.tool;
 
-import com.vividsolutions.jts.geom.Geometry;
-import org.geotools.geometry.DirectPosition2D;
+import org.locationtech.jts.geom.Geometry;
+import org.geotools.geometry.Position2D;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.swing.event.MapMouseEvent;
 import org.geotools.swing.extended.util.Messaging;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.swing.gis.beans.CadastreObjectBean;
 import org.sola.clients.swing.gis.data.PojoDataAccess;
 import org.sola.clients.swing.gis.layer.CadastreChangeNewCadastreObjectLayer;
@@ -117,7 +117,7 @@ public class CadastreChangeNewCadastreObjectTool
      * @return
      */
     @Override
-    protected SimpleFeature treatChangeVertex(DirectPosition2D mousePositionInMap) {
+    protected SimpleFeature treatChangeVertex(Position2D mousePositionInMap) {
         return null;
     }
 

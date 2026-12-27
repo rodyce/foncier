@@ -27,10 +27,10 @@
  */
 package org.sola.clients.swing.gis.tool;
 
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.swing.extended.Map;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.swing.gis.beans.SurveyPointBean;
 import org.sola.clients.swing.gis.layer.CadastreChangeNewSurveyPointLayer;
 import org.sola.common.messaging.GisMessage;
@@ -73,7 +73,7 @@ public class CadastreChangeNodeTool extends CadastreChangeEditAbstractTool {
      * @return 
      */
     @Override
-    protected SimpleFeature treatChangeVertex(DirectPosition2D mousePositionInMap) {
+    protected SimpleFeature treatChangeVertex(Position2D mousePositionInMap) {
         SimpleFeature featureChanged = super.treatChangeVertex(mousePositionInMap);
         if (featureChanged != null) {
             SurveyPointBean bean = getLayer().getBean(featureChanged);

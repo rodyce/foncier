@@ -31,7 +31,7 @@
  */
 package org.sola.clients.swing.gis.beans;
 
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Geometry;
 import java.util.UUID;
 import org.geotools.swing.extended.util.GeometryUtility;
 

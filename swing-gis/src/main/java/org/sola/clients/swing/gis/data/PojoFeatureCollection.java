@@ -28,7 +28,7 @@
 package org.sola.clients.swing.gis.data;
 
 import org.geotools.data.collection.ListFeatureCollection;
-import org.opengis.feature.simple.SimpleFeatureType;
+import org.geotools.api.feature.simple.SimpleFeatureType;
 
 /**
  * It is a ListFeatureCollection that is used for all features used to be drawn in the 

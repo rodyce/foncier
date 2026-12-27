@@ -31,11 +31,11 @@
  */
 package org.sola.clients.swing.gis.layer;
 
-import com.vividsolutions.jts.io.ParseException;
+import org.locationtech.jts.io.ParseException;
 import java.util.List;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.swing.extended.exception.InitializeLayerException;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.swing.gis.beans.CadastreObjectTargetBean;
 import org.sola.clients.swing.gis.beans.CadastreObjectTargetListBean;
 import org.sola.clients.swing.gis.beans.SpatialBean;

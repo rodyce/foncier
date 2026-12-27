@@ -31,19 +31,19 @@
  */
 package org.geotools.swing.tool.extended;
 
-import com.vividsolutions.jts.geom.Coordinate;
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.Geometry;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.awt.geom.Point2D;
 import org.geotools.feature.extended.VertexInformation;
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.map.extended.layer.ExtendedLayerEditor;
 import org.geotools.swing.event.MapMouseEvent;
 import org.geotools.swing.extended.Map;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 
 /**
  *
@@ -65,7 +65,7 @@ public abstract class ExtendedEditGeometryTool extends ExtendedDrawToolWithSnapp
     private String sldResource = null;
     private String extraFieldsFormat = null;
     private TOOL_STATUS toolStatus = TOOL_STATUS.Searching;
-    private com.vividsolutions.jts.geom.Point mousePointerPoint = null;
+    private org.locationtech.jts.geom.Point mousePointerPoint = null;
     private VertexInformation foundedVertex = null;
     private double snapVertexDistanceInMeters = 5;
     private int snapVertexDistanceInPixels = 5;
@@ -165,7 +165,7 @@ public abstract class ExtendedEditGeometryTool extends ExtendedDrawToolWithSnapp
         super.onMouseMoved(e);
         if (this.toolStatus == TOOL_STATUS.ChangeVertix
                 && this.foundedVertex != null) {
-            DirectPosition2D pos = e.getMapPosition();
+            Position2D pos = e.getWorldPos();
             Graphics2D g2D = this.getGraphicsToDrawSnappedVertex();
             if (this.mousePointerPoint != null) {
                 this.drawSnappedVertex(g2D, this.mousePointerPoint.getCoordinate());
@@ -216,7 +216,7 @@ public abstract class ExtendedEditGeometryTool extends ExtendedDrawToolWithSnapp
      * 
      * @param mousePositionInMap 
      */
-    protected SimpleFeature treatChangeVertex(DirectPosition2D mousePositionInMap){
+    protected SimpleFeature treatChangeVertex(Position2D mousePositionInMap){
         return this.layer.changeVertex(this.foundedVertex, mousePositionInMap);        
     }
     
@@ -319,7 +319,7 @@ public abstract class ExtendedEditGeometryTool extends ExtendedDrawToolWithSnapp
      */
     private void mouseMovedWhileSearching(MapMouseEvent e) {
         VertexInformation vertexFound = this.layer.getFirstVertexWithinDistance(
-                e.getMapPosition(), this.snapVertexDistanceInMeters);
+                e.getWorldPos(), this.snapVertexDistanceInMeters);
         if (vertexFound == null) {
             if (this.foundedVertex != null) {
                 Graphics2D g2D = this.getGraphicsToDrawSnappedVertex();

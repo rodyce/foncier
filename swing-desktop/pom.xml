@@ -25,6 +25,10 @@
             <comments>A business-friendly OSS license</comments>        
         </license>    
     </licenses>
+    <properties>
+        <!-- Desktop only: GeoTools needs Java 17; the server modules stay at 8 -->
+        <maven.compiler.release>17</maven.compiler.release>
+    </properties>
     <dependencies>
         <dependency>
             <groupId>junit</groupId>

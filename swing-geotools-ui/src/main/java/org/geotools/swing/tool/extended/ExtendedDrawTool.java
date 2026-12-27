@@ -31,18 +31,18 @@
  */
 package org.geotools.swing.tool.extended;
 
-import com.vividsolutions.jts.geom.Coordinate;
-import com.vividsolutions.jts.geom.CoordinateList;
-import com.vividsolutions.jts.geom.Geometry;
-import com.vividsolutions.jts.geom.GeometryFactory;
-import com.vividsolutions.jts.geom.LinearRing;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.CoordinateList;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.LinearRing;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Line2D;
 import java.util.ArrayList;
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.geometry.jts.JTSFactoryFinder;
 import org.geotools.swing.event.MapMouseEvent;
@@ -190,8 +190,8 @@ public abstract class ExtendedDrawTool extends ExtendedTool {
      * @param ev
      * @return 
      */
-    protected DirectPosition2D getOnClickPoint(MapMouseEvent ev){
-        return ev.getMapPosition();
+    protected Position2D getOnClickPoint(MapMouseEvent ev){
+        return ev.getWorldPos();
     }
     
     /**
@@ -201,11 +201,11 @@ public abstract class ExtendedDrawTool extends ExtendedTool {
      */
     protected void onSingleClick(MapMouseEvent ev) {
         
-        DirectPosition2D pos = this.getOnClickPoint(ev);
+        Position2D pos = this.getOnClickPoint(ev);
         Point2D newPos = this.getMapControl().getPointInScreen(pos);
         
         if (this.getGeometryType() == Geometries.POINT) {
-            com.vividsolutions.jts.geom.Point newGeometry =
+            org.locationtech.jts.geom.Point newGeometry =
                     this.geometryFactory.createPoint(new Coordinate(pos.getX(), pos.getY()));
             this.finalizeGeometry(newGeometry);
         } else {

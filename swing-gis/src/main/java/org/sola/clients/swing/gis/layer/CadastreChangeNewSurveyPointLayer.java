@@ -31,18 +31,18 @@
  */
 package org.sola.clients.swing.gis.layer;
 
-import com.vividsolutions.jts.geom.Coordinate;
-import com.vividsolutions.jts.geom.Geometry;
-import com.vividsolutions.jts.geom.Point;
-import com.vividsolutions.jts.io.ParseException;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.Point;
+import org.locationtech.jts.io.ParseException;
 import java.util.HashMap;
 import java.util.List;
 import org.geotools.feature.extended.VertexInformation;
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.swing.extended.Map;
 import org.geotools.swing.extended.exception.InitializeLayerException;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.swing.gis.Messaging;
 import org.sola.clients.swing.gis.beans.SpatialBean;
 import org.sola.clients.swing.gis.beans.SurveyPointBean;
@@ -185,7 +185,7 @@ public final class CadastreChangeNewSurveyPointLayer extends AbstractSpatialObje
      */
     @Override
     public SimpleFeature changeVertex(
-            VertexInformation vertexInformation, DirectPosition2D newPosition) {
+            VertexInformation vertexInformation, Position2D newPosition) {
         for (VertexInformation vertexCOInformation : this.newCadastreObjectLayer.getVertexList()) {
             if (vertexInformation.getVertex().distance(vertexCOInformation.getVertex()) <= 0.01) {
                 if (this.newCadastreObjectLayer.changeVertex(

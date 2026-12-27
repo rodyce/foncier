@@ -33,10 +33,10 @@
 package org.geotools.swing.extended.tool;
 
 import org.geotools.swing.tool.extended.*;
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Geometry;
 import java.util.HashMap;
 import org.geotools.geometry.jts.Geometries;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.swing.extended.Map;
 
 /**

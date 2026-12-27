@@ -31,16 +31,16 @@
  */
 package org.sola.clients.swing.gis.tool;
 
-import com.vividsolutions.jts.geom.*;
+import org.locationtech.jts.geom.*;
 import java.util.ArrayList;
 import java.util.List;
-import org.geotools.geometry.Envelope2D;
+import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.map.extended.layer.ExtendedLayerGraphics;
 import org.geotools.swing.extended.util.GeometryUtility;
 import org.geotools.swing.extended.util.Messaging;
 import org.geotools.swing.tool.extended.ExtendedDrawRectangle;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.swing.gis.layer.CadastreBoundaryPointLayer;
 import org.sola.clients.swing.gis.layer.TargetBoundaryLayer;
 import org.sola.common.messaging.GisMessage;
@@ -120,7 +120,7 @@ public class CadastreBoundarySelectTool extends ExtendedDrawRectangle {
      * @param env The rectangle to filter the boundary node
      */
     @Override
-    protected void onRectangleFinished(Envelope2D env) {
+    protected void onRectangleFinished(ReferencedEnvelope env) {
         if (this.isFirstStep()) {
             //Select starting point
             this.step1(env);
@@ -153,7 +153,7 @@ public class CadastreBoundarySelectTool extends ExtendedDrawRectangle {
      * @param env
      * @return 
      */
-    protected final SimpleFeature getFirstPointFeature(Envelope2D env) {
+    protected final SimpleFeature getFirstPointFeature(ReferencedEnvelope env) {
         return this.targetNodeLayer.getFirstFeatureInRange(new ReferencedEnvelope(env));
     }
 
@@ -165,7 +165,7 @@ public class CadastreBoundarySelectTool extends ExtendedDrawRectangle {
      * 
      * @param env 
      */
-    protected void step1(Envelope2D env) {
+    protected void step1(ReferencedEnvelope env) {
         this.clearSelection();
         SimpleFeature pointFeature = this.getFirstPointFeature(env);
         if (pointFeature != null) {
@@ -188,7 +188,7 @@ public class CadastreBoundarySelectTool extends ExtendedDrawRectangle {
      * @param env
      * @return 
      */
-    protected boolean step2(Envelope2D env) {
+    protected boolean step2(ReferencedEnvelope env) {
         SimpleFeature pointFeature = this.getFirstPointFeature(env);
         if (pointFeature == null) {
             return false;
@@ -285,7 +285,7 @@ public class CadastreBoundarySelectTool extends ExtendedDrawRectangle {
         int startPosition = coordList.indexOf(startCoordinate);
         int pointPosition = startPosition;
         CoordinateList boundaryCoordList = new CoordinateList();
-        boundaryCoordList.add(startCoordinate.clone());
+        boundaryCoordList.add(startCoordinate.copy());
         boolean endPointFound = false;
         while (!endPointFound) {
             if (clockwise) {
@@ -302,7 +302,7 @@ public class CadastreBoundarySelectTool extends ExtendedDrawRectangle {
                 }
 
             }
-            boundaryCoordList.add(coordList.getCoordinate(pointPosition).clone());
+            boundaryCoordList.add(coordList.getCoordinate(pointPosition).copy());
             endPointFound = coordList.getCoordinate(pointPosition).equals2D(endCoordinate);
         }
         if (!endPointFound) {

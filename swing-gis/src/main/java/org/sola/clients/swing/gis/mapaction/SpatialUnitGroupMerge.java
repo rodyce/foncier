@@ -31,7 +31,7 @@
  */
 package org.sola.clients.swing.gis.mapaction;
 
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Geometry;
 import org.geotools.swing.mapaction.extended.ExtendedAction;
 import org.sola.clients.swing.gis.Messaging;
 import org.sola.clients.swing.gis.beans.SpatialUnitBean;

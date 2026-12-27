@@ -31,7 +31,7 @@
  */
 package org.geotools.swing.extended;
 
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Geometry;
 import java.awt.Color;
 import java.awt.event.MouseWheelEvent;
 import java.awt.geom.Point2D;
@@ -40,14 +40,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.swing.*;
-import org.geotools.data.simple.SimpleFeatureSource;
+import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.map.Layer;
 import org.geotools.map.MapContent;
-import org.geotools.map.event.MapBoundsEvent;
-import org.geotools.map.event.MapLayerEvent;
-import org.geotools.map.event.MapLayerListEvent;
+import org.geotools.map.MapBoundsEvent;
+import org.geotools.map.MapLayerEvent;
+import org.geotools.map.MapLayerListEvent;
 import org.geotools.map.extended.layer.*;
 import org.geotools.renderer.lite.RendererUtilities;
 import org.geotools.swing.JMapPane;
@@ -64,9 +64,9 @@ import org.geotools.swing.extended.util.Messaging;
 import org.geotools.swing.mapaction.extended.ExtendedAction;
 import org.geotools.swing.tool.CursorTool;
 import org.geotools.swing.tool.extended.ExtendedTool;
-import org.opengis.referencing.FactoryException;
-import org.opengis.referencing.crs.CoordinateReferenceSystem;
-import org.opengis.referencing.operation.TransformException;
+import org.geotools.api.referencing.FactoryException;
+import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
+import org.geotools.api.referencing.operation.TransformException;
 
 /**
  * This is an extension of the swing control {

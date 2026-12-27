@@ -27,8 +27,8 @@
  */
 package org.geotools.map.extended.layer;
 
-import com.vividsolutions.jts.geom.Coordinate;
-import com.vividsolutions.jts.geom.Point;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.Point;
 import java.io.File;
 import java.io.IOException;
 import org.geotools.geometry.jts.Geometries;
