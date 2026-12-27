@@ -6,6 +6,26 @@ FAO. It brings the SOLA repositories together in one Maven multi-module
 repository. See [docs/directory-layout.md](docs/directory-layout.md) for the
 layout.
 
+Contents:
+[Quick start](#quick-start) ·
+[Building from scratch](#building-from-scratch) ·
+[Running the server](#running-the-server) ·
+[Running the clients](#running-the-clients) ·
+[Troubleshooting](#troubleshooting)
+
+## Quick start
+
+With [the prerequisites](#1-prerequisites) installed, from the repository root:
+
+```sh
+./dev-shell.sh mvn clean package -DskipTests -P Runnable   # build
+docker compose up -d --build                               # database and server
+./run-client.sh desktop                                    # sign in: test / test
+```
+
+On Windows use `.\dev-shell.ps1` (with `'-DskipTests'` quoted) and `.\run-client.ps1`.
+The server needs a few minutes on its first start.
+
 ## Building from scratch
 
 ### 1. Prerequisites
@@ -15,10 +35,11 @@ layout.
 | **JDK 8** | Required. The build uses `tools.jar` and the endorsed-API mechanism, both removed in later JDKs. The build stops with a message on any other version. |
 | **Maven 3** | Tested with Maven 3.10.2 |
 | **Git** | To clone the repository |
-| **Internet access** | For dependencies, and for timestamping when the Web Start JARs are signed |
+| **Internet access** | For dependencies and container images |
+| **Docker with Compose v2** | To run the server; not needed to build. About 4 GB of free disk |
+| **OpenWebStart** | Only to launch the clients [through Web Start](#option-b-openwebstart) |
 
-No database or application server is needed to compile and package. To run the
-system you also need Docker.
+No database or application server is needed to compile and package.
 
 Install JDK 8 and Maven:
 
@@ -117,15 +138,20 @@ mvn clean package -DskipTests
 
 In PowerShell, quote arguments that start with `-D`, as in `'-DskipTests'`.
 
-The first build downloads all dependencies and takes a while. Most of the time is
-usually spent in `desktop-web-start`, which signs every client JAR and requests a
-timestamp for each one.
+The first build downloads all dependencies and takes a while. Add `-P Runnable`
+if you want to [run the clients](#running-the-clients): it puts each client's
+libraries in `target/lib/`.
 
-To skip that module while developing:
+The `desktop-web-start` module signs every client JAR. On the first build it
+creates a self-signed development certificate in
+`desktop-web-start/dev-keystore.jks` (not tracked by Git). To skip the module
+while developing:
 
 ```sh
 mvn clean package -DskipTests -pl '!:sola-desktop-web-start'
 ```
+
+The server setup needs its WAR, so build it at least once.
 
 Use `mvn clean install -DskipTests` if you want the artifacts in `~/.m2`, for
 example to build a single module on its own.
@@ -146,18 +172,7 @@ mvn clean package -DskipTests -pl :sola-desktop -am
 | `desktop-web-start/target/sola-desktop-web-start.war` | Java Web Start distribution of the clients |
 | `swing-desktop/target/`, `swing-admin/target/`, `swing-bulk-operations/target/` | Client JARs |
 
-### 6. Runnable desktop clients
-
-The `Runnable` profile copies each client's dependencies to `target/lib/` and sets
-the JAR's classpath:
-
-```sh
-mvn clean package -DskipTests -P Runnable
-```
-
-The clients need a running server: see [docs/running.md](docs/running.md).
-
-### 7. Tests
+### 6. Tests
 
 ```sh
 mvn test -Dmaven.test.failure.ignore=true -pl '!:sola-desktop-web-start'
@@ -183,22 +198,214 @@ Some tests write files under `~/sola`. Code under test reports some errors in
 Swing dialogs, so a test can open a window and still pass. To suppress windows,
 add `-DargLine=-Djava.awt.headless=true`.
 
-## Running the system
+## Running the server
+
+| Part | Where it runs | Built from |
+|---|---|---|
+| Database (PostgreSQL 11, PostGIS) | `database` container | `database/` |
+| Application server (Payara 5, JDK 8) | `server` container | `services-ear/`, `desktop-web-start/` |
+| Registry Desktop, Admin, Bulk Operations | your machine | `swing-desktop/`, `swing-admin/`, `swing-bulk-operations/` |
+
+**This is a development setup.** The database has no password, the server uses
+development keystores and default passwords, and the ports are open to this
+machine only. Do not use it in production.
+
+The server uses the public image `mcdowella/sola-registry-server`, which
+provides Payara already configured with the database connection and security
+realms. It is a third-party image and is not built from this repository.
+
+[Build](#building-from-scratch) first, then:
 
 ```sh
-mvn clean package -DskipTests -P Runnable        # with JDK 8, step 2 above
-docker compose up -d --build                     # database and application server
-java -jar swing-desktop/target/sola-desktop.jar  # sign in: test / test
+docker compose up -d --build
+docker compose logs -f
 ```
 
-See [docs/running.md](docs/running.md) for the other clients, ports,
-troubleshooting and what this setup does not cover.
+The first start loads the database and test data, which takes from a minute to
+many minutes depending on the disk. The server then starts and deploys the
+applications. It is ready when this returns `200`:
+
+```sh
+curl -s -o /dev/null -w '%{http_code}\n' \
+  'http://localhost:8080/sola/webservices/search-service?wsdl'
+```
+
+The load script ends with `1 SQL error(s)`: `database.sql` also runs a query for
+PostgreSQL 9.1 and older, which fails on newer versions. That is expected.
+
+| URL | What |
+|---|---|
+| http://localhost:8080/sola/ | Web Start page |
+| http://localhost:8080/sola/webservices/ | Web services |
+| https://localhost:4848 | Payara administration console |
+
+### Other ports
+
+If something else uses port 8080, 8181 or 4848 (bash or zsh):
+
+```sh
+FONCIER_HTTP_PORT=18080 FONCIER_HTTPS_PORT=18181 FONCIER_ADMIN_PORT=14848 \
+  docker compose up -d
+```
+
+In PowerShell, set `$env:FONCIER_HTTP_PORT` and the others first. Then give the
+clients the new address, as shown below.
+
+### Day-to-day commands
+
+```sh
+docker compose ps                     # state
+docker compose logs -f server         # server log
+docker compose stop                   # stop, keep the data
+docker compose down -v                # remove containers AND the database
+```
+
+After rebuilding, make the server deploy the new files:
+
+```sh
+docker compose up -d --force-recreate server
+```
+
+The database is loaded only when its volume is empty. After changing scripts in
+`database/`, run `docker compose down -v`, then `docker compose up -d --build`.
+This deletes all data in it.
+
+## Running the clients
+
+Start the server first. Sign in with user `test`, password `test` (from the test
+data). The clients keep settings, logs and a document cache in `~/sola`. The
+**Orthophoto** map layer expects a GeoServer, which is not part of this setup.
+
+| | Option A: desktop only | Option B: OpenWebStart |
+|---|---|---|
+| Needs | A build of this repository and JDK 8 | OpenWebStart and the server's address |
+| Downloads from the server | Nothing but data | The application itself |
+| Applications | Desktop, Admin, Bulk Operations | Desktop, Admin |
+
+### Option A: desktop only
+
+Build with `-P Runnable`, then:
+
+```sh
+./run-client.sh desktop        # or: admin, bulk
+```
+
+```powershell
+.\run-client.ps1 desktop       # or: admin, bulk
+```
+
+For a server elsewhere or on another port, add its address:
+
+```sh
+./run-client.sh desktop http://localhost:18080
+```
+
+The script selects JDK 8 through `dev-shell` and tells the client where the web
+services are. To copy a client to a machine without this repository, take its
+JAR together with the `lib/` directory next to it, and start it with
+`java -jar` on Java 8. It then connects to `localhost:8080`.
+
+### Option B: OpenWebStart
+
+[OpenWebStart](https://openwebstart.com/download/) replaces Java Web Start,
+which newer Java versions no longer include.
+
+#### Install OpenWebStart
+
+These steps were written for version 1.14.1.
+
+- **Debian or Ubuntu:** download the `.deb` from the download page, then
+
+  ```sh
+  sudo apt install ./OpenWebStart_linux_1_14_1.deb
+  ```
+
+- **Arch or CachyOS:** there is no official package. The community AUR package
+  `openwebstart-bin` repackages it; review its `PKGBUILD` before installing.
+
+  ```sh
+  paru -S openwebstart-bin     # or: yay -S openwebstart-bin
+  ```
+
+- **Windows:** download and run the `.exe` installer.
+- **macOS:** download the `.dmg` for your processor (Apple Silicon or Intel),
+  open it and run the installer.
+
+No separate Java is needed: OpenWebStart downloads a matching Java 8 (Eclipse
+Temurin) on first launch.
+
+Only the Debian package has been tested with this project. The AUR, Windows and
+macOS routes have not.
+
+#### Launch
+
+Open the launch file's address with `javaws`:
+
+```sh
+javaws http://localhost:8080/sola/webstart/sola-desktop.jnlp
+javaws http://localhost:8080/sola/webstart/sola-admin.jnlp
+```
+
+The Debian package installs it as `/opt/OpenWebStart/javaws` and links it into
+the `PATH`. Or download the `.jnlp` file in a browser (the links are on
+http://localhost:8080/sola/, which offers the `-test` variants on localhost) and
+open it with OpenWebStart. The launch file takes the service addresses from the
+address it was downloaded from, so other ports need no extra settings.
+
+On the first launch:
+
+1. It downloads Java 8 and the application, which takes a few minutes.
+2. It warns that the signature cannot be verified, because the certificate is
+   self-signed. Check that the publisher is **Foncier development**, tick
+   **Always trust content from this publisher** and choose **Run**. Without the
+   tick you may be asked twice.
+3. It offers to create shortcuts.
+4. The login window appears.
+
+To clear downloaded applications, for example after rebuilding:
+
+```sh
+javaws -Xclearcache
+```
+
+`itw-settings`, installed with OpenWebStart, manages the Java versions, the
+cache and trusted certificates.
+
+#### Using your own certificate
+
+For anything beyond development, sign with a certificate from a certificate
+authority and keep it out of Git:
+
+```sh
+mvn clean package -DskipTests \
+  -Dwebstart.codesigning.keystore=/path/to/keystore.jks \
+  -Dwebstart.codesigning.alias=your-alias \
+  -Dwebstart.codesigning.storepass=... -Dwebstart.codesigning.keypass=...
+```
+
+The development certificate is valid for three years. Delete
+`desktop-web-start/dev-keystore.jks` to create a new one.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| Build fails: `error in opening zip file` | A broken download in `~/.m2`, see [step 3](#3-check-your-maven-settings) |
+| `bind source path does not exist` | Build the project first |
+| `port is already allocated` | See [Other ports](#other-ports) |
+| Server restarts again and again, log shows `waiting ... for database:5432` | The database container is not running: `docker compose ps -a` |
+| `SEVERE` lines about certificates in the server log | Expired certificates in the image's trust store; the services still work |
+| `run-client: not built` | Build with `-P Runnable` |
+| Web Start shows an old version | `javaws -Xclearcache` |
+| Web Start: `404` for `xbean.jar` in the log | Harmless; nothing lists or needs that file |
+
+The web-based admin application (`/sola/admin`) is not among these projects.
 
 ## Security notes
 
-The repository contains the development keystores and passwords inherited from
-SOLA (`desktop-web-start/sola.jks`, and the `*.jks` files used by the web
-services). Replace them before any production use.
+The repository contains the development keystores and passwords that the web
+services inherited from SOLA (the `*.jks` files). Replace them before any
+production use.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 # FONCIER development stack: database and application server.
 # Build the project first (mvn clean package), then: docker compose up -d --build
-# See docs/running.md. Development use only.
+# See README.md. Development use only.
 name: foncier
 
 services:
