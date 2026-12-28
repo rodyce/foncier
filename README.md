@@ -15,8 +15,8 @@ Contents:
 [Running the clients](#running-the-clients) ·
 [Troubleshooting](#troubleshooting)
 
-> **This branch runs on Java 21 and Payara 7.** For the last Java 8 and Payara 5
-> state use the `release/1503a-java8` branch.
+> **Runs on Java 21, Payara 7 and PostgreSQL 17.** The last Java 8, Payara 5 and
+> PostgreSQL 11 state is on the `release/1503a-java8` branch.
 
 ## Quick start
 
