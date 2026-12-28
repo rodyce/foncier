@@ -31,9 +31,9 @@ package org.sola.services.ejb.administrative.businesslogic;
 
 import java.io.Serializable;
 import java.util.*;
-import javax.annotation.security.RolesAllowed;
-import javax.ejb.EJB;
-import javax.ejb.Stateless;
+import jakarta.annotation.security.RolesAllowed;
+import jakarta.ejb.EJB;
+import jakarta.ejb.Stateless;
 import org.sola.common.RolesConstants;
 import org.sola.services.common.EntityAction;
 import org.sola.services.common.LocalInfo;

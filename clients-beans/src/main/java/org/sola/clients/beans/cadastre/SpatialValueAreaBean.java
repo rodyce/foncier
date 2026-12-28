@@ -28,7 +28,7 @@
 package org.sola.clients.beans.cadastre;
 
 import java.math.BigDecimal;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import org.sola.clients.beans.AbstractIdBean;
 import org.sola.clients.beans.validation.Localized;
 import org.sola.common.messaging.ClientMessage;

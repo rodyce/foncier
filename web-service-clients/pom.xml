@@ -41,9 +41,15 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-activation</artifactId>
+            <version>2.0.3</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
             <groupId>org.glassfish.metro</groupId>
             <artifactId>webservices-rt</artifactId>
-            <version>2.3</version>
+            <version>${metro.version}</version>
         </dependency>
         <dependency>
             <groupId>org.sola.common</groupId>
@@ -76,8 +82,38 @@
                     <exclude>**/*.xml</exclude>
                 </excludes>
             </resource>
+            <resource>
+                <!-- The server certificate, created by generate-keys -->
+                <directory>${maven.multiModuleProjectDirectory}/keys/client</directory>
+                <targetPath>META-INF</targetPath>
+                <includes>
+                    <include>cacerts.jks</include>
+                </includes>
+            </resource>
         </resources>
-        <plugins>   
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>require-keys</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireFilesExist>
+                                    <files>
+                                        <file>${maven.multiModuleProjectDirectory}/keys/client/cacerts.jks</file>
+                                    </files>
+                                    <message>Run ./generate-keys.sh (or .\generate-keys.ps1) first.</message>
+                                </requireFilesExist>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>   
             <plugin>
                 <!--
                 Imports the WSDL created during the build of the Boundary Web Services project and
@@ -87,7 +123,7 @@
                 section below. -->
                 <groupId>com.sun.xml.ws</groupId>
                 <artifactId>jaxws-maven-plugin</artifactId>
-                <version>2.3.5</version>
+                <version>4.0.5</version>
                 <configuration>   
                     <wsdlDirectory>${basedir}/../web-services/target/wsdl</wsdlDirectory>
                     <sourceDestDir>${project.build.directory}/generated-sources/jaxws-wsimport</sourceDestDir>
@@ -234,47 +270,6 @@
                 </executions>
             </plugin>
             <!-- Don't forget to use endorsed with JAX-WS 2.2 on Java 6 !! -->
-            <plugin>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <source>1.6</source>
-                    <target>1.6</target>
-                    <compilerArguments>
-                        <endorseddirs>${project.build.directory}/endorsed</endorseddirs>
-                    </compilerArguments>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <version>2.3</version>
-                <executions>
-                    <execution>
-                        <phase>validate</phase>
-                        <goals>
-                            <goal>copy</goal>
-                        </goals>
-                        <configuration>
-                            <outputDirectory>${project.build.directory}/endorsed</outputDirectory>
-                            <silent>true</silent>
-                            <artifactItems>
-                                <artifactItem>
-                                    <groupId>javax.xml.bind</groupId>
-                                    <artifactId>jaxb-api</artifactId>
-                                    <version>2.2.4</version>
-                                    <type>jar</type>
-                                </artifactItem>
-                                <artifactItem>
-                                    <groupId>javax.xml.ws</groupId>
-                                    <artifactId>jaxws-api</artifactId>
-                                    <version>2.2.8</version>
-                                    <type>jar</type>
-                                </artifactItem>
-                            </artifactItems>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
             <!-- PLEASE LEAVE... 
             The jaxws-maven-plugin configuration below is recongized by Netbeans and will
             cause the project to display the Web Service References folder. This section 

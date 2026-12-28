@@ -33,8 +33,8 @@ package org.geotools.swing.control.extended;
 
 import org.geotools.referencing.NamedIdentifier;
 import org.geotools.swing.extended.util.CRSUtility;
-import org.opengis.referencing.ReferenceIdentifier;
-import org.opengis.referencing.crs.CoordinateReferenceSystem;
+import org.geotools.api.referencing.ReferenceIdentifier;
+import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
 
 /**
  *

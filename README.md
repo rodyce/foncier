@@ -9,9 +9,14 @@ layout.
 Contents:
 [Quick start](#quick-start) ·
 [Building from scratch](#building-from-scratch) ·
+[Keys and certificates](#keys-and-certificates) ·
 [Running the server](#running-the-server) ·
+[Database](#database) ·
 [Running the clients](#running-the-clients) ·
 [Troubleshooting](#troubleshooting)
+
+> **Runs on Java 21, Payara 7 and PostgreSQL 17.** The last Java 8, Payara 5 and
+> PostgreSQL 11 state is on the `release/1503a-java8` branch.
 
 ## Quick start
 
@@ -24,6 +29,7 @@ docker compose up -d --build                               # database and server
 ```
 
 On Windows use `.\dev-shell.ps1` (with `'-DskipTests'` quoted) and `.\run-client.ps1`.
+The first command also creates the [development keys](#keys-and-certificates).
 The server needs a few minutes on its first start.
 
 ## Building from scratch
@@ -32,7 +38,7 @@ The server needs a few minutes on its first start.
 
 | Requirement | Notes |
 |---|---|
-| **JDK 8** | Required. The build uses `tools.jar` and the endorsed-API mechanism, both removed in later JDKs. The build stops with a message on any other version. |
+| **JDK 21 or later** | Tested with 21, which the server also runs. Everything is compiled for Java 21. |
 | **Maven 3** | Tested with Maven 3.10.2 |
 | **Git** | To clone the repository |
 | **Internet access** | For dependencies and container images |
@@ -41,71 +47,34 @@ The server needs a few minutes on its first start.
 
 No database or application server is needed to compile and package.
 
-Install JDK 8 and Maven:
+Install a JDK and Maven:
 
 ```sh
 # Arch / CachyOS
-sudo pacman -S jdk8-openjdk maven git
-# Debian / Ubuntu (if your release still packages JDK 8)
-sudo apt install openjdk-8-jdk maven git
+sudo pacman -S jdk21-openjdk maven git
+# Debian / Ubuntu
+sudo apt install openjdk-21-jdk maven git
 ```
 
-On other systems, use a JDK 8 build such as Eclipse Temurin.
+On other systems, use a JDK 21 build such as Eclipse Temurin.
 
-### 2. Select JDK 8 (before building)
+### 2. Select the JDK (before building)
 
-**`JAVA_HOME` must point to JDK 8 before you run any Maven command** in the steps
-below. Use either the project shell or set it yourself.
-
-#### Option A: the project shell (recommended)
-
-It finds a JDK 8, sets `JAVA_HOME` and `PATH`, and opens a new shell in the
-repository root with a `(foncier)` prompt. Your own settings are not changed;
-type `exit` to leave.
+**`JAVA_HOME` must point to JDK 21 or later before you run any Maven command.**
+The project shell does this for you:
 
 ```sh
-./dev-shell.sh                  # bash or zsh (Linux, macOS)
+./dev-shell.sh                  # bash or zsh; or: ./dev-shell.sh mvn ...
 ```
 
 ```powershell
-.\dev-shell.ps1                 # PowerShell (Windows)
+.\dev-shell.ps1                 # PowerShell
 ```
 
-If PowerShell refuses to run the script, use
-`powershell -ExecutionPolicy Bypass -File .\dev-shell.ps1`.
-
-To run a single command without opening a shell:
-
-```sh
-./dev-shell.sh mvn clean package -DskipTests
-```
-
-```powershell
-.\dev-shell.ps1 mvn clean package '-DskipTests'
-```
-
-If no JDK 8 is found, or you want a particular one, set `FONCIER_JDK8` to its
-directory. `FONCIER_SHELL=bash` or `zsh` overrides your default shell.
-
-#### Option B: set `JAVA_HOME` yourself
-
-```sh
-# bash or zsh; adjust the path to your installation
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk
-export PATH="$JAVA_HOME/bin:$PATH"
-```
-
-```powershell
-# PowerShell; adjust the path to your installation
-$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-8.0.442.6-hotspot'
-$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
-```
-
-#### Check
-
-```sh
-mvn -version                    # must report "Java version: 1.8"
-```
+It prefers JDK 21, sets `JAVA_HOME` and `PATH`, creates the
+[development keys](#keys-and-certificates) if they are missing, and opens a
+shell with a `(foncier)` prompt. Set `FONCIER_JDK` to choose a particular installation, or
+set `JAVA_HOME` yourself.
 
 ### 3. Check your Maven settings
 
@@ -128,9 +97,10 @@ entries:
 
 ### 4. Build
 
-With JDK 8 selected (step 2), from the repository root:
+With the JDK selected (step 2), from the repository root:
 
 ```sh
+./generate-keys.sh      # Windows: .\generate-keys.ps1. The project shell does this.
 git clone <repository-url> FONCIER   # or use your existing copy
 cd FONCIER
 mvn clean package -DskipTests
@@ -142,10 +112,8 @@ The first build downloads all dependencies and takes a while. Add `-P Runnable`
 if you want to [run the clients](#running-the-clients): it puts each client's
 libraries in `target/lib/`.
 
-The `desktop-web-start` module signs every client JAR. On the first build it
-creates a self-signed development certificate in
-`desktop-web-start/dev-keystore.jks` (not tracked by Git). To skip the module
-while developing:
+The `desktop-web-start` module signs every client JAR, with a self-signed
+certificate created on the first build. To skip the module while developing:
 
 ```sh
 mvn clean package -DskipTests -pl '!:sola-desktop-web-start'
@@ -175,24 +143,17 @@ mvn clean package -DskipTests -pl :sola-desktop -am
 ### 6. Tests
 
 ```sh
-mvn test -Dmaven.test.failure.ignore=true -pl '!:sola-desktop-web-start'
+SOLA_OPTS=SkipIntTests mvn test -pl '!:sola-desktop-web-start'
 ```
 
-Without `-Dmaven.test.failure.ignore=true` the build stops at the failure in
-`messaging` and skips the modules that depend on it.
+`SOLA_OPTS=SkipIntTests` switches off a map test that needs a server on
+`localhost:8080` (the smoke test covers the same call). Last run: 42 tests, no
+failures, 7 ignored in the source.
 
-Last run (December 2026, no database or application server running): 59 tests,
-1 failure, 3 errors, 10 skipped.
-
-| Test | Result |
-|---|---|
-| `messaging`: `MessageUtilityTest.checkServiceMessagesExist` | Fails: the list of missing messages is not empty |
-| `unit-tests`: `SourceEJBTest.testAddNew`, `testGetSourceById` | EJB access and transaction errors; these need a database |
-| `swing-gis`: `AppTest.testGetMapDefinition` | Web service client error; needs a running server |
-
-The causes given for the last two rows are inferred from the errors, not
-confirmed by running the tests against a server. Integration tests (classes named
-`*IT`, run by `mvn verify`) have not been tried.
+The server-side EJB tests are **not compiled or run**. They need the embedded
+EJB container, which Jakarta EE 10 removed, and a database. Their sources are
+still in `ejb-*/src/test`, `unit-tests/` and `test-common/`, waiting to be
+ported.
 
 Some tests write files under `~/sola`. Code under test reports some errors in
 Swing dialogs, so a test can open a window and still pass. To suppress windows,
@@ -201,27 +162,76 @@ add `-DargLine=-Djava.awt.headless=true`.
 ### 7. Smoke test
 
 With the [server running](#running-the-server), this checks login, reference
-data, the map definition, business rule validation and the admin services:
+data, the map definition and map queries, business rule validation and the admin
+services:
 
 ```sh
 ./smoke-test.sh                          # or: ./smoke-test.sh http://localhost:18080
 ```
 
+## Keys and certificates
+
+No keys are stored in the repository. They are created locally under `keys/`,
+which Git ignores.
+
+| File | What | Created by | Used by |
+|---|---|---|---|
+| `keys/server/keystore.jks` | Server's private key, RSA 3072, alias `xws-security-server` | `generate-keys` | the server container, mounted at run time |
+| `keys/client/cacerts.jks` | The matching certificate (no private key) | `generate-keys` | built into the client JARs |
+| `keys/webstart.jks` | Code-signing key for Web Start | the first build | `desktop-web-start` |
+
+```sh
+./generate-keys.sh            # create what is missing (Windows: .\generate-keys.ps1)
+./generate-keys.sh --force    # replace the server key and client trust store
+```
+
+The project shell (`dev-shell`), and therefore `smoke-test.sh` and
+`run-client`, run this automatically. A plain `mvn` build stops with a message
+if the trust store is missing.
+
+**Clients and server must be built from the same pair.** A client only accepts
+the server whose certificate was built into it. So:
+
+- after `--force`, or after deleting `keys/`, rebuild and run
+  `docker compose up -d --force-recreate server`;
+- to build clients on another machine for an existing server, copy
+  `keys/client/cacerts.jks` there before building. Never copy the private key to
+  a client machine.
+
+The key store password is `changeit`: these are development keys, valid for 825
+days, and the file permissions protect them, not the password. For production,
+use keys from your own certificate authority and keep them in a secret store.
+
+### Keeping secrets out of Git
+
+`generate-keys` turns on the hooks in `.githooks` (or run
+`git config core.hooksPath .githooks`). Before each commit, the hook refuses key
+stores and key files, then scans the staged changes with
+[gitleaks](https://github.com/gitleaks/gitleaks): an installed `gitleaks`, or
+else its Docker image. A commit fails if neither is available.
+
+The hook only runs on your machine. Also turn on GitHub's own check, which
+rejects a push containing a recognised secret: in the repository on GitHub,
+**Settings → Advanced Security → Secret Protection → Push protection**.
+
+Keys that SOLA kept in the repository are still in the Git history (they were
+also public in SOLA-FAO). Do not use them for anything.
+
 ## Running the server
 
 | Part | Where it runs | Built from |
 |---|---|---|
-| Database (PostgreSQL 11, PostGIS) | `database` container | `database/` |
-| Application server (Payara 5, JDK 8) | `server` container | `services-ear/`, `desktop-web-start/` |
+| Database (PostgreSQL 17, PostGIS 3.5) | `database` container | `database/` |
+| Application server (Payara 7, JDK 21) | `server` container | `services-ear/`, `desktop-web-start/` |
 | Registry Desktop, Admin, Bulk Operations | your machine | `swing-desktop/`, `swing-admin/`, `swing-bulk-operations/` |
 
-**This is a development setup.** The database has no password, the server uses
-development keystores and default passwords, and the ports are open to this
-machine only. Do not use it in production.
+**This is a development setup.** The database and server use default passwords
+and development keystores, and the ports are open to this machine only. Do not
+use it in production.
 
-The server uses the public image `mcdowella/sola-registry-server`, which
-provides Payara already configured with the database connection and security
-realms. It is a third-party image and is not built from this repository.
+The server image is built from `docker/server/` on the official
+`payara/server-full` image. It adds the PostgreSQL JDBC driver, and creates the
+database pool `jdbc/sola` and the login realm `SolaRealm` when it starts.
 
 [Build](#building-from-scratch) first, then:
 
@@ -239,8 +249,10 @@ curl -s -o /dev/null -w '%{http_code}\n' \
   'http://localhost:8080/sola/webservices/search-service?wsdl'
 ```
 
-The load script ends with `1 SQL error(s)`: `database.sql` also runs a query for
-PostgreSQL 9.1 and older, which fails on newer versions. That is expected.
+When the server container is restarted, its log reports that the pool, resource
+and realm already exist. That is expected.
+
+The load script should end with `0 SQL error(s)`.
 
 | URL | What |
 |---|---|
@@ -275,9 +287,127 @@ After rebuilding, make the server deploy the new files:
 docker compose up -d --force-recreate server
 ```
 
-The database is loaded only when its volume is empty. After changing scripts in
+The database is loaded only when its volume (`db17-data`) is empty. After changing scripts in
 `database/`, run `docker compose down -v`, then `docker compose up -d --build`.
 This deletes all data in it.
+
+## Database
+
+PostgreSQL 17 or newer with PostGIS 3. Nothing but the first, administrative
+step needs more than an ordinary role:
+
+| Step | Who | What |
+|---|---|---|
+| `database/database.sql` | Administrator | Creates the role `sola`, the database owned by it, and the `postgis` and `uuid-ossp` extensions. **Drops an existing database of that name.** |
+| `database/schema`, `config`, test data | `sola` (not a superuser) | Creates and fills everything else |
+| The running server | `sola` | Connects with its password (SCRAM) |
+
+### Passwords
+
+The defaults are for development. Set these before the first start, in the shell
+or in a `.env` file next to `docker-compose.yml` (do not commit it):
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `FONCIER_DB_PASSWORD` | `foncier-dev` | Password of the role `sola`, used by the server |
+| `FONCIER_DB_ADMIN_PASSWORD` | `foncier-dev-admin` | Password of the `postgres` superuser in the `database` container |
+| `FONCIER_DB_HOST`, `FONCIER_DB_PORT` | `database`, `5432` | Where the server finds the database |
+| `FONCIER_DB_SSLMODE` | `prefer` | TLS mode of the server's connections |
+| `FONCIER_DB_SSLROOTCERT` | empty | CA certificate file, inside the `server` container |
+
+The database name and role name are `sola`. Changing a password later does not
+change it in an existing volume; use `ALTER ROLE`.
+
+### Upgrading from the PostgreSQL 11 setup
+
+PostgreSQL 17 cannot open a PostgreSQL 11 data directory, so the Compose volume
+is now `db17-data` and is loaded afresh with the test data. The old volume
+(`foncier_db-data`) is left as it is and its contents are **not** migrated.
+Remove it with `docker volume rm foncier_db-data` when you no longer need it.
+
+### Creating the database outside Docker
+
+With `psql` 17 and 7-Zip installed:
+
+```sh
+cd database
+./create_database.sh        # Windows: create_database.bat
+```
+
+Loading the test data takes many minutes, more over a slow network. The script
+asks for the server, the `sola` role and its password, and, when creating the
+database, the administrator. Answer `n` to "Create or replace the database?" if
+the administrator has already done that step.
+
+### Managed PostgreSQL services
+
+The load was tested with a role that is not a superuser, against PostgreSQL in
+a container. **It has not been tried on AWS RDS, Azure or Google Cloud.** The
+notes below come from their documentation.
+
+1. Create a PostgreSQL 17 instance that accepts connections from your machine
+   and from the application server.
+2. Allow the extensions:
+   - **Azure Database for PostgreSQL (flexible server):** add `POSTGIS` and
+     `UUID-OSSP` to the server parameter
+     [`azure.extensions`](https://learn.microsoft.com/azure/postgresql/extensions/how-to-allow-extensions)
+     first.
+   - **AWS RDS** and **Google Cloud SQL:** nothing to do; create the database as
+     the master user (RDS) or `postgres` (Cloud SQL), which may
+     [create extensions](https://docs.cloud.google.com/sql/docs/postgres/extensions).
+3. Run `create_database.sh` with that administrator, requiring TLS:
+
+   ```sh
+   cd database
+   PGSSLMODE=require ./create_database.sh
+   ```
+
+4. Start only the server, pointed at the instance. The certificate authority
+   file is the provider's; it is needed for `verify-full`, which also checks
+   that you reach the right host.
+
+   ```sh
+   FONCIER_DB_HOST=your-instance.example.com FONCIER_DB_PASSWORD=... \
+   FONCIER_DB_SSLMODE=require docker compose up -d --no-deps server
+   ```
+
+The script loads the test data, including the user `test`/`test`. For real use,
+load the schema and configuration without it (`create_database.bat` can skip it)
+and replace the users.
+
+### TLS
+
+The server image can use TLS. Its PostgreSQL JDBC driver (42.7.15) takes the
+usual modes through `FONCIER_DB_SSLMODE`:
+
+- `prefer` (default): TLS if the database offers it. The local `database`
+  container does not.
+- `require`: always TLS, without checking the certificate.
+- `verify-ca` or `verify-full`: also check the certificate against
+  `FONCIER_DB_SSLROOTCERT`. Mount the file into the `server` service, for
+  example in a `docker-compose.override.yml`:
+
+  ```yaml
+  services:
+    server:
+      volumes:
+        - ./db-ca.pem:/opt/foncier/db-ca.pem:ro
+      environment:
+        FONCIER_DB_SSLMODE: verify-full
+        FONCIER_DB_SSLROOTCERT: /opt/foncier/db-ca.pem
+  ```
+
+RDS for PostgreSQL 15 and later
+[rejects connections without TLS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html)
+by default.
+
+### Loading data as `sola`
+
+Only a superuser can disable foreign key triggers. `SELECT fn_triggerall(false)`
+therefore drops the foreign keys of the tables `sola` owns and disables their
+triggers, and `SELECT fn_triggerall(true)` restores both, checking every row.
+The load scripts and the consolidation functions use it. Run a data script that
+contains `DISABLE TRIGGER ALL` between those two calls.
 
 ## Running the clients
 
@@ -287,7 +417,7 @@ data). The clients keep settings, logs and a document cache in `~/sola`. The
 
 | | Option A: desktop only | Option B: OpenWebStart |
 |---|---|---|
-| Needs | A build of this repository and JDK 8 | OpenWebStart and the server's address |
+| Needs | A build of this repository and JDK 21 or later | OpenWebStart and the server's address |
 | Downloads from the server | Nothing but data | The application itself |
 | Applications | Desktop, Admin, Bulk Operations | Desktop, Admin |
 
@@ -309,10 +439,10 @@ For a server elsewhere or on another port, add its address:
 ./run-client.sh desktop http://localhost:18080
 ```
 
-The script selects JDK 8 through `dev-shell` and tells the client where the web
+The script selects the JDK through `dev-shell` and tells the client where the web
 services are. To copy a client to a machine without this repository, take its
 JAR together with the `lib/` directory next to it, and start it with
-`java -jar` on Java 8. It then connects to `localhost:8080`.
+`java -jar` on Java 17 or later. It then connects to `localhost:8080`.
 
 ### Option B: OpenWebStart
 
@@ -340,7 +470,7 @@ These steps were written for version 1.14.1.
 - **macOS:** download the `.dmg` for your processor (Apple Silicon or Intel),
   open it and run the installer.
 
-No separate Java is needed: OpenWebStart downloads a matching Java 8 (Eclipse
+No separate Java is needed: OpenWebStart downloads a matching Java 21 (Eclipse
 Temurin) on first launch.
 
 Only the Debian package has been tested with this project. The AUR, Windows and
@@ -363,7 +493,7 @@ address it was downloaded from, so other ports need no extra settings.
 
 On the first launch:
 
-1. It downloads Java 8 and the application, which takes a few minutes.
+1. It downloads Java 21 and the application, which takes a few minutes.
 2. It warns that the signature cannot be verified, because the certificate is
    self-signed. Check that the publisher is **Foncier development**, tick
    **Always trust content from this publisher** and choose **Run**. Without the
@@ -392,18 +522,20 @@ mvn clean package -DskipTests \
   -Dwebstart.codesigning.storepass=... -Dwebstart.codesigning.keypass=...
 ```
 
-The development certificate is valid for three years. Delete
-`desktop-web-start/dev-keystore.jks` to create a new one.
+The development certificate is valid for three years. Delete `keys/webstart.jks`
+to create a new one.
 
 ## Troubleshooting
 
 | Symptom | Cause and fix |
 |---|---|
 | Build fails: `error in opening zip file` | A broken download in `~/.m2`, see [step 3](#3-check-your-maven-settings) |
-| `bind source path does not exist` | Build the project first |
+| `bind source path does not exist` | Run `./generate-keys.sh`, then build the project |
+| Client: `WSS1927` or decryption errors in the server log | Client and server were built from different keys: rebuild both, see [Keys and certificates](#keys-and-certificates) |
+| `pre-commit: gitleaks is not available` | Install gitleaks or start Docker |
 | `port is already allocated` | See [Other ports](#other-ports) |
 | Server restarts again and again, log shows `waiting ... for database:5432` | The database container is not running: `docker compose ps -a` |
-| `SEVERE` lines about certificates in the server log | Expired certificates in the image's trust store; the services still work |
+| `Failed to retrieve mail session` in the server log | E-mail notifications need a `mail/sola` session, which is not configured |
 | `run-client: not built` | Build with `-P Runnable` |
 | Web Start shows an old version | `javaws -Xclearcache` |
 | Web Start: `404` for `xbean.jar` in the log | Harmless; nothing lists or needs that file |
@@ -412,9 +544,9 @@ The web-based admin application (`/sola/admin`) is not among these projects.
 
 ## Security notes
 
-The repository contains the development keystores and passwords that the web
-services inherited from SOLA (the `*.jks` files). Replace them before any
-production use.
+This is a development setup: see [Keys and certificates](#keys-and-certificates).
+The default passwords in the server and database configuration must be changed
+before any real use.
 
 ## Licence
 

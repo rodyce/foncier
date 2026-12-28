@@ -31,7 +31,7 @@
  */
 package org.geotools.swing.tool.extended;
 
-import org.geotools.geometry.Envelope2D;
+import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.swing.extended.util.Messaging;
 
 /**
@@ -53,7 +53,7 @@ public class ExtendedZoominTool extends ExtendedDrawRectangle{
     }
 
     @Override
-    protected void onRectangleFinished(Envelope2D env) {
+    protected void onRectangleFinished(ReferencedEnvelope env) {
         getMapControl().setDisplayArea(env);
     }    
 }

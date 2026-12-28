@@ -33,9 +33,9 @@ package org.sola.services.unittests.application;
 
 import java.math.BigDecimal;
 import java.util.List;
-import javax.persistence.OptimisticLockException;
-import javax.transaction.Status;
-import javax.transaction.UserTransaction;
+import jakarta.persistence.OptimisticLockException;
+import jakarta.transaction.Status;
+import jakarta.transaction.UserTransaction;
 import org.sola.services.ejb.application.repository.entities.ApplicationProperty;
 import org.sola.services.common.LocalInfo;
 import org.sola.services.ejb.source.repository.entities.Source;

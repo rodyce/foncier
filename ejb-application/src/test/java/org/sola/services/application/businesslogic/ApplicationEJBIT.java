@@ -27,16 +27,16 @@
  */
 package org.sola.services.application.businesslogic;
 
-import com.vividsolutions.jts.geom.Geometry;
-import com.vividsolutions.jts.io.WKBReader;
-import com.vividsolutions.jts.io.WKBWriter;
-import com.vividsolutions.jts.io.WKTReader;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.io.WKBReader;
+import org.locationtech.jts.io.WKBWriter;
+import org.locationtech.jts.io.WKTReader;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
-import javax.persistence.OptimisticLockException;
-import javax.transaction.Status;
-import javax.transaction.UserTransaction;
+import jakarta.persistence.OptimisticLockException;
+import jakarta.transaction.Status;
+import jakarta.transaction.UserTransaction;
 import org.sola.services.ejb.source.repository.entities.Source;
 import static org.junit.Assert.*;
 import org.junit.After;

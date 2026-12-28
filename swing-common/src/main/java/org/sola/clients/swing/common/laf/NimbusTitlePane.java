@@ -29,6 +29,7 @@
  */
 package org.sola.clients.swing.common.laf;
 
+import java.util.Map;
 import java.awt.*;
 import java.awt.event.*;
 import java.beans.*;
@@ -38,7 +39,6 @@ import javax.swing.plaf.*;
 import java.util.Locale;
 import javax.accessibility.*;
 import org.sola.common.WindowUtility;
-import sun.swing.SwingUtilities2;
 
 
 /**
@@ -738,7 +738,8 @@ public class NimbusTitlePane extends JComponent {
 
         String theTitle = getTitle();
         if (theTitle != null) {
-            FontMetrics fm = SwingUtilities2.getFontMetrics(rootPane, g);
+            applyDesktopTextSettings(g);
+            FontMetrics fm = g.getFontMetrics();
 
             g.setColor(textForeground);
 
@@ -755,21 +756,37 @@ public class NimbusTitlePane extends JComponent {
                     rect.x = window.getWidth() - window.getInsets().right - 2;
                 }
                 titleW = rect.x - xOffset - 4;
-                theTitle = SwingUtilities2.clipStringIfNecessary(
-                        rootPane, fm, theTitle, titleW);
+                theTitle = clipTitle(fm, theTitle, titleW);
             } else {
                 titleW = xOffset - rect.x - rect.width - 4;
-                theTitle = SwingUtilities2.clipStringIfNecessary(
-                        rootPane, fm, theTitle, titleW);
-                xOffset -= SwingUtilities2.stringWidth(rootPane, fm,
-                        theTitle);
+                theTitle = clipTitle(fm, theTitle, titleW);
+                xOffset -= fm.stringWidth(theTitle);
             }
-            int titleLength = SwingUtilities2.stringWidth(rootPane, fm,
-                    theTitle);
-            SwingUtilities2.drawString(rootPane, g, theTitle, xOffset,
-                    yOffset);
+            int titleLength = fm.stringWidth(theTitle);
+            g.drawString(theTitle, xOffset, yOffset);
             xOffset += leftToRight ? titleLength + 5 : -5;
         }//</editor-fold>
+    }
+
+    /** Draws text with the anti-aliasing settings of the desktop. */
+    private static void applyDesktopTextSettings(Graphics g) {
+        Object hints = Toolkit.getDefaultToolkit().getDesktopProperty("awt.font.desktophints");
+        if (g instanceof Graphics2D && hints instanceof Map) {
+            ((Graphics2D) g).addRenderingHints((Map<?, ?>) hints);
+        }
+    }
+
+    /** Shortens a title with an ellipsis so that it fits the given width. */
+    private static String clipTitle(FontMetrics fm, String title, int width) {
+        if (fm.stringWidth(title) <= width) {
+            return title;
+        }
+        String ellipsis = "...";
+        int end = title.length();
+        while (end > 0 && fm.stringWidth(title.substring(0, end) + ellipsis) > width) {
+            end--;
+        }
+        return title.substring(0, end) + ellipsis;
     }
 
     /**

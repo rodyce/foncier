@@ -27,8 +27,8 @@
  */
 package org.sola.clients.beans.security;
 
-import javax.validation.constraints.Size;
-import org.hibernate.validator.constraints.NotEmpty;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.NotEmpty;
 import org.sola.clients.beans.AbstractBindingBean;
 import org.sola.clients.beans.security.validation.PasswordsCheck;
 import org.sola.clients.beans.validation.Localized;

@@ -31,16 +31,16 @@
  */
 package org.sola.clients.swing.gis.tool;
 
-import com.vividsolutions.jts.geom.*;
+import org.locationtech.jts.geom.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.geotools.feature.CollectionEvent;
-import org.geotools.geometry.Envelope2D;
+import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.swing.mapaction.extended.ExtendedAction;
 import org.geotools.swing.tool.extended.ExtendedDrawRectangle;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.swing.gis.beans.CadastreObjectNodeBean;
 import org.sola.clients.swing.gis.data.PojoDataAccess;
 import org.sola.clients.swing.gis.layer.CadastreRedefinitionNodeLayer;
@@ -108,7 +108,7 @@ public abstract class CadastreRedefinitionAbstractNodeTool
      * @param env
      * @return
      */
-    protected abstract CadastreObjectNodeBean getNodeFromServer(Envelope2D env);
+    protected abstract CadastreObjectNodeBean getNodeFromServer(ReferencedEnvelope env);
 
     /**
      * If a node is found in the server, it adds it to the node layer and also adds the related
@@ -117,7 +117,7 @@ public abstract class CadastreRedefinitionAbstractNodeTool
      * @param env
      * @return
      */
-    protected final CadastreObjectNodeBean addNodeFromServer(Envelope2D env) {
+    protected final CadastreObjectNodeBean addNodeFromServer(ReferencedEnvelope env) {
         CadastreObjectNodeBean nodeBean = this.getNodeFromServer(env);
         if (nodeBean != null) {
             this.cadastreObjectNodeModifiedLayer.addNodeTarget(nodeBean);
@@ -163,7 +163,7 @@ public abstract class CadastreRedefinitionAbstractNodeTool
      * @param env
      * @return
      */
-    protected final SimpleFeature getFirstNodeFeature(Envelope2D env) {
+    protected final SimpleFeature getFirstNodeFeature(ReferencedEnvelope env) {
         return this.cadastreObjectNodeModifiedLayer.getFirstFeatureInRange(
                 new ReferencedEnvelope(env));
     }
@@ -236,7 +236,7 @@ public abstract class CadastreRedefinitionAbstractNodeTool
      */
     private LinearRing removeCoordinateFromRing(
             LineString target, Coordinate coordinate) {
-        com.vividsolutions.jts.geom.CoordinateList coordinates =
+        org.locationtech.jts.geom.CoordinateList coordinates =
                 new CoordinateList(target.getCoordinates(), false);
 
         while (coordinates.contains(coordinate)) {

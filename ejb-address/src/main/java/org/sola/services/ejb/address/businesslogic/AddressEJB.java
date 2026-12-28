@@ -28,8 +28,8 @@
 package org.sola.services.ejb.address.businesslogic;
 
 import java.util.List;
-import javax.ejb.EJB;
-import javax.ejb.Stateless;
+import jakarta.ejb.EJB;
+import jakarta.ejb.Stateless;
 import org.sola.services.common.ejbs.AbstractEJB;
 import org.sola.services.ejb.address.repository.entities.Address;
 

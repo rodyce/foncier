@@ -1,4 +1,5 @@
-# Only the database image is built from this repository
+# Only what the images need
 **
 !database
 !docker/db
+!docker/server

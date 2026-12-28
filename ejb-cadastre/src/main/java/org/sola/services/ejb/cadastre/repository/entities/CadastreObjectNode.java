@@ -28,7 +28,7 @@
 package org.sola.services.ejb.cadastre.repository.entities;
 
 import java.util.List;
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 import org.sola.services.common.repository.AccessFunctions;
 import org.sola.services.common.repository.entities.AbstractReadOnlyEntity;
 
@@ -60,7 +60,7 @@ public class CadastreObjectNode extends AbstractReadOnlyEntity {
      * Not sure!
      */
     public final static String QUERY_GET_BY_RECTANGLE_POTENTIAL_FROM_PART =
-            "(select distinct ST_Line_Interpolate_Point(st_intersection("
+            "(select distinct ST_LineInterpolatePoint(st_intersection("
             + "st_boundary(st_transform(geom_polygon, #{srid}))," + EXTENT_DEFINITION
             + "), 0.5) as geom from cadastre.cadastre_object co "
             + "where type_code= #{cadastre_object_type} "

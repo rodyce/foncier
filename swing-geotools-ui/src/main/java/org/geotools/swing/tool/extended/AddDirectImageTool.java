@@ -35,7 +35,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileNameExtensionFilter;
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.map.extended.layer.ExtendedImageLayer;
 import org.geotools.swing.event.MapMouseEvent;
 import org.geotools.swing.extended.exception.DirectImageNotValidFileException;
@@ -58,8 +58,8 @@ public class AddDirectImageTool extends ExtendedTool {
             Messaging.Ids.ADD_DIRECT_IMAGE_TOOLTIP.toString());
     private ExtendedImageLayer imageLayer;
     private boolean firstPointMode = true;
-    private DirectPosition2D firstPoint = null;
-    private DirectPosition2D secondPoint = null;
+    private Position2D firstPoint = null;
+    private Position2D secondPoint = null;
     private JFileChooser fileChooser = new JFileChooser();
     private DirectImageForm imageForm = new DirectImageForm();
 
@@ -88,7 +88,7 @@ public class AddDirectImageTool extends ExtendedTool {
      */
     @Override
     public void onMouseClicked(MapMouseEvent ev) {
-        DirectPosition2D pos = ev.getWorldPos();
+        Position2D pos = ev.getWorldPos();
         if (this.firstPointMode) {
             this.reset();
             this.imageLayer.setFirstPoint(pos.getX(), pos.getY());

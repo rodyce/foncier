@@ -40,7 +40,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-import javax.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolation;
 import org.sola.clients.beans.controls.ExtendedList;
 import org.sola.clients.beans.validation.ValidatorFactory;
 import org.sola.common.mapping.MappingManager;

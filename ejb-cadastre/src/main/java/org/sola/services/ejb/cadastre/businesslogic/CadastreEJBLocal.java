@@ -28,7 +28,7 @@
 package org.sola.services.ejb.cadastre.businesslogic;
 
 import java.util.List;
-import javax.ejb.Local;
+import jakarta.ejb.Local;
 import org.sola.services.common.ejbs.AbstractEJBLocal;
 import org.sola.services.ejb.cadastre.repository.entities.*;
 

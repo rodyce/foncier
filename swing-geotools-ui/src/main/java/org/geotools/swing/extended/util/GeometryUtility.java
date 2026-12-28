@@ -27,12 +27,12 @@
  */
 package org.geotools.swing.extended.util;
 
-import com.vividsolutions.jts.geom.*;
-import com.vividsolutions.jts.io.ParseException;
-import com.vividsolutions.jts.io.WKBReader;
-import com.vividsolutions.jts.io.WKBWriter;
-import com.vividsolutions.jts.linearref.LinearLocation;
-import com.vividsolutions.jts.linearref.LocationIndexedLine;
+import org.locationtech.jts.geom.*;
+import org.locationtech.jts.io.ParseException;
+import org.locationtech.jts.io.WKBReader;
+import org.locationtech.jts.io.WKBWriter;
+import org.locationtech.jts.linearref.LinearLocation;
+import org.locationtech.jts.linearref.LocationIndexedLine;
 import java.util.ArrayList;
 import java.util.List;
 import org.geotools.geometry.jts.Geometries;
@@ -40,9 +40,9 @@ import org.geotools.geometry.jts.JTS;
 import org.geotools.geometry.jts.JTSFactoryFinder;
 import org.geotools.swing.extended.exception.GeometryTransformException;
 import org.geotools.swing.extended.exception.ReadGeometryException;
-import org.opengis.geometry.MismatchedDimensionException;
-import org.opengis.referencing.operation.MathTransform;
-import org.opengis.referencing.operation.TransformException;
+import org.geotools.api.geometry.MismatchedDimensionException;
+import org.geotools.api.referencing.operation.MathTransform;
+import org.geotools.api.referencing.operation.TransformException;
 
 /**
  * Provides geometry manipulation functions to support editing of spatial
@@ -74,7 +74,7 @@ public class GeometryUtility {
      * geometry. May also return null if the coordinate is removed and the
      * resulting geometry is no longer valid (e.g. Point with no coordinate or
      * LineString with only one coordinate).
-     * @see #removeCoordinates(com.vividsolutions.jts.geom.Geometry,
+     * @see #removeCoordinates(org.locationtech.jts.geom.Geometry,
      * java.util.List) removeCoordinates
      */
     public static Geometry removeCoordinate(Geometry geometry, Coordinate targetCoordinate) {
@@ -95,7 +95,7 @@ public class GeometryUtility {
      * geometry. May also return null if the coordinate is removed and the
      * resulting geometry is no longer valid (e.g. Point with no coordinate or
      * LineString with only one coordinate).
-     * @see #removeCoordinatesFromRing(com.vividsolutions.jts.geom.LineString,
+     * @see #removeCoordinatesFromRing(org.locationtech.jts.geom.LineString,
      * java.util.List) removeCoordinatesFromRing
      */
     public static Geometry removeCoordinates(Geometry geometry, List<Coordinate> targetCoordinates) {
@@ -205,11 +205,11 @@ public class GeometryUtility {
      * @return A LinearRing that can be used to rebuild the original polygon or
      * null if the ring becomes invalid after the list of coordinates are
      * removed.
-     * @see #removeCoordinates(com.vividsolutions.jts.geom.Geometry,
+     * @see #removeCoordinates(org.locationtech.jts.geom.Geometry,
      * java.util.List) removeCoordinates
-     * @see com.vividsolutions.jts.geom.Polygon#getExteriorRing()
+     * @see org.locationtech.jts.geom.Polygon#getExteriorRing()
      * Polygon.getExteriorRing
-     * @see com.vividsolutions.jts.geom.Polygon#getInteriorRingN(int)
+     * @see org.locationtech.jts.geom.Polygon#getInteriorRingN(int)
      * Polygon.getInteriorRingN
      */
     public static LinearRing removeCoordinatesFromRing(LineString ring, List<Coordinate> targetCoordinates) {

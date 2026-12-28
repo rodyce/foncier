@@ -32,6 +32,6 @@
 @XmlSchema(namespace=ServiceConstants.TRANSACTION_TO_NAMESPACE)
 package org.sola.services.boundary.transferobjects.transaction;
 
-import javax.xml.bind.annotation.XmlSchema;
+import jakarta.xml.bind.annotation.XmlSchema;
 import org.sola.services.common.ServiceConstants;
 

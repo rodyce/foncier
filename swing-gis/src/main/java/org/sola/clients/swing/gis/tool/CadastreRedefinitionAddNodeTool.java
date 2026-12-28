@@ -27,13 +27,13 @@
  */
 package org.sola.clients.swing.gis.tool;
 
-import com.vividsolutions.jts.geom.*;
-import com.vividsolutions.jts.linearref.LinearLocation;
-import com.vividsolutions.jts.linearref.LocationIndexedLine;
+import org.locationtech.jts.geom.*;
+import org.locationtech.jts.linearref.LinearLocation;
+import org.locationtech.jts.linearref.LocationIndexedLine;
 import java.util.ArrayList;
 import java.util.List;
-import org.geotools.geometry.Envelope2D;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.geometry.jts.ReferencedEnvelope;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.beans.converters.TypeConverters;
 import org.sola.clients.swing.gis.beans.CadastreObjectBean;
 import org.sola.clients.swing.gis.beans.CadastreObjectNodeBean;
@@ -84,7 +84,7 @@ public class CadastreRedefinitionAddNodeTool extends CadastreRedefinitionAbstrac
      * @param env
      */
     @Override
-    protected void onRectangleFinished(Envelope2D env) {
+    protected void onRectangleFinished(ReferencedEnvelope env) {
 
         CadastreObjectNodeBean nodeBean = this.addNodeFromServer(env);
         if (nodeBean == null) {
@@ -114,7 +114,7 @@ public class CadastreRedefinitionAddNodeTool extends CadastreRedefinitionAbstrac
      * @return The node bean if something is found, otherwise null.
      */
     @Override
-    protected CadastreObjectNodeBean getNodeFromServer(Envelope2D env) {
+    protected CadastreObjectNodeBean getNodeFromServer(ReferencedEnvelope env) {
         CadastreObjectNodeTO nodeTO =
                 this.dataAccess.getCadastreService().getCadastreObjectNodePotential(
                 env.getMinX(), env.getMinY(), env.getMaxX(), env.getMaxY(),
@@ -177,7 +177,7 @@ public class CadastreRedefinitionAddNodeTool extends CadastreRedefinitionAbstrac
 
         int newCoordIndex = linearLocation.getSegmentIndex() + 1;
 
-        com.vividsolutions.jts.geom.CoordinateList coordinates =
+        org.locationtech.jts.geom.CoordinateList coordinates =
                 new CoordinateList(target.getCoordinates(), false);
 
         coordinates.add(newCoordIndex,

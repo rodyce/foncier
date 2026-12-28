@@ -216,7 +216,7 @@ public abstract class AbstractReadOnlyEntity implements Serializable {
 
     /**
      * @return The list of fields on the entity marked with the JPA
-     * {@linkplain javax.persistence.Column} annotation.
+     * {@linkplain jakarta.persistence.Column} annotation.
      */
     public List<ColumnInfo> getColumns() {
         return RepositoryUtility.getColumns(this.getClass());
@@ -224,7 +224,7 @@ public abstract class AbstractReadOnlyEntity implements Serializable {
 
     /**
      * @return The list of fields on the entity marked with the JPA
-     * {@linkplain javax.persistence.Id} annotation.
+     * {@linkplain jakarta.persistence.Id} annotation.
      */
     public List<ColumnInfo> getIdColumns() {
         return RepositoryUtility.getIdColumns(this.getClass(), getColumns());
@@ -272,7 +272,7 @@ public abstract class AbstractReadOnlyEntity implements Serializable {
     /**
      * @return The name of the database table (prefixed with the schema if
      * specified) this entity represents. This information is obtained from the
-     * JPA {@linkplain javax.persistence.Table} annotation.
+     * JPA {@linkplain jakarta.persistence.Table} annotation.
      */
     public String getTableName() {
         return RepositoryUtility.getTableName(this.getClass());

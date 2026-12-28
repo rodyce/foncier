@@ -33,8 +33,8 @@ package org.sola.services.ejb.administrative.businesslogic;
 
 import java.util.ArrayList;
 import java.util.List;
-import javax.transaction.Status;
-import javax.transaction.UserTransaction;
+import jakarta.transaction.Status;
+import jakarta.transaction.UserTransaction;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;

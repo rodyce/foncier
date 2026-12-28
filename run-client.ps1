@@ -33,6 +33,6 @@ $options = foreach ($s in $services.GetEnumerator()) {
     "-Djnlp.SOLA_WS_$($s.Key)_URL=$base/$($s.Value)-service?wsdl"
 }
 
-# dev-shell.ps1 selects JDK 8
+# dev-shell.ps1 selects the JDK
 & (Join-Path $PSScriptRoot 'dev-shell.ps1') java @options -jar $jar.FullName
 exit $LASTEXITCODE

@@ -31,7 +31,7 @@
  */
 package org.sola.clients.swing.gis.ui.controlsbundle;
 
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Geometry;
 import java.util.List;
 import org.geotools.feature.SchemaException;
 import org.geotools.geometry.jts.JTS;

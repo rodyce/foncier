@@ -27,7 +27,7 @@
  */
 package org.sola.clients.swing.gis.tool;
 
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.swing.event.MapMouseEvent;
 import org.geotools.swing.tool.extended.ExtendedTool;
 import org.sola.clients.swing.gis.Messaging;
@@ -96,7 +96,7 @@ public class CadastreChangeSelectCadastreObjectTool
      */
     @Override
     public void onMouseClicked(MapMouseEvent ev) {
-        DirectPosition2D pos = ev.getWorldPos();
+        Position2D pos = ev.getWorldPos();
         CadastreObjectTO cadastreObject =
                 this.dataAccess.getCadastreService().getCadastreObjectByPoint(
                 pos.x, pos.y, this.getMapControl().getSrid(), this.cadastreObjectType);

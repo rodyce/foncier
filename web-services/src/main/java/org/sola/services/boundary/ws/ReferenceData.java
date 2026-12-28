@@ -30,13 +30,13 @@
 package org.sola.services.boundary.ws;
 
 import java.util.List;
-import javax.annotation.Resource;
-import javax.annotation.security.RolesAllowed;
-import javax.ejb.EJB;
-import javax.jws.WebService;
-import javax.jws.WebMethod;
-import javax.jws.WebParam;
-import javax.xml.ws.WebServiceContext;
+import jakarta.annotation.Resource;
+import jakarta.annotation.security.RolesAllowed;
+import jakarta.ejb.EJB;
+import jakarta.jws.WebService;
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebParam;
+import jakarta.xml.ws.WebServiceContext;
 import org.sola.common.RolesConstants;
 import org.sola.services.boundary.transferobjects.referencedata.*;
 import org.sola.services.common.faults.FaultUtility;

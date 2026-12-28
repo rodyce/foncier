@@ -29,7 +29,7 @@ package org.sola.clients.beans.administrative;
 
 import java.util.Date;
 import org.hibernate.validator.constraints.Length;
-import org.hibernate.validator.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import org.sola.clients.beans.AbstractTransactionedBean;
 import org.sola.clients.beans.referencedata.StatusConstants;
 import org.sola.clients.beans.validation.Localized;

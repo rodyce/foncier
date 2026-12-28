@@ -16,10 +16,9 @@
     <name>Clients Desktop Web Start</name>
 
     <properties>
-        <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <solaVersion>1503a</solaVersion>
-        <webstart.codesigning.keystore>${basedir}/dev-keystore.jks</webstart.codesigning.keystore>
+        <webstart.codesigning.keystore>${maven.multiModuleProjectDirectory}/keys/webstart.jks</webstart.codesigning.keystore>
         <webstart.codesigning.alias>foncier-dev</webstart.codesigning.alias>
         <webstart.codesigning.storepass>changeit</webstart.codesigning.storepass>
         <webstart.codesigning.keypass>changeit</webstart.codesigning.keypass>
@@ -27,17 +26,18 @@
 
     <dependencies>
         <dependency>
-            <groupId>javax</groupId>
-            <artifactId>javaee-web-api</artifactId>
-            <version>6.0</version>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>11.0.0</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>webstart-jnlp-servlet</artifactId>
-            <version>1.0-beta-7</version>
-            <scope>runtime</scope>
-        </dependency>   
+            <!-- SOAP web services are no longer part of the Jakarta EE platform API -->
+            <groupId>jakarta.xml.ws</groupId>
+            <artifactId>jakarta.xml.ws-api</artifactId>
+            <version>4.0.2</version>
+            <scope>provided</scope>
+        </dependency>
 
         <dependency>
             <groupId>junit</groupId>
@@ -49,18 +49,6 @@
 
     <build>
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>2.3.2</version>
-                <configuration>
-                    <source>1.6</source>
-                    <target>1.6</target>
-                    <compilerArguments>
-                        <endorseddirs>${endorsed.dir}</endorseddirs>
-                    </compilerArguments>
-                </configuration>
-            </plugin>
             <plugin>
                 <!-- Creates a self-signed development certificate on the first build.
                      To sign with a real one, pass -Dwebstart.codesigning.keystore=... and
@@ -96,6 +84,19 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>webstart-maven-plugin</artifactId>
                 <version>1.0-beta-7</version>
+                <dependencies>
+                    <!-- The plugin's own versions of these do not know recent JDKs -->
+                    <dependency>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>keytool-api</artifactId>
+                        <version>1.7</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>keytool-api-1.7</artifactId>
+                        <version>1.7</version>
+                    </dependency>
+                </dependencies>
                 <executions>
                     <execution>
                         <phase>process-resources</phase>
@@ -194,36 +195,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
-                <version>2.1.1</version>
                 <configuration>
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                     
                 </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-dependency-plugin</artifactId>
-                <version>2.1</version>
-                <executions>
-                    <execution>
-                        <phase>validate</phase>
-                        <goals>
-                            <goal>copy</goal>
-                        </goals>
-                        <configuration>
-                            <outputDirectory>${endorsed.dir}</outputDirectory>
-                            <silent>true</silent>
-                            <artifactItems>
-                                <artifactItem>
-                                    <groupId>javax</groupId>
-                                    <artifactId>javaee-endorsed-api</artifactId>
-                                    <version>6.0</version>
-                                    <type>jar</type>
-                                </artifactItem>
-                            </artifactItems>
-                        </configuration>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
         <finalName>desktop-web-start</finalName>

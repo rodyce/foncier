@@ -32,7 +32,7 @@
 package org.sola.clients.swing.gis.layer;
 
 import java.util.List;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 
 /**
  * The interface has to be implemented by layers that will be used in the functionality of

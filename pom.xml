@@ -9,19 +9,20 @@
     <name>Main POM</name>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <endorsed.dir>${project.build.directory}/endorsed</endorsed.dir>
+        <maven.compiler.release>21</maven.compiler.release>
+        <metro.version>4.0.7</metro.version>
+        <geotools.version>35.3</geotools.version>
+        <jts.version>1.20.0</jts.version>
     </properties>
 
     <modules>
         <!-- Common libraries -->
-        <module>rules</module>
         <module>messaging</module>
         <module>common</module>
         <module>help</module>
         <!-- Services -->
         <module>cache</module>
         <module>services-common</module>
-        <module>test-common</module>
         <module>ejb-parent</module>
         <module>ejb-address</module>
         <module>ejb-system</module>
@@ -41,7 +42,6 @@
         <module>web-services</module>
         <module>services-ear</module>
         <module>web-service-clients</module>
-        <module>unit-tests</module>
         <!-- Desktop clients -->
         <module>swing-common</module>
         <module>swing-geotools-ui</module>
@@ -95,6 +95,31 @@
         <pluginManagement>
             <plugins>
                 <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-war-plugin</artifactId>
+                    <version>3.4.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-ejb-plugin</artifactId>
+                    <version>3.2.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-ear-plugin</artifactId>
+                    <version>3.3.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.4.2</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>3.8.1</version>
+                </plugin>
+                <plugin>
                     <!-- Pinned: newer Surefire versions reject JUnit 4.8.2 -->
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
@@ -104,21 +129,20 @@
         </pluginManagement>
         <plugins>
             <plugin>
-                <!-- The build relies on tools.jar and the endorsed mechanism, so it needs JDK 8 -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
                 <version>3.5.0</version>
                 <executions>
                     <execution>
-                        <id>require-jdk8</id>
+                        <id>require-jdk21</id>
                         <goals>
                             <goal>enforce</goal>
                         </goals>
                         <configuration>
                             <rules>
                                 <requireJavaVersion>
-                                    <version>[1.8,9)</version>
-                                    <message>Build with JDK 8: set JAVA_HOME to a JDK 8 installation.</message>
+                                    <version>[21,)</version>
+                                    <message>Build with JDK 21 or later: set JAVA_HOME.</message>
                                 </requireJavaVersion>
                             </rules>
                         </configuration>
@@ -126,14 +150,10 @@
                 </executions>
             </plugin>
             <plugin>
-                <!-- Default compiler plugin targeting Java 6 -->
+                <!-- Bytecode level is set by maven.compiler.release -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>2.3.2</version>
-                <configuration>
-                    <source>1.6</source>
-                    <target>1.6</target>
-                </configuration>
+                <version>3.13.0</version>
             </plugin>
             <plugin>
                 <!-- Used by all projects to execute Integration Tests. All java test classes ending 

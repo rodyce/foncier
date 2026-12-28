@@ -33,18 +33,18 @@
  */
 package org.sola.clients.swing.gis.layer;
 
-import com.vividsolutions.jts.geom.Coordinate;
-import com.vividsolutions.jts.geom.CoordinateList;
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.CoordinateList;
+import org.locationtech.jts.geom.Geometry;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.geotools.feature.CollectionEvent;
 import org.geotools.feature.extended.VertexInformation;
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.swing.extended.exception.InitializeLayerException;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.sola.clients.swing.gis.beans.CadastreObjectNodeBean;
 import org.sola.clients.swing.gis.beans.CadastreObjectNodeTargetBean;
 import org.sola.clients.swing.gis.beans.CadastreObjectNodeTargetListBean;
@@ -119,7 +119,7 @@ public class CadastreRedefinitionNodeLayer extends AbstractSpatialObjectLayer {
      */
     @Override
     public SimpleFeature changeVertex(
-            VertexInformation vertexInformation, DirectPosition2D newPosition) {
+            VertexInformation vertexInformation, Position2D newPosition) {
         SimpleFeature featureNode = vertexInformation.getFeature();
         modifyNode(featureNode, newPosition.x, newPosition.y);
         return featureNode;
@@ -153,7 +153,7 @@ public class CadastreRedefinitionNodeLayer extends AbstractSpatialObjectLayer {
                     (Geometry) cadastreObjectFeature.getDefaultGeometry());
             Geometry cadastreObjectGeom =
                     (Geometry) ((Geometry) cadastreObjectFeature.getDefaultGeometry()).clone();
-            com.vividsolutions.jts.geom.CoordinateList coordinates =
+            org.locationtech.jts.geom.CoordinateList coordinates =
                     new CoordinateList(cadastreObjectGeom.getCoordinates(), false);
 
             Coordinate coordinate;

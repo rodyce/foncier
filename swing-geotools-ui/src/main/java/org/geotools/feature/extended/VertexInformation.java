@@ -31,8 +31,8 @@
  */
 package org.geotools.feature.extended;
 
-import com.vividsolutions.jts.geom.Coordinate;
-import org.opengis.feature.simple.SimpleFeature;
+import org.locationtech.jts.geom.Coordinate;
+import org.geotools.api.feature.simple.SimpleFeature;
 
 /**
  * It represents a vertex used in {@see SolaLayerEditor}.

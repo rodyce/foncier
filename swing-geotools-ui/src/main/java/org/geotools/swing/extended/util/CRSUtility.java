@@ -42,9 +42,9 @@ import org.geotools.referencing.NamedIdentifier;
 import org.geotools.swing.control.extended.CRSItem;
 import org.geotools.swing.extended.exception.InitializeCRSException;
 import org.geotools.swing.extended.exception.InitializeMapException;
-import org.opengis.referencing.FactoryException;
-import org.opengis.referencing.crs.CoordinateReferenceSystem;
-import org.opengis.referencing.operation.MathTransform;
+import org.geotools.api.referencing.FactoryException;
+import org.geotools.api.referencing.crs.CoordinateReferenceSystem;
+import org.geotools.api.referencing.operation.MathTransform;
 
 /**
  *

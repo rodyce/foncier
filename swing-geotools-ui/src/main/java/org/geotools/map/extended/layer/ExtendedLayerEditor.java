@@ -32,20 +32,20 @@
 package org.geotools.map.extended.layer;
 
 import org.geotools.feature.extended.VertexInformation;
-import com.vividsolutions.jts.geom.Coordinate;
-import com.vividsolutions.jts.geom.CoordinateList;
-import com.vividsolutions.jts.geom.Geometry;
-import com.vividsolutions.jts.geom.Point;
-import com.vividsolutions.jts.io.ParseException;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.CoordinateList;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.Point;
+import org.locationtech.jts.io.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 import org.geotools.feature.CollectionEvent;
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.geometry.jts.Geometries;
 import org.geotools.swing.extended.Map;
 import org.geotools.swing.extended.exception.InitializeLayerException;
 import org.geotools.swing.extended.util.GeometryUtility;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.swing.extended.util.Messaging;
 
 /**
@@ -138,7 +138,7 @@ public class ExtendedLayerEditor extends ExtendedLayerGraphics {
      * @return
      */
     @Override
-    public SimpleFeature addFeature(String fid, com.vividsolutions.jts.geom.Geometry geom,
+    public SimpleFeature addFeature(String fid, org.locationtech.jts.geom.Geometry geom,
             java.util.HashMap<String, Object> fieldsWithValues, boolean refreshMap) {
         SimpleFeature featureAdded = super.addFeature(fid, geom, fieldsWithValues, false);
         this.addVertexes(featureAdded);
@@ -196,7 +196,7 @@ public class ExtendedLayerEditor extends ExtendedLayerGraphics {
      * @return
      */
     public VertexInformation getFirstVertexWithinDistance(
-            DirectPosition2D fromPosition, double distance) {
+            Position2D fromPosition, double distance) {
         Coordinate coordinateToFind = new Coordinate(fromPosition.x, fromPosition.y);
         for (VertexInformation vertexInformation : this.vertexList) {
             if (vertexInformation.getVertex().distance(coordinateToFind) <= distance) {
@@ -214,7 +214,7 @@ public class ExtendedLayerEditor extends ExtendedLayerGraphics {
      * @return
      */
     public SimpleFeature changeVertex(
-            VertexInformation vertexInformation, DirectPosition2D newPosition) {
+            VertexInformation vertexInformation, Position2D newPosition) {
         double currentX = vertexInformation.getVertex().x;
         double currentY = vertexInformation.getVertex().y;
         vertexInformation.getVertex().x = newPosition.x;
@@ -252,7 +252,7 @@ public class ExtendedLayerEditor extends ExtendedLayerGraphics {
 
     private void addVertexes(SimpleFeature ofFeature) {
         Geometry geom = (Geometry) ofFeature.getDefaultGeometry();
-        com.vividsolutions.jts.geom.CoordinateList coordinates =
+        org.locationtech.jts.geom.CoordinateList coordinates =
                 new CoordinateList(geom.getCoordinates(), false);
 
         Coordinate coordinate;

@@ -33,11 +33,11 @@ import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Locale;
 import javax.xml.namespace.QName;
-import javax.xml.ws.BindingProvider;
-import javax.xml.ws.Service;
-import javax.xml.ws.WebServiceException;
-import javax.xml.ws.WebServiceFeature;
-import javax.xml.ws.soap.SOAPFaultException;
+import jakarta.xml.ws.BindingProvider;
+import jakarta.xml.ws.Service;
+import jakarta.xml.ws.WebServiceException;
+import jakarta.xml.ws.WebServiceFeature;
+import jakarta.xml.ws.soap.SOAPFaultException;
 import org.sola.common.SOLAException;
 import org.sola.common.messaging.ServiceMessage;
 import org.sola.services.boundary.wsclients.exception.WebServiceClientException;
@@ -133,7 +133,7 @@ public abstract class AbstractWSClientImpl implements AbstractWSClient {
      * @param <T> Represents the type of the port interface class (i.e. the
      * service client interface class)
      * @param <S> Represents the type of the service class to instantiate. Must
-     * extend {@linkplain javax.xml.ws.Service}
+     * extend {@linkplain jakarta.xml.ws.Service}
      * @param portInterfaceClass The service client interface class to create.
      * e.g. SecurityClient.class
      * @param serviceClass The service class to use e.g. SecurityService.class
@@ -157,7 +157,7 @@ public abstract class AbstractWSClientImpl implements AbstractWSClient {
      * Service Client.
      *
      * @param <T> Represents the type of the service class to instantiate. Must
-     * extend {@linkplain javax.xml.ws.Service}
+     * extend {@linkplain jakarta.xml.ws.Service}
      * @param serviceClass The service class to use e.g. SecurityService.class
      * @return An instantiated service object.
      * @throws WebServiceClientException If an error occurs while instantiating

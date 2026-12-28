@@ -29,7 +29,7 @@ package org.sola.clients.beans.systematicregistration;
 
 import java.math.BigDecimal;
 import java.util.Date;
-import org.hibernate.validator.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import org.sola.clients.beans.AbstractIdBean;
 
 /**

@@ -31,14 +31,14 @@
  */
 package org.geotools.swing.tool.extended;
 
-import com.vividsolutions.jts.geom.Coordinate;
-import com.vividsolutions.jts.geom.Envelope;
-import com.vividsolutions.jts.geom.Geometry;
-import com.vividsolutions.jts.geom.LineString;
-import com.vividsolutions.jts.geom.Point;
-import com.vividsolutions.jts.geom.Polygon;
-import com.vividsolutions.jts.linearref.LinearLocation;
-import com.vividsolutions.jts.linearref.LocationIndexedLine;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.Envelope;
+import org.locationtech.jts.geom.Geometry;
+import org.locationtech.jts.geom.LineString;
+import org.locationtech.jts.geom.Point;
+import org.locationtech.jts.geom.Polygon;
+import org.locationtech.jts.linearref.LinearLocation;
+import org.locationtech.jts.linearref.LocationIndexedLine;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -47,11 +47,11 @@ import java.util.ArrayList;
 import java.util.List;
 import org.geotools.data.simple.SimpleFeatureIterator;
 import org.geotools.feature.FeatureCollection;
-import org.geotools.geometry.DirectPosition2D;
+import org.geotools.geometry.Position2D;
 import org.geotools.geometry.jts.JTS;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.swing.event.MapMouseEvent;
-import org.opengis.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeature;
 import org.geotools.map.extended.layer.ExtendedFeatureLayer;
 
 /**
@@ -75,7 +75,7 @@ public abstract class ExtendedDrawToolWithSnapping extends ExtendedDrawTool {
     private Color stylePointColorTargetFound = Color.BLUE;
     private int snapDistanceInPixels = 15;
     private double snapDistanceInMeters = 5;
-    private com.vividsolutions.jts.geom.Point snappingPoint = null;
+    private org.locationtech.jts.geom.Point snappingPoint = null;
     private SNAPPED_TARGET_TYPE snappedTarget = SNAPPED_TARGET_TYPE.None;
 
     /**
@@ -165,8 +165,8 @@ public abstract class ExtendedDrawToolWithSnapping extends ExtendedDrawTool {
     @Override
     public void onMouseMoved(MapMouseEvent e) {
         super.onMouseMoved(e);
-        com.vividsolutions.jts.geom.Point newSnappingPoint =
-                this.getSnappingPoint(JTS.toGeometry(e.getMapPosition()));
+        org.locationtech.jts.geom.Point newSnappingPoint =
+                this.getSnappingPoint(JTS.toGeometry(e.getWorldPos()));
         if (newSnappingPoint == null) {
             if (this.snappingPoint != null) {
                 Graphics2D g2D = this.getGraphicsToDrawSnappingPoint();
@@ -213,10 +213,10 @@ public abstract class ExtendedDrawToolWithSnapping extends ExtendedDrawTool {
      * @return 
      */
     @Override
-    protected DirectPosition2D getOnClickPoint(MapMouseEvent ev) {
-        DirectPosition2D result;
+    protected Position2D getOnClickPoint(MapMouseEvent ev) {
+        Position2D result;
         if (this.snappedTarget != SNAPPED_TARGET_TYPE.None) {
-            result = new DirectPosition2D(this.snappingPoint.getX(), this.snappingPoint.getY());
+            result = new Position2D(this.snappingPoint.getX(), this.snappingPoint.getY());
         } else {
             result = super.getOnClickPoint(ev);
         }
@@ -285,7 +285,7 @@ public abstract class ExtendedDrawToolWithSnapping extends ExtendedDrawTool {
             if (this.snappedTarget == SNAPPED_TARGET_TYPE.None) {
                 this.snappedTarget = SNAPPED_TARGET_TYPE.Line;
             }
-            resultPoint = JTS.toGeometry(new DirectPosition2D(coordinate.x, coordinate.y));
+            resultPoint = JTS.toGeometry(new Position2D(coordinate.x, coordinate.y));
         }
         return resultPoint;
     }
@@ -333,7 +333,7 @@ public abstract class ExtendedDrawToolWithSnapping extends ExtendedDrawTool {
      * @param vertex 
      */
     protected void drawSnappingPoint(
-            Graphics2D graphics2D, com.vividsolutions.jts.geom.Point vertex) {
+            Graphics2D graphics2D, org.locationtech.jts.geom.Point vertex) {
         Point2D pointShape =
                 this.getMapControl().getPointInScreen(
                 new Point2D.Double(vertex.getX(), vertex.getY()));

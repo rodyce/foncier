@@ -27,7 +27,7 @@
  */
 package org.sola.clients.swing.gis.beans;
 
-import com.vividsolutions.jts.geom.Geometry;
+import org.locationtech.jts.geom.Geometry;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;

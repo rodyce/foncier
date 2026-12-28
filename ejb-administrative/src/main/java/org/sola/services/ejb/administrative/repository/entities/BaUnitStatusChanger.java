@@ -31,7 +31,7 @@
  */
 package org.sola.services.ejb.administrative.repository.entities;
 
-import javax.persistence.Table;
+import jakarta.persistence.Table;
 import org.sola.services.common.repository.entities.AbstractStatusChangerEntity;
 
 /**

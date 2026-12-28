@@ -1,2 +1,12 @@
-deploy --force=true --precompilejsp=false --availabilityEnabled=false --verify=false --name=sola-services-ear-1503a --properties=implicitCdiEnabled=true:preserveAppScopedResources=false --target=server /opt/foncier/sola-services-ear.ear
-deploy --force=true --precompilejsp=false --availabilityEnabled=false --verify=false --name=desktop-web-start-1503a --contextroot=sola --properties=implicitCdiEnabled=true:preserveAppScopedResources=false:cdiDevModeEnabled=false --target=server /opt/foncier/desktop-web-start.war
+create-jdbc-connection-pool --datasourceclassname=org.postgresql.ds.PGConnectionPoolDataSource --restype=javax.sql.ConnectionPoolDataSource sola
+set resources.jdbc-connection-pool.sola.property.ServerName=${ENV=FONCIER_DB_HOST}
+set resources.jdbc-connection-pool.sola.property.PortNumber=${ENV=FONCIER_DB_PORT}
+set resources.jdbc-connection-pool.sola.property.DatabaseName=${ENV=FONCIER_DB_NAME}
+set resources.jdbc-connection-pool.sola.property.User=${ENV=FONCIER_DB_USER}
+set resources.jdbc-connection-pool.sola.property.Password=${ENV=FONCIER_DB_PASSWORD}
+set resources.jdbc-connection-pool.sola.property.SslMode=${ENV=FONCIER_DB_SSLMODE}
+set resources.jdbc-connection-pool.sola.property.SslRootCert=${ENV=FONCIER_DB_SSLROOTCERT}
+create-jdbc-resource --connectionpoolid=sola jdbc/sola
+create-auth-realm --classname=com.sun.enterprise.security.auth.realm.jdbc.JDBCRealm --property=jaas-context=jdbcRealm:datasource-jndi=jdbc/sola:user-table=system.active_users:user-name-column=username:password-column=passwd:group-table=system.user_roles:group-name-column=rolename:digest-algorithm=SHA-256 SolaRealm
+deploy --force=true --name=sola-services-ear --properties=implicitCdiEnabled=true:preserveAppScopedResources=false /opt/foncier/sola-services-ear.ear
+deploy --force=true --name=desktop-web-start --contextroot=sola /opt/foncier/desktop-web-start.war

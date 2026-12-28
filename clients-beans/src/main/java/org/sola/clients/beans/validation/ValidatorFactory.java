@@ -29,10 +29,9 @@ package org.sola.clients.beans.validation;
 
 import java.lang.annotation.ElementType;
 import java.util.Locale;
-import javax.validation.*;
-import javax.validation.MessageInterpolator.Context;
-import javax.validation.Path.Node;
-import org.hibernate.validator.engine.ConstraintValidatorFactoryImpl;
+import jakarta.validation.*;
+import jakarta.validation.MessageInterpolator.Context;
+import jakarta.validation.Path.Node;
 import org.sola.clients.beans.AbstractBindingBean;
 import org.sola.common.messaging.MessageUtility;
 import org.sola.webservices.transferobjects.EntityAction;
@@ -96,7 +95,7 @@ public class ValidatorFactory {
             }
         });
         
-        javax.validation.ValidatorFactory factory = config.buildValidatorFactory();
+        jakarta.validation.ValidatorFactory factory = config.buildValidatorFactory();
         validator = factory.getValidator();
     }
     

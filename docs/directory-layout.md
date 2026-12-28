@@ -29,7 +29,6 @@ Paths on the right are `<SOLA-FAO repository>: <path inside it>`.
 | Directory | Artifact | Former location |
 |---|---|---|
 | `common/` | `sola-common` | `common` |
-| `rules/` | `sola-rules` | `rules` |
 | `messaging/` | `sola-messaging` | `messaging` |
 | `help/` | `sola-help` | `help` |
 
@@ -118,8 +117,20 @@ Rules for new modules:
   blocks, the Clover and Sonar plugins, and the GlassFish plugin of
   `web-services`, which pointed to `C:\glassfish3`.
 - Entries in `jax-ws-catalog.xml` whose target files do not exist.
+- `rules/` (`sola-rules`, Drools 5.1.1): no module depended on it. All business
+  rules in the database are SQL.
 
 ## Git history
 
 Each repository's history was merged into this one. Use
 `git log --follow -- <file>` to see a file's history from before the move.
+
+## Changes on the way to Java 21 and Payara 7
+
+- `javax.*` Jakarta EE packages became `jakarta.*`.
+- `desktop-web-start` has its own small servlet in place of
+  `webstart-jnlp-servlet`, which only runs on `javax.servlet`.
+- `ejb-cadastre`'s unused `persistence.xml` was removed.
+- `test-common` and `unit-tests` are no longer built (embedded EJB container).
+- Key stores are no longer in the repository: `generate-keys.sh` / `.ps1` create
+  them in `keys/`, and `.githooks/pre-commit` keeps them out.

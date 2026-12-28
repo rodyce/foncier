@@ -28,6 +28,6 @@
 @XmlSchema(namespace=ServiceConstants.CADASTRE_TO_NAMESPACE)
 package org.sola.services.boundary.transferobjects.cadastre;
 
-import javax.xml.bind.annotation.XmlSchema;
+import jakarta.xml.bind.annotation.XmlSchema;
 import org.sola.services.common.ServiceConstants;
 

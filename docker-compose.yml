@@ -9,13 +9,17 @@ services:
       context: .
       dockerfile: docker/db/Dockerfile
     environment:
-      # No password: the database is reachable only from this Compose network
-      POSTGRES_HOST_AUTH_METHOD: trust
+      # Development defaults. Network connections need a password (SCRAM).
+      # Both take effect only when the volume is empty.
+      POSTGRES_PASSWORD: ${FONCIER_DB_ADMIN_PASSWORD:-foncier-dev-admin}
+      # Password of "sola", the role that owns the database
+      FONCIER_DB_PASSWORD: ${FONCIER_DB_PASSWORD:-foncier-dev}
     volumes:
-      - db-data:/var/lib/postgresql/data
+      # Named after the major version: PostgreSQL cannot open older data
+      - db17-data:/var/lib/postgresql/data
     healthcheck:
       # TCP only answers after the initial load has finished
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "sola"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "sola", "-d", "sola"]
       interval: 10s
       timeout: 5s
       retries: 30
@@ -24,16 +28,30 @@ services:
     restart: unless-stopped
 
   server:
-    # Payara 5 on JDK 8, already configured with the jdbc/sola pool and SolaRealm.
-    # The applications it ships with are replaced by the ones built here.
-    image: mcdowella/sola-registry-server
+    build:
+      context: .
+      dockerfile: docker/server/Dockerfile
     depends_on:
       database:
         condition: service_healthy
     environment:
-      POSTBOOT_COMMANDS: /opt/foncier/post-boot-commands.asadmin
+      # How the server reaches the database, as role "sola"
+      FONCIER_DB_HOST: ${FONCIER_DB_HOST:-database}
+      FONCIER_DB_PORT: ${FONCIER_DB_PORT:-5432}
+      FONCIER_DB_NAME: sola
+      FONCIER_DB_USER: sola
+      FONCIER_DB_PASSWORD: ${FONCIER_DB_PASSWORD:-foncier-dev}
+      # TLS, see README.md. The certificate path is inside the container.
+      FONCIER_DB_SSLMODE: ${FONCIER_DB_SSLMODE:-prefer}
+      FONCIER_DB_SSLROOTCERT: ${FONCIER_DB_SSLROOTCERT:-}
     volumes:
-      - ./docker/server/post-boot-commands.asadmin:/opt/foncier/post-boot-commands.asadmin:ro
+      # Created by ./generate-keys.sh
+      - type: bind
+        source: ./keys/server/keystore.jks
+        target: /opt/foncier/keys/keystore.jks
+        read_only: true
+        bind:
+          create_host_path: false
       - type: bind
         source: ./services-ear/target/sola-services-ear.ear
         target: /opt/foncier/sola-services-ear.ear
@@ -53,4 +71,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  db-data:
+  db17-data:

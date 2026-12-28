@@ -38,22 +38,27 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import org.geotools.data.simple.SimpleFeatureIterator;
-import org.geotools.data.simple.SimpleFeatureSource;
+import org.geotools.api.data.SimpleFeatureSource;
 import org.geotools.factory.CommonFactoryFinder;
 import org.geotools.feature.FeatureCollection;
 import org.geotools.geometry.jts.ReferencedEnvelope;
 import org.geotools.map.FeatureLayer;
-import org.geotools.styling.*;
+import org.geotools.api.style.FeatureTypeStyle;
+import org.geotools.api.style.Rule;
+import org.geotools.api.style.Style;
+import org.geotools.api.style.StyleFactory;
+import org.geotools.styling.StyleFactoryImpl;
+import org.geotools.xml.styling.SLDParser;
 import org.geotools.swing.control.extended.TocSymbol;
 import org.geotools.swing.extended.exception.InitializeLayerException;
 import org.geotools.swing.extended.util.Messaging;
-import org.opengis.feature.simple.SimpleFeature;
-import org.opengis.feature.simple.SimpleFeatureType;
-import org.opengis.feature.type.AttributeDescriptor;
-import org.opengis.feature.type.FeatureType;
-import org.opengis.feature.type.GeometryType;
-import org.opengis.filter.Filter;
-import org.opengis.filter.FilterFactory2;
+import org.geotools.api.feature.simple.SimpleFeature;
+import org.geotools.api.feature.simple.SimpleFeatureType;
+import org.geotools.api.feature.type.AttributeDescriptor;
+import org.geotools.api.feature.type.FeatureType;
+import org.geotools.api.feature.type.GeometryType;
+import org.geotools.api.filter.Filter;
+import org.geotools.api.filter.FilterFactory;
 
 /**
  * This layer is used as a base feature layer for other feature based layers.
@@ -67,7 +72,7 @@ public class ExtendedFeatureLayer extends ExtendedLayer {
      */
     private static String sldResources = "/org/geotools/map/extended/layer/resources/";
     private static StyleFactory styleFactory = new StyleFactoryImpl();
-    private static FilterFactory2 filterFactory = CommonFactoryFinder.getFilterFactory2(null);
+    private static FilterFactory filterFactory = CommonFactoryFinder.getFilterFactory(null);
     private SimpleFeatureSource featureSource;
     private Style style;
     private FeatureLayer featureLayer;
@@ -164,7 +169,7 @@ public class ExtendedFeatureLayer extends ExtendedLayer {
      */
     @Override
     public List<TocSymbol> getLegend() {
-        org.geotools.legend.Drawer legendDrawer = org.geotools.legend.Drawer.create();
+        org.geotools.map.legend.Drawer legendDrawer = org.geotools.map.legend.Drawer.create();
         SimpleFeatureType simpleFeatureType =
                 this.featureLayer.getSimpleFeatureSource().getSchema();
         SimpleFeature feature = null;

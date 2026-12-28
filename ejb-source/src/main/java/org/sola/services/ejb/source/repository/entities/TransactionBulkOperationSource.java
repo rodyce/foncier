@@ -32,7 +32,7 @@
 package org.sola.services.ejb.source.repository.entities;
 
 import java.util.List;
-import javax.persistence.Table;
+import jakarta.persistence.Table;
 import org.sola.services.common.repository.ChildEntityList;
 import org.sola.services.ejb.transaction.repository.entities.TransactionBulk;
 

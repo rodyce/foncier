@@ -28,7 +28,7 @@
 package org.sola.services.ejb.application.repository.entities;
 
 import java.math.BigDecimal;
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 import org.sola.services.common.repository.entities.AbstractReadOnlyEntity;
 
 

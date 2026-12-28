@@ -32,12 +32,12 @@
 package org.sola.services.boundary.ws;
 
 import java.util.List;
-import javax.annotation.Resource;
-import javax.ejb.EJB;
-import javax.jws.WebMethod;
-import javax.jws.WebParam;
-import javax.jws.WebService;
-import javax.xml.ws.WebServiceContext;
+import jakarta.annotation.Resource;
+import jakarta.ejb.EJB;
+import jakarta.jws.WebMethod;
+import jakarta.jws.WebParam;
+import jakarta.jws.WebService;
+import jakarta.xml.ws.WebServiceContext;
 import org.sola.services.boundary.transferobjects.transaction.TransactionBulkOperationSourceTO;
 import org.sola.services.boundary.transferobjects.transaction.TransactionBulkOperationSpatialTO;
 import org.sola.services.common.ServiceConstants;
