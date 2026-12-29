@@ -8,6 +8,7 @@ layout.
 
 Contents:
 [Quick start](#quick-start) ·
+[Tested configurations](#tested-configurations) ·
 [Building from scratch](#building-from-scratch) ·
 [Keys and certificates](#keys-and-certificates) ·
 [Running the server](#running-the-server) ·
@@ -32,14 +33,54 @@ On Windows use `.\dev-shell.ps1` (with `'-DskipTests'` quoted) and `.\run-client
 The first command also creates the [development keys](#keys-and-certificates).
 The server needs a few minutes on its first start.
 
+## Tested configurations
+
+One configuration works on all of these, with no per-system changes. **Ubuntu
+26.04 is recommended**; 24.04, still supported by Ubuntu, works as well.
+
+| System | Maven (from `apt`) | JDK (from `apt`) | Result |
+|---|---|---|---|
+| Ubuntu 26.04 LTS | 3.9.12 | 25 | Passed |
+| Ubuntu 26.04 LTS | 3.9.12 | 21 | Passed |
+| Ubuntu 24.04 LTS | 3.8.7 | 25 | Passed |
+| Ubuntu 24.04 LTS | 3.8.7 | 21 | Passed |
+| CachyOS (Arch) | 3.10.2 | 21 to build and run, 27 build and login only | Passed |
+
+"Passed" for the Ubuntu rows (December 2026) means: unit tests (42 run, no
+failures, 7 ignored in the source), a full build, the smoke test, the business
+rule check (7 rules raise errors, as they do everywhere), sign-in to Desktop
+(including the map), Admin and Bulk Operations, and sign-in to Desktop and Admin
+through OpenWebStart 1.14.1.
+
+The Ubuntu runs used Ubuntu container images with a virtual display, and the
+database and server containers ran on an Arch-based host. Installing Docker on
+Ubuntu, and a real Ubuntu desktop session, have not been tested.
+
+### Why the WSDL plugin is pinned
+
+`jaxws-maven-plugin` 4.0.4 and 4.0.5 cannot run on Maven 3.8.7, which Ubuntu
+24.04 ships. The build stops at `wsgen` with:
+
+```
+An API incompatibility was encountered while executing
+com.sun.xml.ws:jaxws-maven-plugin:4.0.5:wsgen: java.lang.NoSuchMethodError:
+'java.nio.file.Path org.eclipse.aether.artifact.Artifact.getPath()'
+```
+
+The JDK is not the cause. The plugin is therefore pinned to 4.0.3
+(`jaxws.plugin.version` in `pom.xml`), which works with every Maven above. The
+WSDL and XSD files it generates are the same as those of 4.0.5, apart from a
+comment naming the generator's version. Do not raise the version without
+building with Maven 3.8.7.
+
 ## Building from scratch
 
 ### 1. Prerequisites
 
 | Requirement | Notes |
 |---|---|
-| **JDK 21 or later** | Tested with 21, which the server also runs. Everything is compiled for Java 21. |
-| **Maven 3** | Tested with Maven 3.10.2 |
+| **JDK 21 or later** | Tested with 21 and 25. Everything is compiled for Java 21, which the server runs. |
+| **Maven 3.8.7 or later** | Tested with 3.8.7, 3.9.12 and 3.10.2. The build refuses older versions. |
 | **Git** | To clone the repository |
 | **Internet access** | For dependencies and container images |
 | **Docker with Compose v2** | To run the server; not needed to build. About 4 GB of free disk |
@@ -52,7 +93,7 @@ Install a JDK and Maven:
 ```sh
 # Arch / CachyOS
 sudo pacman -S jdk21-openjdk maven git
-# Debian / Ubuntu
+# Ubuntu 24.04 and 26.04 (openjdk-25-jdk also works)
 sudo apt install openjdk-21-jdk maven git
 ```
 
@@ -491,6 +532,10 @@ http://localhost:8080/sola/, which offers the `-test` variants on localhost) and
 open it with OpenWebStart. The launch file takes the service addresses from the
 address it was downloaded from, so other ports need no extra settings.
 
+OpenWebStart may first offer to update itself. To skip that, choose **Cancel**
+and then **Exit** in the update window; the application then starts. Newer
+versions than 1.14.1 have not been tested with this project.
+
 On the first launch:
 
 1. It downloads Java 21 and the application, which takes a few minutes.
@@ -529,6 +574,7 @@ to create a new one.
 
 | Symptom | Cause and fix |
 |---|---|
+| Build fails in `wsgen`: `NoSuchMethodError ... Artifact.getPath()` | `jaxws.plugin.version` was raised above 4.0.3, see [above](#why-the-wsdl-plugin-is-pinned) |
 | Build fails: `error in opening zip file` | A broken download in `~/.m2`, see [step 3](#3-check-your-maven-settings) |
 | `bind source path does not exist` | Run `./generate-keys.sh`, then build the project |
 | Client: `WSS1927` or decryption errors in the server log | Client and server were built from different keys: rebuild both, see [Keys and certificates](#keys-and-certificates) |
