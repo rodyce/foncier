@@ -11,6 +11,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
         <metro.version>4.0.7</metro.version>
+        <!-- Do not raise without building with Maven 3.8.7 (Ubuntu 24.04):
+             4.0.4 and 4.0.5 fail there with NoSuchMethodError: Artifact.getPath() -->
+        <jaxws.plugin.version>4.0.3</jaxws.plugin.version>
         <geotools.version>35.3</geotools.version>
         <jts.version>1.20.0</jts.version>
     </properties>
@@ -140,6 +143,9 @@
                         </goals>
                         <configuration>
                             <rules>
+                                <requireMavenVersion>
+                                    <version>[3.8.7,)</version>
+                                </requireMavenVersion>
                                 <requireJavaVersion>
                                     <version>[21,)</version>
                                     <message>Build with JDK 21 or later: set JAVA_HOME.</message>

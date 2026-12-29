@@ -118,7 +118,7 @@
                maven-war-plugin to ensure the WAR is packaged correctly. --> 
                 <groupId>com.sun.xml.ws</groupId>
                 <artifactId>jaxws-maven-plugin</artifactId>
-                <version>4.0.5</version>
+                <version>${jaxws.plugin.version}</version>
                 <configuration>
                     <resourceDestDir>${project.build.directory}/wsdl</resourceDestDir>
                     <genWsdl>true</genWsdl>
