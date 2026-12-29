@@ -123,7 +123,7 @@
                 section below. -->
                 <groupId>com.sun.xml.ws</groupId>
                 <artifactId>jaxws-maven-plugin</artifactId>
-                <version>4.0.5</version>
+                <version>${jaxws.plugin.version}</version>
                 <configuration>   
                     <wsdlDirectory>${basedir}/../web-services/target/wsdl</wsdlDirectory>
                     <sourceDestDir>${project.build.directory}/generated-sources/jaxws-wsimport</sourceDestDir>
