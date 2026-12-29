@@ -26,6 +26,26 @@ docker compose up -d --build                               # database and server
 On Windows use `.\dev-shell.ps1` (with `'-DskipTests'` quoted) and `.\run-client.ps1`.
 The server needs a few minutes on its first start.
 
+## Tested on Ubuntu
+
+This branch builds and runs on both supported Ubuntu releases, unchanged, with
+the packages from `apt`. The build problem that `master` had with Maven 3.8.7
+does not occur here, because this branch uses an older WSDL plugin (2.3.5).
+
+| System | Maven | JDK | Result |
+|---|---|---|---|
+| Ubuntu 26.04 LTS | 3.9.12 | OpenJDK 8 (1.8.0_514) | Passed |
+| Ubuntu 24.04 LTS | 3.8.7 | OpenJDK 8 (1.8.0_514) | Passed |
+
+Checked in December 2026: a full build, the server and database started with
+Docker Compose, client logins and calls through the smoke test from `master`
+(5 of 5), and the unit tests. The unit tests give the results listed under
+[Tests](#6-tests): 59 run, 1 failure, 3 errors, 10 skipped.
+
+These runs used Ubuntu container images, with the server containers on an
+Arch-based host. The graphical clients, Web Start and installing Docker on
+Ubuntu were not tested on Ubuntu.
+
 ## Building from scratch
 
 ### 1. Prerequisites
@@ -33,7 +53,7 @@ The server needs a few minutes on its first start.
 | Requirement | Notes |
 |---|---|
 | **JDK 8** | Required. The build uses `tools.jar` and the endorsed-API mechanism, both removed in later JDKs. The build stops with a message on any other version. |
-| **Maven 3** | Tested with Maven 3.10.2 |
+| **Maven 3** | Tested with Maven 3.8.7, 3.9.12 and 3.10.2 |
 | **Git** | To clone the repository |
 | **Internet access** | For dependencies and container images |
 | **Docker with Compose v2** | To run the server; not needed to build. About 4 GB of free disk |
@@ -46,7 +66,7 @@ Install JDK 8 and Maven:
 ```sh
 # Arch / CachyOS
 sudo pacman -S jdk8-openjdk maven git
-# Debian / Ubuntu (if your release still packages JDK 8)
+# Ubuntu 24.04 and 26.04 (on Debian, only if your release packages JDK 8)
 sudo apt install openjdk-8-jdk maven git
 ```
 
