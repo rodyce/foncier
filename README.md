@@ -44,7 +44,7 @@ One configuration works on all of these, with no per-system changes. **Ubuntu
 | Ubuntu 26.04 LTS | 3.9.12 | 21 | Passed |
 | Ubuntu 24.04 LTS | 3.8.7 | 25 | Passed |
 | Ubuntu 24.04 LTS | 3.8.7 | 21 | Passed |
-| CachyOS (Arch) | 3.10.2 | 21 to build and run, 27 build and login only | Passed |
+| CachyOS (Arch) | 3.10.2 | 27 | Full build passed; the other checks were not repeated |
 
 "Passed" for the Ubuntu rows (December 2026) means: unit tests (42 run, no
 failures, 7 ignored in the source), a full build, the smoke test, the business
