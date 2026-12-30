@@ -56,6 +56,12 @@ The Ubuntu runs used Ubuntu container images with a virtual display, and the
 database and server containers ran on an Arch-based host. Installing Docker on
 Ubuntu, and a real Ubuntu desktop session, have not been tested.
 
+**Windows client with the server in WSL** has also been confirmed by hand
+(December 2026): the server and database in Docker inside WSL, and the desktop
+client on Windows, started with OpenWebStart from `http://localhost:8080`. It is
+smoother than running the client inside WSL, and the reports find the fonts they
+were designed with.
+
 ### Why the WSDL plugin is pinned
 
 `jaxws-maven-plugin` 4.0.4 and 4.0.5 cannot run on Maven 3.8.7, which Ubuntu
@@ -514,8 +520,8 @@ These steps were written for version 1.14.1.
 No separate Java is needed: OpenWebStart downloads a matching Java 21 (Eclipse
 Temurin) on first launch.
 
-Only the Debian package has been tested with this project. The AUR, Windows and
-macOS routes have not.
+The Debian package and the Windows installer have been used with this project.
+The AUR and macOS routes have not.
 
 #### Launch
 
