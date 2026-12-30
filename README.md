@@ -483,7 +483,7 @@ For a server elsewhere or on another port, add its address:
 The script selects the JDK through `dev-shell` and tells the client where the web
 services are. To copy a client to a machine without this repository, take its
 JAR together with the `lib/` directory next to it, and start it with
-`java -jar` on Java 17 or later. It then connects to `localhost:8080`.
+`java -jar` on Java 21 or later. It then connects to `localhost:8080`.
 
 ### Option B: OpenWebStart
 
