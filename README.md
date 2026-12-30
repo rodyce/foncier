@@ -583,6 +583,8 @@ to create a new one.
 | Server restarts again and again, log shows `waiting ... for database:5432` | The database container is not running: `docker compose ps -a` |
 | `Failed to retrieve mail session` in the server log | E-mail notifications need a `mail/sola` session, which is not configured |
 | `run-client: not built` | Build with `-P Runnable` |
+| Client: `WSP5004` at sign-in | The client cannot read its own web service configuration, before it contacts the server. A `#` in the folder path causes this: move the client elsewhere. The `Caused by` lines in the client output name the file it tried to read |
+| Reports look slightly different from the Windows ones | A font such as Times New Roman, Calibri or Tahoma is not installed, so Java substitutes another. Install the fonts for the exact layout |
 | Web Start shows an old version | `javaws -Xclearcache` |
 | Web Start: `404` for `xbean.jar` in the log | Harmless; nothing lists or needs that file |
 
