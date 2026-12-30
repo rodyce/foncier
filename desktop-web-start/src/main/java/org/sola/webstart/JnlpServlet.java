@@ -43,6 +43,15 @@ public class JnlpServlet extends HttpServlet {
                 return;
             }
             response.setHeader("x-java-jnlp-version-id", version);
+        } else if (path.endsWith(".jar")
+                && getServletContext().getResource(ROOT + path) == null) {
+            // A running client may ask for a JAR by its plain name, for example to
+            // read a configuration file inside it. OpenWebStart on Windows does.
+            path = anyVersionPath(path);
+            if (path == null) {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND);
+                return;
+            }
         }
         try (InputStream in = getServletContext().getResourceAsStream(ROOT + path)) {
             if (in == null) {
@@ -89,6 +98,19 @@ public class JnlpServlet extends HttpServlet {
         String directory = path.substring(0, path.lastIndexOf('/') + 1);
         String file = readVersions(directory).get(path.substring(directory.length()) + ' ' + version);
         return file == null ? null : directory + file;
+    }
+
+    /** The file holding a JAR whatever its version, or null. */
+    private String anyVersionPath(String path) throws IOException {
+        String directory = path.substring(0, path.lastIndexOf('/') + 1);
+        String key = path.substring(directory.length()) + ' ';
+        // The build packages one version of each JAR
+        for (Map.Entry<String, String> entry : readVersions(directory).entrySet()) {
+            if (entry.getKey().startsWith(key)) {
+                return directory + entry.getValue();
+            }
+        }
+        return null;
     }
 
     private Map<String, String> readVersions(String directory) throws IOException {
